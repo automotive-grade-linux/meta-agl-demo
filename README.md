@@ -54,18 +54,38 @@ Packagegroups
 
 AGL Demo Platform's package group design:
 
-Top-level packagegroup,
-> packagegroup-agl-appfw (all packages for demo platform)
+* packagegroup-agl-demo-platform
 
-This package group can contain sub-package groups like these.
-> packagegroup-agl-appfw-graphics (for graphics subsystem)
-> packagegroup-agl-appfw-agl (for AGL App Fw subystem)
-> ...
+This is for making image 'image-agl-demo-platform' which is full image
+for IVI profile of AGL distro.
 
-The "packagegroups-agl-appfw-*" will contain packages for application and
-frameworks.
-> directory: meta-agl-demo/recipes-demo-platform/packagegroups
-> recipes  : packagegroup-agl-appfw-[subsystem].bb
+As meta-agl's design of packagegroups, ``image-agl-demo-platform.bb`` contains
+only ``packagegroup-agl-demo-platform`` and packages of DEMO apps.
+
+``packagegroup-agl-demo-platform`` has 4 packagegroups in it,
+``packagegroup-agl-core``, ``packagegroup-agl-ivi``,
+``packagegroup-agl-ivi-common-core``, and ``packagegroup-agl-appfw``.
+
+* packagegroup-agl-appfw*
+
+These packagegroups contains packages for application framework of AGL Distro.
+Subsystem should maintain ``packagegroup-agl-appfw-[subsystem].bb`` which
+should hold sufficient packages for application framework of AGL Distro.
+
+Subsystems also can maintain thier own packagegroups under appropriate
+``recipes-*/``.
+
+For example, Qt5 has 2 packagegroups in ``meta-agl-demo``,
+``packagegroup-agl-appfw-native-qt5`` and ``pacakgegroup-agl-demo-qt-examples``
+which are under ``recipes-qt/``.
+
+The ``packagegroup-agl-appfw-native-qt5`` is included by
+``pacakgegroup-agl-appfw-native`` because Qt5 belongs to native application
+framework of AGL Distro.
+
+The ``pacakgegroup-agl-demo-qt-examples`` is added to local.conf if needed
+because they are not mandatory for AGL application framework and AGL Demo
+Platform.
 
 Supported Machine
 -----------------
@@ -76,7 +96,7 @@ Supported Machine
 Supported Target of bitbake
 ------------------------
 
-* `agl-demo-platform` The full image of AGL Demo Platform and applications
+* `image-agl-demo-platform` The full image of AGL Demo Platform and applications
 
 Supposed Directory Trees of Layers to build
 -------------------------------------------
@@ -112,16 +132,16 @@ You can build a QEMU image using the following steps:
         $ source poky/oe-init-build-env
 
 3. Build the full image of AGL Demo Platform and applications
-        $ bitbake agl-demo-platform
+        $ bitbake image-agl-demo-platform
 
 4. Run the emulator
         $ cd $BUILD_DIR/tmp/deploy/images/qemex86-64
         $ PATH_TO_POKY/poky/scripts/runqemu qemux86-64 bzImage-qemux86-64.bin \
-        agl-demo-platform-qemux86-64.ext3
+        image-agl-demo-platform-qemux86-64.ext3
 
    For large screen:
         $ PATH_TO_POKY/poky/scripts/runqemu qemux86-64 bzImage-qemux86-64.bin \
-        agl-demo-platform-qemux86-64.ext3 \
+        image-agl-demo-platform-qemux86-64.ext3 \
         bootparams="uvesafb.mode_option=1280x720-32"
 
 5. Some weston samples are available from weston terminal.
@@ -275,7 +295,7 @@ You can build a R-Car2 M2 (porter) image using the following steps:
    to 1.2.3 (meta-renesas prefers) from 1.4.1(meta-agl default) by this switch.
 
 6. Build the full image of AGL Demo Platform and applications
-        $ bitbake agl-demo-platform
+        $ bitbake image-agl-demo-platform
 
 ### Deployment (SDCARD)
 
@@ -292,7 +312,7 @@ NOTE: These instructions are based on GENIVI wiki, [here](http://wiki.projects.g
            $ cd $AGL_TOP/build/tmp/deploy/images/porter
    2. Extract the root file system into the SD-Card
            $ sudo tar --extract --numeric-owner --preserve-permissions --preserve-order \
-           --totals --directory=/media/$SDCARD_LABEL --file=agl-demo-platform-porter.tar.bz2
+           --totals --directory=/media/$SDCARD_LABEL --file=image-agl-demo-platform-porter.tar.bz2
    3. Copy kernel and DTB into the `/boot` of the SD-Card
            $ sudo cp uImage uImage-r8a7791-porter.dtb /media/$SDCARD_LABEL/boot
 

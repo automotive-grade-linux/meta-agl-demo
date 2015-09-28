@@ -1,5 +1,5 @@
 # Base image
-require recipes-ivi/images/agl-image-ivi.inc
+require recipes-ivi/images/image-agl-ivi.inc
 
 DESCRIPTION = "AGL Demo Platform image currently contains a simple HMI and \
 demos."
@@ -11,8 +11,8 @@ IMAGE_FEATURES_append = " \
 IMAGE_INSTALL_append = " \
     packagegroup-agl-core \
     packagegroup-agl-ivi \
-    packagegroup-agl-appfw \
-    packagegroup-ivi-common \
+    packagegroup-ivi-common-core \
+    packagegroup-agl-demo-platform \
     "
 
 # for Renesas R-Car2 M2 Porter
