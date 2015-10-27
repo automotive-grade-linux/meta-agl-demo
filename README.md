@@ -134,13 +134,13 @@ You can build a QEMU image using the following steps:
 3. Build the full image of AGL Demo Platform and applications
         $ bitbake agl-demo-platform
 
-4. Run the emulator
+4. Run the emulator. The path for the emulator (runqemu) was added during the envsetup.
+
         $ cd $BUILD_DIR/tmp/deploy/images/qemex86-64
-        $ PATH_TO_POKY/poky/scripts/runqemu qemux86-64 bzImage-qemux86-64.bin \
-        agl-demo-platform-qemux86-64.ext3
+        $ runqemu bzImage-qemux86-64.bin agl-demo-platform-qemux86-64.ext3
 
    For large screen:
-        $ PATH_TO_POKY/poky/scripts/runqemu qemux86-64 bzImage-qemux86-64.bin \
+        $ runqemu bzImage-qemux86-64.bin \
         agl-demo-platform-qemux86-64.ext3 \
         bootparams="uvesafb.mode_option=1280x720-32"
 
