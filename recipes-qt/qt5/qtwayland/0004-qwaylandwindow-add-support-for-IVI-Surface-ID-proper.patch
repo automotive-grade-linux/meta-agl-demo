@@ -1,0 +1,32 @@
+From ef32f21b188a1d48de68e8ebdf0b86ca4bb39fd0 Mon Sep 17 00:00:00 2001
+From: Nobuhiko Tanibata <NOBUHIKO_TANIBATA@denso.co.jp>
+Date: Tue, 10 Nov 2015 15:54:07 +0900
+Subject: [PATCH 4/5] qwaylandwindow: add support for IVI-Surface-ID property
+
+---
+ src/client/qwaylandwindow.cpp | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/src/client/qwaylandwindow.cpp b/src/client/qwaylandwindow.cpp
+index 25f8f6e..2845213 100644
+--- a/src/client/qwaylandwindow.cpp
++++ b/src/client/qwaylandwindow.cpp
+@@ -98,7 +98,14 @@ QWaylandWindow::QWaylandWindow(QWindow *window)
+     mWindowId = id++;
+ 
+     if (mDisplay->shellIvi()) {
+-        mShellSurface = new QWaylandIviSurface(mDisplay->shellIvi()->surface_create(IVI_SURFACE_ID + getpid(), object()), this);
++        unsigned int id = 0;
++        QVariant value = window->property("IVI-Surface-ID");
++        if (value.isValid()) {
++            id = value.toUInt();
++        } else {
++            id = IVI_SURFACE_ID + getpid();
++        }
++        mShellSurface = new QWaylandIviSurface(mDisplay->shellIvi()->surface_create(id, object()), this);
+     } else {
+         if (mDisplay->shell() && window->type() & Qt::Window && !(window->flags() & Qt::BypassWindowManagerHint))
+             mShellSurface = new QWaylandWlShellSurface(mDisplay->shell()->get_shell_surface(object()), this);
+-- 
+1.8.3.1
+

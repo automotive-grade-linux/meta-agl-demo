@@ -1,0 +1,24 @@
+From 238ca3b69d1f17889b50dd675e6be2a0f182fb75 Mon Sep 17 00:00:00 2001
+From: Nobuhiko Tanibata <NOBUHIKO_TANIBATA@denso.co.jp>
+Date: Tue, 10 Nov 2015 15:44:06 +0900
+Subject: [PATCH 5/5] qwaylandwindow: Fix multiple QWindow
+
+---
+ src/client/qwaylandwindow.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/client/qwaylandwindow.cpp b/src/client/qwaylandwindow.cpp
+index 2845213..7ce3f00 100644
+--- a/src/client/qwaylandwindow.cpp
++++ b/src/client/qwaylandwindow.cpp
+@@ -105,6 +105,7 @@ QWaylandWindow::QWaylandWindow(QWindow *window)
+         } else {
+             id = IVI_SURFACE_ID + getpid();
+         }
++        id = id + (mWindowId - 1);
+         mShellSurface = new QWaylandIviSurface(mDisplay->shellIvi()->surface_create(id, object()), this);
+     } else {
+         if (mDisplay->shell() && window->type() & Qt::Window && !(window->flags() & Qt::BypassWindowManagerHint))
+-- 
+1.8.3.1
+
