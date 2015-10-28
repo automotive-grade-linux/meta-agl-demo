@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da3975d1_917d7cb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2015-10-28T13:30:52Z",
+      "side": 1,
+      "message": "Hmm, not happy with that. We\u0027re pulling in meta-qt5 from master, but it is to be built with the master branch of the other dependencies - we start to mix things here!\n\nPlease advise on what is fixed with the version bump.\n\nInstead of pulling in a different state of meta-qt5, we might be able to just amend a patch with the missing functionality.",
+      "revId": "cd158536707565cf4f9aab6311319175991ccb38",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
