@@ -7,7 +7,7 @@ SECTION     = "apps"
 LICENSE     = "MPL-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=815ca599c9df247a0c7f619bab123dad"
 
-SRC_URI     = "git://git.automotivelinux.org/gerrit/AGL/DemoApps/CES2016;protocol=http"
+SRC_URI     = "git://git.automotivelinux.org/gerrit/AGL/DemoApps/CES2016;protocol=http;tag=albacore_1.0"
 SRCREV      = "${AUTOREV}"
 
 PV = "1.0+git${SRCPV}"
