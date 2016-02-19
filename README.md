@@ -409,6 +409,8 @@ NOTE: To boot weston on porter board, we need keyboard and mouse. (USB2.0 can be
 
 1. After board reset, U-Boot is started and after a countdown, ...
    Linux boot message should be displayed. Please wait a moment.
+
 2. Then weston is booted automatically, and weston-terminal appears.
 
 3. Have fun! :)
+
