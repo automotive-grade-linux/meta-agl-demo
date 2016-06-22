@@ -23,4 +23,5 @@ IMAGE_INSTALL_append = " \
     python-curses \
     dhcp-client \
     climatecontrolplugin \
+    Navigation \
     "
