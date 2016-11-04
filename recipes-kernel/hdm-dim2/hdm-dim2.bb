@@ -11,7 +11,7 @@ PV = "0.1"
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/src/most;protocol=https"
 
 S = "${WORKDIR}/git/driver/${PN}"
-SRCREV = "ad245bdd60434dd46d6461f585d49db1b3b0d75b"
+SRCREV = "f70e1e1bab1608a2696fa5450641043dc4961ea8"
 #SRCREV = "${AUTOREV}"
 
 # The inherit of module.bbclass will automatically name module packages with
