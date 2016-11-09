@@ -135,6 +135,24 @@
     },
     {
       "key": {
+        "uuid": "da7095c5_5f184384",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2016-11-09T09:57:14Z",
+      "side": 1,
+      "message": "ostree does not preserve /opt when constructing the repo.\nSo we moved things from /opt/AGL to /usr/AGL .\n\nAdding Anton... @Anton: can ostree be made to include /opt ?\nIs that a maintainable modification or are there issues?\n\nIn the end, I think, we should go with FHS -\u003e /usr/bin and /usr/lib .",
+      "parentUuid": "da7095c5_7f366705",
+      "revId": "ea72edc2647a499fce3c8c38f505b5931239bfd6",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da7095c5_3f40ef55",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -181,6 +199,24 @@
       "side": 1,
       "message": "no it is correct and should be /opt to be compliant to SOTA",
       "parentUuid": "da7095c5_bf7ddfb3",
+      "revId": "ea72edc2647a499fce3c8c38f505b5931239bfd6",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da7095c5_7f1d0773",
+        "filename": "recipes-demo-hmi/HomeScreen/HomeScreen_0.6.0.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2016-11-09T09:57:14Z",
+      "side": 1,
+      "message": "ostree does not package /opt at all. It is ignored.\n\nThat is why we moved the demoapps already.\n\nAdding @Anton and @Leon to check/explain.",
+      "parentUuid": "da7095c5_1f3babec",
       "revId": "ea72edc2647a499fce3c8c38f505b5931239bfd6",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
