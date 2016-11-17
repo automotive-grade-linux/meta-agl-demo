@@ -18,7 +18,7 @@ DEPENDS += " wayland-ivi-extension "
 DEPENDS += " glib-2.0 "
 
 LIC_FILES_CHKSUM = "file://HomeScreen/LICENSE;md5=ae6497158920d9524cf208c09cc4c984"
-SRCREV  = "61d3f0e1e2210d6108953b0433324a3365d9dab6"
+SRCREV  = "565a64667f8903cec4cacd8a1e59a0773438fef3"
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/p/staging/HomeScreen.git;protocol=http"
 
 
