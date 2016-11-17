@@ -1,0 +1,91 @@
+SUMMARY     = "AGL Home Screen Application"
+DESCRIPTION = "AGL Home Screen Application + SampleAppTimeDate + HomeScreenAppFrameworkBinderAGL + WindowManager + InputEventManager + two sample apps (QML and Qtwidget)"
+HOMEPAGE    = "https://wiki.automotivelinux.org/homescreen"
+LICENSE     = "Apache-2.0"
+SECTION     = "apps"
+PV          = "0.6.3+gitr${SRCPV}"
+PR          = "r1"
+S           = "${WORKDIR}/git/"
+
+inherit qmake5
+DEPENDS = " qtbase "
+
+# for HomeScreenAppFrameworkBinderTizen:
+#DEPENDS += " pkgmgr-info aul "
+# for WindowManager:
+DEPENDS += " wayland-ivi-extension "
+# for libhomescreen
+DEPENDS += " glib-2.0 "
+
+LIC_FILES_CHKSUM = "file://HomeScreen/LICENSE;md5=ae6497158920d9524cf208c09cc4c984"
+SRCREV  = "7f06418646c8822452f8541386810208c523f990"
+SRC_URI = "git://gerrit.automotivelinux.org/gerrit/p/staging/HomeScreen.git;protocol=http"
+
+
+do_compile_prepend(){
+    PATH=$PATH:${STAGING_BINDIR_NATIVE}/qt5
+    export PATH
+}
+
+do_install() {
+    install -d ${D}/usr/AGL/${PN}
+    install -m 0755 ${B}/HomeScreen/HomeScreen ${D}/usr/AGL/${PN}/
+    install -d ${D}/usr/AGL/${PN}/colorschemes
+    cp -r ${B}/HomeScreen/colorschemes/* ${D}/usr/AGL/${PN}/colorschemes/
+    install -m 0755 ${B}/SampleAppTimeDate/SampleAppTimeDate ${D}/usr/AGL/${PN}/
+    install -m 0755 ${B}/SampleHomeScreenInterfaceApp/SampleHomeScreenInterfaceApp ${D}/usr/AGL/${PN}/
+    install -m 0755 ${B}/HomeScreenAppFrameworkBinderAGL/HomeScreenAppFrameworkBinderAGL ${D}/usr/AGL/${PN}/
+    install -m 0755 ${B}/WindowManager/WindowManager ${D}/usr/AGL/${PN}/
+    install -m 0755 ${B}/InputEventManager/InputEventManager ${D}/usr/AGL/${PN}/
+    install -m 0755 ${B}/SampleNavigationApp/SampleNavigationApp ${D}/usr/AGL/${PN}/
+    install -m 0755 ${B}/SampleMediaApp/SampleMediaApp ${D}/usr/AGL/${PN}/
+    
+    install -d ${D}/usr/lib
+    install -m 0644 ${B}/libhomescreen/libhomescreen.so.1.0.0 ${D}/usr/lib/
+    ln -sf /usr/lib/libhomescreen.so.1.0.0 ${D}/usr/lib/libhomescreen.so
+    ln -sf /usr/lib/libhomescreen.so.1.0.0 ${D}/usr/lib/libhomescreen.so.1
+    ln -sf /usr/lib/libhomescreen.so.1.0.0 ${D}/usr/lib/libhomescreen.so.1.0
+}
+
+do_install_append() {
+    if ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'true', 'false', d)}; then
+        mkdir -p ${D}${sysconfdir}/systemd/user/default.target.wants
+        ln -sf ${systemd_user_unitdir}/HomeScreen.service ${D}${sysconfdir}/systemd/user/default.target.wants
+        ln -sf ${systemd_user_unitdir}/HomeScreenAppFrameworkBinderAGL.service ${D}${sysconfdir}/systemd/user/default.target.wants
+        ln -sf ${systemd_user_unitdir}/InputEventManager.service ${D}${sysconfdir}/systemd/user/default.target.wants
+        ln -sf ${systemd_user_unitdir}/WindowManager.service ${D}${sysconfdir}/systemd/user/default.target.wants
+    fi
+}
+
+
+FILES_${PN} += "/usr/AGL/${PN}/ /usr/AGL/${PN}/colorschemes /usr/lib/"
+FILES_${PN}-dbg += "/usr/AGL/${PN}/.debug"
+
+FILES_${PN} += "\
+	${@bb.utils.contains('DISTRO_FEATURES', 'systemd', '${systemd_user_unitdir}/HomeScreen.service', '', d)} \
+	${@bb.utils.contains('DISTRO_FEATURES', 'systemd', '${systemd_user_unitdir}/HomeScreenAppFrameworkBinderAGL.service', '', d)} \
+	${@bb.utils.contains('DISTRO_FEATURES', 'systemd', '${systemd_user_unitdir}/InputEventManager.service', '', d)} \
+	${@bb.utils.contains('DISTRO_FEATURES', 'systemd', '${systemd_user_unitdir}/WindowManager.service', '', d)} \
+"
+
+
+#############################################
+# this has to be set up later...
+#############################################
+#PACKAGES =+ "libhomescreen libhomescreen-dev libhomescreen-dbg"
+#
+#FILES_libhomescreen = "\
+#	${libdir}/libhomescreen.so.* \
+#"
+#FILES_libhomescreen-dev = "\
+#	${includedir}/libhomescreen.hpp \
+#	${libdir}/libhomescreen.so \
+#	${libdir}/pkgconfig/libhomescreen.pc \
+#"
+#FILES_libhomescreen-dbg = "\
+#	${libdir}/.debug/libhomescreen.so.* \
+#"
+#RDEPENDS_libhomescreen-dbg += "${PN}-dbg libhomescreen-dev"
+#
+#RDEPENDS_${PN}-dev += "libhomescreen-dev"
+
