@@ -1,7 +1,4 @@
-From 65800aac77da614d27edda9c0cc113c1804fc480 Mon Sep 17 00:00:00 2001
-Message-Id: <65800aac77da614d27edda9c0cc113c1804fc480.1478571186.git.kpatel@jp.adit-jv.com>
-In-Reply-To: <4e7abd8947ebc0bf4e0f5dcf4fdd3466a4c2da9b.1478571186.git.kpatel@jp.adit-jv.com>
-References: <4e7abd8947ebc0bf4e0f5dcf4fdd3466a4c2da9b.1478571186.git.kpatel@jp.adit-jv.com>
+From e14a25cc650dca864e9888b304051e4a9d04c30a Mon Sep 17 00:00:00 2001
 From: Kapildev Patel <kpatel@jp.adit-jv.com>
 Date: Tue, 8 Nov 2016 10:54:14 +0900
 Subject: [PATCH 2/2] Pulseaudio Router migration to pulseaudio 8.0.
@@ -12,7 +9,7 @@ Signed-off-by: Kapildev Patel <kpatel@jp.adit-jv.com>
  1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/PluginRoutingInterfacePulse/module-router.c b/PluginRoutingInterfacePulse/module-router.c
-index 10c0537..c6b33e8 100644
+index 4c981e9..2aa9c98 100644
 --- a/PluginRoutingInterfacePulse/module-router.c
 +++ b/PluginRoutingInterfacePulse/module-router.c
 @@ -21,7 +21,7 @@
@@ -24,10 +21,10 @@ index 10c0537..c6b33e8 100644
  #include <router-userdata.h>
  #include <router-dbusif.h>
  
-@@ -1219,7 +1219,11 @@ static uint16_t cb_routing_async_disconnect(struct userdata *u, uint16_t handle,
-         true == is_source_sink_builtin(conn_data->sink_id, u->sink_map)) {
+@@ -1582,7 +1582,11 @@ static uint16_t cb_routing_async_disconnect(struct userdata *u, uint16_t handle,
+                 && true == is_source_sink_builtin(conn_data->sink_id, u->sink_map) ) {
              loopback_module = get_loopback_module(u, conn_data->source_id, conn_data->sink_id);
-             if (loopback_module) {
+             if ( loopback_module ) {
 -                pa_module_unload(u->core, loopback_module, true);
 +#if PA_CHECK_VERSION(7,99,1)
 +            	pa_module_unload(loopback_module, true);
@@ -38,5 +35,5 @@ index 10c0537..c6b33e8 100644
          }
          pa_hashmap_remove(u->connection_map, (void*) (intptr_t) connection_id);
 -- 
-2.5.0
+2.7.4
 
