@@ -16,6 +16,24 @@
       "revId": "7df0bf58a402004b47dd4054932b8a6fea6fcfd2",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da7095c5_6e26b3bc",
+        "filename": "recipes-demo-hmi/HomeScreen/HomeScreen_0.6.3.bb",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 96
+      },
+      "writtenOn": "2016-11-28T12:17:10Z",
+      "side": 1,
+      "message": "why not? It is the first revision of this version\u0027s recipe",
+      "parentUuid": "da7095c5_d3020c0b",
+      "revId": "7df0bf58a402004b47dd4054932b8a6fea6fcfd2",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
