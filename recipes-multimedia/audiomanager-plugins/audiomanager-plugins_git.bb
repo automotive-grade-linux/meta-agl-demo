@@ -13,7 +13,7 @@ SRC_URI = " \
     file://0002-Pulseaudio-Router-migration-to-pulseaudio-8.0.patch \
   "
 
-SRCREV = "55b3c13954e0bcc1531b1c7a120588f3ecda8034"
+SRCREV = "9644403fe702cf3593d33d4bacf7c1a29de2f3ac"
 
 S = "${WORKDIR}/git"
 inherit cmake
