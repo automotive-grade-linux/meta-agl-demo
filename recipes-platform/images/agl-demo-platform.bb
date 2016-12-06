@@ -25,7 +25,6 @@ IMAGE_TTF_FONTS = " \
 
 # add packages for CES2017 demo
 IMAGE_INSTALL_append = " \
-    ces2017-demo \
     linux-firmware-ath9k \
     can-utils \
     iproute2 \
