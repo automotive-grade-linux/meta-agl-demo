@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da7095c5_c51c7d6d",
+        "filename": "recipes-demo-hmi/HomeScreen/HomeScreen.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2016-12-07T16:31:51Z",
+      "side": 1,
+      "message": "PV should come out of the filename\nso just don\u0027t hardcode it when using homescreen_0.6.5.bb",
+      "revId": "ec5e1915c128a657f15ecfe844bc75d4dee41ee7",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da7095c5_650ed136",
+        "filename": "recipes-demo-hmi/HomeScreen/HomeScreen.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2016-12-07T16:31:51Z",
+      "side": 1,
+      "message": "Good for master. At relese time, we\u0027ll have to pin it.",
+      "revId": "ec5e1915c128a657f15ecfe844bc75d4dee41ee7",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
