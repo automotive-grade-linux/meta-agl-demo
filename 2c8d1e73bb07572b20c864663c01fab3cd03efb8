@@ -1,0 +1,10 @@
+Code-Review-1: Tasuku Suzuki <tasuku.suzuki@qt.io>
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+1: Scott Murray <scott.murray@konsulko.com>
+Code-Review+1: Romain Forlot <romain.forlot@iot.bzh>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Thu, 08 Dec 2016 14:40:48 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/7475
+Project: AGL/meta-agl-demo
+Branch: refs/heads/master
