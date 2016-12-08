@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "da7095c5_855e85e8",
+        "filename": "recipes-demo-hmi/CES2017-demo/CES2017-demo.bb",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 411
+      },
+      "writtenOn": "2016-12-08T01:10:09Z",
+      "side": 1,
+      "message": "can we remove this?",
+      "revId": "21bbef2b616e93fadcc558b3abde2cb794ee217a",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da7095c5_05c4b590",
         "filename": "recipes-demo-hmi/CES2017-demo/CES2017-demo.bb",
         "patchSetId": 5
@@ -18,6 +35,53 @@
         "startChar": 4,
         "endLine": 156,
         "endChar": 105
+      },
+      "revId": "21bbef2b616e93fadcc558b3abde2cb794ee217a",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da7095c5_a56389b0",
+        "filename": "recipes-demo-hmi/CES2017-demo/CES2017-demo.bb",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 411
+      },
+      "writtenOn": "2016-12-08T01:10:09Z",
+      "side": 1,
+      "message": "${D}${libdir}/qt5/qml/QtQuick/Controls.2/AGL/ is the right place for",
+      "parentUuid": "da7095c5_05c4b590",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 105
+      },
+      "revId": "21bbef2b616e93fadcc558b3abde2cb794ee217a",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da7095c5_45586dfa",
+        "filename": "recipes-demo-hmi/CES2017-demo/CES2017-demo.bb",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 411
+      },
+      "writtenOn": "2016-12-08T01:10:09Z",
+      "side": 1,
+      "message": "${D}${libdir}/qt5/qml/QtQuick/Controls.2/AGL/images/",
+      "range": {
+        "startLine": 159,
+        "startChar": 67,
+        "endLine": 159,
+        "endChar": 115
       },
       "revId": "21bbef2b616e93fadcc558b3abde2cb794ee217a",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
