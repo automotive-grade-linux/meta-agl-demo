@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da7095c5_4582ad01",
+        "filename": "recipes-demo-hmi/CES2017-demo/CES2017-demo.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 55
+      },
+      "writtenOn": "2016-12-08T09:40:09Z",
+      "side": 1,
+      "message": "Jens, you degraded my patchset 8. \u0027hone\u0027 should be \u0027phone\u0027.",
+      "revId": "8203a8dd1cd42fd1a123358197aeeddb51616747",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da7095c5_6587b110",
+        "filename": "recipes-demo-hmi/CES2017-demo/CES2017-demo.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 55
+      },
+      "writtenOn": "2016-12-08T09:40:09Z",
+      "side": 1,
+      "message": "same as 84 lines.",
+      "revId": "8203a8dd1cd42fd1a123358197aeeddb51616747",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
