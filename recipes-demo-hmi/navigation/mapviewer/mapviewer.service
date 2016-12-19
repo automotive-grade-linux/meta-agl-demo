@@ -1,0 +1,22 @@
+[Unit]
+Conflicts=getty@tty1.service
+After=weston.service
+
+[Service]
+Environment=NAVI_DATA_DIR=/usr/share/mapdata/navi_data/japan_TR9 XDG_RUNTIME_DIR=/run/user/0
+ExecStartPre=/bin/sleep 5
+ExecStart=/usr/bin/mapview
+ExecStartPost=/bin/sleep 10
+ExecStartPost=/usr/bin/LayerManagerControl create layer 1000 1920 1080
+ExecStartPost=/usr/bin/LayerManagerControl set layer 1000 render order 4867
+ExecStartPost=/usr/bin/LayerManagerControl set surface 4867 source region 0 0 384 368
+ExecStartPost=/usr/bin/LayerManagerControl set surface 4867 destination region 0 0 384 368
+ExecStartPost=/usr/bin/LayerManagerControl set screen 1 render order 1000
+ExecStartPost=/usr/bin/LayerManagerControl set layer 1000 visibility 1
+ExecStartPost=/usr/bin/LayerManagerControl set surface 4867 visibility 1
+
+ExecStop=/usr/bin/killall -s KILL mapview
+Type=simple
+
+[Install]
+WantedBy=multi-user.target

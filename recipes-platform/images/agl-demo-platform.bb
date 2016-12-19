@@ -33,5 +33,6 @@ IMAGE_INSTALL_append = " \
     dhcp-client \
     climatecontrolplugin \
     navigation \
+    mapviewer \
     ${IMAGE_TTF_FONTS} \
     "
