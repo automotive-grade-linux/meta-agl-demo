@@ -5,18 +5,18 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/GPL-2.0;md5=801f80980d171dd6425
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/staging/most-can-demo-bin;protocol=https"
 
 S = "${WORKDIR}/git"
-SRCREV = "70458963c48662012af856b56676260150f124c8"
+#SRCREV = "70458963c48662012af856b56676260150f124c8"
 
-do_configure() {
-        echo ""
-}
-
-do_compile() {
-        echo ""
-}
+PV = "0.2+git${SRCPV}"
+SRCREV = "${AUTOREV}"
 
 do_install() {
         install -m 0755 -d ${D}${bindir}
         install -m 0755 ${S}/OptoLyzerMoccaApp ${D}${bindir}
+        install -m 0755 ${S}/vod-client ${D}${bindir}
 }
 
+FILES_${PN} = " \
+    ${bindir}/OptoLyzerMoccaApp \
+    ${bindir}/vod-client \
+    "
