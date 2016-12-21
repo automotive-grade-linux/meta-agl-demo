@@ -24,6 +24,32 @@ IMAGE_TTF_FONTS = " \
     "
 
 # add packages for CES2017 demo
+MOST_DRIVERS = " \
+    aim-cdev \
+    aim-network \
+    aim-sound \
+    aim-v4l2 \
+    hdm-dim2 \
+    hdm-i2c \
+    hdm-usb \
+    mocca-usb \
+    mostcore \
+    "
+
+IMAGE_MOST_HVAC = " \
+    ${MOST_DRIVERS} \
+    can-lin \
+    unicens \
+    vod-server \
+    "
+
+IMAGE_AGL_APPS = " \
+    hvac \
+    mediaplayer \
+    navigation \
+    settings \
+    "
+
 IMAGE_INSTALL_append = " \
     ces2017-demo \
     linux-firmware-ath9k \
@@ -33,6 +59,7 @@ IMAGE_INSTALL_append = " \
     python-curses \
     dhcp-client \
     climatecontrolplugin \
-    navigation \
+    ${IMAGE_MOST_HVAC} \
+    ${IMAGE_AGL_APPS} \
     ${IMAGE_TTF_FONTS} \
     "
