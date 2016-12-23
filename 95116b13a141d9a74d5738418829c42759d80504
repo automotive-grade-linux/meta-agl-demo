@@ -1,0 +1,9 @@
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+1: Srimaldia Hariasti <hariasti.srimaldia-1@jp.alps.com>
+Code-Review+1: Ryota Okubi <ryota.okubi@mail.toyota-td.jp>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Fri, 23 Dec 2016 10:54:12 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/7841
+Project: AGL/meta-agl-demo
+Branch: refs/heads/master
