@@ -1,4 +1,5 @@
 #!/bin/sh
+cd /usr/AGL/apps
 /usr/bin/afm-util install poi.wgt
 
 #it's Workaround
