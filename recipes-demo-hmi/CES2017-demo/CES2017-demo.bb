@@ -99,6 +99,7 @@ do_install_prepend() {
 	/usr/bin/afm-util install settings.wgt
 	/usr/bin/afm-util install navigation.wgt
 	/usr/bin/afm-util install poi.wgt
+	/usr/bin/afm-util install mixer.wgt
 	
 	#it's Workaround
 	cyad -s -k MANIFESTS -t allow -c User::App::navigation -u '*' -p 'http://tizen.org/privilege/internal/dbus'
@@ -137,6 +138,12 @@ do_install() {
 
     install -d ${D}${libdir}/qt5/qml/QtQuick/Controls.2/AGL/images/
     install -m 0644 ${S}/imports/qtquickcontrols2aglstyle/images/* ${D}${libdir}/qt5/qml/QtQuick/Controls.2/AGL/images/
+
+    install -d ${D}/usr/AGL/cluster-demo
+    install -m 0755 ${S}/cluster-demo/switch_on_cluster-demo.sh ${D}/usr/AGL/cluster-demo/
+    install -m 0755 ${S}/cluster-demo/switch_off_cluster-demo.sh ${D}/usr/AGL/cluster-demo/
+    install -m 0644 ${S}/cluster-demo/weston.ini.cluster-demo ${D}/usr/AGL/cluster-demo/
+    install -m 0644 ${S}/cluster-demo/weston.service.cluster-demo ${D}/usr/AGL/cluster-demo/
 }
 
 # plain copy in own folder for now
