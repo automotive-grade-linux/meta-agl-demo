@@ -1,6 +1,14 @@
 Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
 Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
 Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Mon, 02 Jan 2017 15:30:40 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/7967
+Project: AGL/meta-agl-demo
+Branch: refs/heads/chinook
+
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
 Submitted-at: Thu, 29 Dec 2016 11:39:55 +0000
 Reviewed-on: https://gerrit.automotivelinux.org/gerrit/7967
 Project: AGL/meta-agl-demo
