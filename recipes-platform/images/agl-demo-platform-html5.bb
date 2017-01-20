@@ -1,17 +1,16 @@
 # Base image
-require recipes-ivi/images/agl-image-ivi.inc
+require recipes-ivi/images/agl-image-ivi.bb
 
 DESCRIPTION = "AGL Demo Platform image currently contains a simple HMI and \
 demos."
+
+LICENSE = "MIT"
 
 IMAGE_FEATURES_append = " \
     "
 
 # add packages for demo platform (include demo apps) here
 IMAGE_INSTALL_append = " \
-    packagegroup-agl-core \
-    packagegroup-agl-ivi \
-    packagegroup-ivi-common-core \
     packagegroup-agl-demo-platform \
     "
 
