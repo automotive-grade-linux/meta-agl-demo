@@ -27,7 +27,7 @@ IMAGE_TTF_FONTS = " \
 # Only for porter as these kernel module sources
 # are for the 3.10.x kernel only
 MOST_DRIVERS = " "
-MOST_DRIVERS_append_porter = " \
+MOST_DRIVERS_append = " \
     aim-cdev \
     aim-network \
     aim-sound \
