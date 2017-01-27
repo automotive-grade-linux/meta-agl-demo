@@ -1,0 +1,9 @@
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+1: Tadao Tanikawa <tanikawa.tadao@jp.panasonic.com>
+Code-Review+1: Naoto YAMAGUCHI <i33399_YAMAGUCHI@aisin-aw.co.jp>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Fri, 27 Jan 2017 08:29:31 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/8339
+Project: AGL/meta-agl-demo
+Branch: refs/heads/chinook
