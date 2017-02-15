@@ -19,6 +19,8 @@ SRC_URI     = "git://gerrit.automotivelinux.org/gerrit/AGL/DemoApps/CES2017;prot
                file://presets-ALS.conf \
                file://presets-CES.conf \
                file://presets-FOSDEM.conf \
+               file://installAllApps.sh \
+               file://InstallApps.service \
               "
 SRCREV      = "${AUTOREV}"
 
@@ -27,6 +29,8 @@ SRC_URI_chinook = "git://gerrit.automotivelinux.org/gerrit/AGL/DemoApps/CES2017;
                    file://presets-ALS.conf \
                    file://presets-CES.conf \
                    file://presets-FOSDEM.conf \
+                   file://installAllApps.sh \
+                   file://InstallApps.service \
                   "
 SRCREV_chinook = "354195c83841240ddd5f2c5daad97d66cc9e1d28"
 
@@ -100,21 +104,6 @@ do_install_prepend() {
 
     cd ${B}/apps/Radio/
     zip radio.wgt config.xml radio
-
-
-    cat > ${B}/apps/installAllApps.sh <<-EOF
-	#!/bin/sh
-	cd /usr/AGL/apps
-	for file in \`find . -maxdepth 1 -name '*.wgt'\`; do
-
-	    /usr/bin/afm-util install \$file
-	done
-	sync
-	
-	#it's Workaround
-	cyad -s -k MANIFESTS -t allow -c User::App::navigation -u '*' -p 'http://tizen.org/privilege/internal/dbus'
-	cyad -s -k MANIFESTS -t allow -c User::App::poi -u '*' -p 'http://tizen.org/privilege/internal/dbus'
-	EOF
 }
 
 do_install() {
@@ -130,8 +119,12 @@ do_install() {
     install -m 0644 ${WORKDIR}/presets-FOSDEM.conf ${D}/home/root/app-data/radio/
     install -m 0644 ${WORKDIR}/presets-${AGL_RADIO_PRESETS_LOCALE}.conf ${D}/home/root/app-data/radio/presets.conf
 
-    install -m 0755 ${B}/apps/installAllApps.sh ${D}/usr/AGL/apps/
-    ln -sf            ../apps/installAllApps.sh ${D}/usr/AGL/${PN}/installAllApps.sh
+    install -m 0755 ${WORKDIR}/installAllApps.sh ${D}/usr/AGL/apps/
+    ln -sf ../apps/installAllApps.sh ${D}/usr/AGL/${PN}/installAllApps.sh
+    install -d ${D}${systemd_user_unitdir}
+    install -m 0644 ${WORKDIR}/InstallApps.service ${D}${systemd_user_unitdir}
+    install -d ${D}${systemd_user_unitdir}/HomeScreen.service.wants
+    ln -sf ../InstallApps.service ${D}${systemd_user_unitdir}/HomeScreen.service.wants/InstallApps.service
 
     install -d ${D}${libdir}/qt5/qml/AGL/Demo/Controls/
     install -m 0644 ${S}/imports/AGL/Demo/Controls/qmldir ${D}${libdir}/qt5/qml/AGL/Demo/Controls/
@@ -155,13 +148,8 @@ do_install() {
     install -m 0644 ${S}/imports/qtquickcontrols2aglstyle/images/* ${D}${libdir}/qt5/qml/QtQuick/Controls.2/AGL/images/
 }
 
-# plain copy in own folder for now
-#do_install() {
-#    mkdir -p ${D}/usr/AGL/CES2017/
-#    cp -rf ./* ${D}/usr/AGL/CES2017/
-#}
-
 FILES_${PN} += "/usr/AGL/ \
+	${systemd_user_unitdir} \
         /usr/AGL/apps/* \
         /usr/AGL/${PN}/* \
         /home/root/app-data/radio/presets-*.conf \

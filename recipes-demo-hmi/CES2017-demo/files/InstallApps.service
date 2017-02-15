@@ -1,0 +1,13 @@
+[Unit]
+Description=AGL application installer
+Requires=dbus.service afm-user-daemon.service HomeScreenAppFrameworkBinderAGL.service
+After=dbus.service afm-user-daemon.service HomeScreenAppFrameworkBinderAGL.service
+ConditionKernelCommandLine=!agl.nogfx
+
+[Service]
+User=root
+Type=oneshot
+ExecStart=/usr/AGL/apps/installAllApps.sh
+
+[Install]
+WantedBy=default.target
