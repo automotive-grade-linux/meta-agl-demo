@@ -15,31 +15,13 @@ index a75390f..3610fa9 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -42,6 +42,7 @@ if(WITH_ILM_INPUT)
-     add_subdirectory(ivi-input-controller)
+     add_subdirectory(ivi-input-modules/ivi-input-controller)
  endif()
 
 +add_subdirectory(wl-shell-emulator)
 
  #=============================================================================================
  # generate all documents
-diff --git a/ivi-layermanagement-examples/EGLWLMockNavigation/src/OpenGLES2App.cpp b/ivi-layermanagement-examples/EGLWLMockNavigation/src/OpenGLES2App.cpp
-index 2e65864..8b7e0d1 100644
---- a/ivi-layermanagement-examples/EGLWLMockNavigation/src/OpenGLES2App.cpp
-+++ b/ivi-layermanagement-examples/EGLWLMockNavigation/src/OpenGLES2App.cpp
-@@ -126,8 +126,11 @@ OpenGLES2App::OpenGLES2App(float fps, float animationSpeed, SurfaceConfiguration
-     createWLContext(config);
-     createEGLContext();
-
--    ilmClient_init((t_ilm_nativedisplay)m_wlContextStruct.wlDisplay);
--    setupLayerMangement(config);
-+    if (m_wlContextStruct.wlShell == NULL)
-+    {
-+        ilmClient_init((t_ilm_nativedisplay)m_wlContextStruct.wlDisplay);
-+        setupLayerMangement(config);
-+    }
-
-     if (config->nosky)
-     {
 diff --git a/weston-ivi-shell/src/ivi-controller-interface.h b/weston-ivi-shell/src/ivi-controller-interface.h
 index cdafcc9..fd18009 100644
 --- a/weston-ivi-shell/src/ivi-controller-interface.h
