@@ -15,7 +15,7 @@ index a75390f..3610fa9 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -42,6 +42,7 @@ if(WITH_ILM_INPUT)
-     add_subdirectory(ivi-input-controller)
+     add_subdirectory(ivi-input-modules/ivi-input-controller)
  endif()
 
 +add_subdirectory(wl-shell-emulator)
