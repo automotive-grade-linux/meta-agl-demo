@@ -34,9 +34,10 @@ do_install() {
 
     install -d ${D}${systemd_user_unitdir}
     install -m 0644 ${S}/homescreen/conf/HomeScreen.service ${D}${systemd_user_unitdir}
+    install -m 0644 ${S}/homescreen/conf/HomeScreen.path ${D}${systemd_user_unitdir}
 
     install -d ${D}${sysconfdir}/systemd/user/default.target.wants
-    ln -sf ${systemd_user_unitdir}/HomeScreen.service ${D}${sysconfdir}/systemd/user/default.target.wants
+    ln -sf ${systemd_user_unitdir}/HomeScreen.path ${D}${sysconfdir}/systemd/user/default.target.wants
 }
 
 FILES_${PN} += "/usr/AGL/${PN}/ ${systemd_user_unitdir}"
