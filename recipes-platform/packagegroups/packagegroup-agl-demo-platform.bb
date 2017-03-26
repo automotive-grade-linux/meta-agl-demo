@@ -23,7 +23,7 @@ RDEPENDS_${PN} += "\
 # Only for porter as these kernel module sources
 # are for the 3.10.x kernel only
 MOST_DRIVERS = " "
-MOST_DRIVERS_append = " \
+MOST_DRIVERS_append_porter = " \
     aim-cdev \
     aim-network \
     aim-sound \
