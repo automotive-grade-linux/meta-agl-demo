@@ -9,8 +9,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=947b2d60ca3872e172034438e9801200"
 inherit cmake_qt5 pkgconfig
 inherit aglwgt
 
-DEPENDS += " qtbase libdbus-c++ json-c \
-           "
+DEPENDS = "zip-native qtbase libdbus-c++ json-c"
 
 SRCREV="3e162a60c76dee1b4dede81db55e0fa6bae05433"
 SRC_URI="git://github.com/AGLExport/genivi-navi-yelp-client.git;branch=agl \
