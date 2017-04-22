@@ -16,6 +16,18 @@ S = "${WORKDIR}/git"
 
 inherit qmake5
 
+# Hack to remove -isystem /usr/include, which breaks GCC 6 in combination with
+# QMake. See the following for the gory details:
+#
+# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=70129
+# https://bugreports.qt.io/browse/QTBUG-53367
+# https://bugreports.qt.io/browse/QTBUG-53375
+# https://codereview.qt-project.org/#/c/159394
+#
+do_configure_append() {
+  sed -ri "/^\s*INCPATH\s*=/ s#-isystem\s+${STAGING_INCDIR}\s+##g" "${B}/Makefile"
+}
+
 FILES_${PN} += "${OE_QMAKE_PATH_PLUGINS}/mediaservice/*.so"
 FILES_${PN}-dbg += "${OE_QMAKE_PATH_PLUGINS}/mediaservice/.debug"
 
