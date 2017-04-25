@@ -1,0 +1,2 @@
+DEMO_USER ?= "root"
+LOGIN_USER ?="${DEMO_USER}"
