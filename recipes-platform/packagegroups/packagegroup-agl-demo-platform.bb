@@ -45,6 +45,10 @@ MAPVIEWER_append_porter = " \
     mapviewer-demo \
     "
 
+MAPVIEWER_append_m3ulcb = " \
+    mapviewer \
+    "
+
 AGL_APPS = " \
     dashboard \
     hvac \
