@@ -17,7 +17,7 @@ PV = "1.0+git${SRCPV}"
 S  = "${WORKDIR}/git"
 
 # build-time dependencies
-DEPENDS += "qtquickcontrols2 qtmultimedia"
+DEPENDS = "qtquickcontrols2 rtl-sdr glib-2.0 pulseaudio alsa-lib"
 
 inherit qmake5 aglwgt
 
@@ -35,9 +35,4 @@ do_install_append() {
 FILES_${PN} += " \
 	/home/root/app-data/radio/presets-*.conf \
 	/home/root/app-data/radio/presets.conf \
-"
-
-RDEPENDS_${PN} += " \
-    qtmultimedia-qmlplugins \
-    qtmultimedia-rtlfm-radio-plugin \
 "
