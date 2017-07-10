@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9adffdf1_7e943d37",
+        "filename": "recipes-demo-hmi/high-level-viwi-service/high-level-viwi-service.bb",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-07-10T16:04:17Z",
+      "side": 1,
+      "message": "It used to be. We\u0027re discussing possible instabilities than a floating head or branch can cause. See ML.\n\nWhat we\u0027ll likely do is to have SRCREV fixed but allow a flag to override it to tip. \n\nMaybe we\u0027ll do:\n\nSRC_URI \u003d \"foo://bar.baz;branch\u003d${AGLBRANCH}\"\nSRCREV \u003d \"128390185910823901\"\nSRC_REV_bleeding \u003d \"${AUTOREV}\"\n\nThis is just a draft.",
+      "parentUuid": "9adffdf1_5e885922",
+      "revId": "78f9a93769da7f6092963beb48e0a62594c1fb75",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9adffdf1_9ebd6105",
         "filename": "recipes-demo-hmi/high-level-viwi-service/high-level-viwi-service.bb",
         "patchSetId": 3
