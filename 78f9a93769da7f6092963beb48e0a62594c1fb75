@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9adffdf1_5e885922",
+        "filename": "recipes-demo-hmi/high-level-viwi-service/high-level-viwi-service.bb",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 625
+      },
+      "writtenOn": "2017-07-10T15:15:15Z",
+      "side": 1,
+      "message": "Ok, I thought that on demo apps it was acceptable.\n\nNo pb, I fix that",
+      "parentUuid": "9adffdf1_7e043d15",
+      "revId": "78f9a93769da7f6092963beb48e0a62594c1fb75",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9adffdf1_9ebd6105",
         "filename": "recipes-demo-hmi/high-level-viwi-service/high-level-viwi-service.bb",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-07-08T05:08:01Z",
       "side": 1,
       "message": "If you have build time dependency, please use DEPENDS.\nIf not, please change your description.\n\nAlso please remove space after first quotation",
+      "revId": "78f9a93769da7f6092963beb48e0a62594c1fb75",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9adffdf1_7e8d1d31",
+        "filename": "recipes-demo-hmi/high-level-viwi-service/high-level-viwi-service.bb",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 625
+      },
+      "writtenOn": "2017-07-10T15:15:15Z",
+      "side": 1,
+      "message": "Yes, my bad wrong comment due to copy paste abuse...",
+      "parentUuid": "9adffdf1_9ebd6105",
       "revId": "78f9a93769da7f6092963beb48e0a62594c1fb75",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
