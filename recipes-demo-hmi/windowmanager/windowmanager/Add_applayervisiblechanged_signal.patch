@@ -1,0 +1,63 @@
+diff --git a/interfaces/windowmanager.xml b/interfaces/windowmanager.xml
+index f288b32..b157f34 100644
+--- a/interfaces/windowmanager.xml
++++ b/interfaces/windowmanager.xml
+@@ -172,6 +172,18 @@
+ 			<arg name="visible" type="b"/>
+ 		</signal>
+ 
++                <!--
++                  appLayerVisibleChanged:
++                  @app_pid: The pid of the app that changed.
++                  @visible: True, if the app layer is visible.
++
++                  This is emitted when the visible property of the app layer changes.
++                -->
++                <signal name="appLayerVisibleChanged">
++                        <arg name="app_pid" type="i"/>
++                        <arg name="visible" type="b"/>
++                </signal>
++
+ 		<!--
+ 		  showLayer:
+ 		  @layer: The ID of the layer to show. POPUP=0, HOMESCREEN_OVERLAY=1, APPS=2, HOMESCREEN=3
+diff --git a/windowmanager/src/windowmanager.cpp b/windowmanager/src/windowmanager.cpp
+index ea5a279..36be205 100644
+--- a/windowmanager/src/windowmanager.cpp
++++ b/windowmanager/src/windowmanager.cpp
+@@ -671,6 +671,7 @@ void WindowManager::hideLayer(int layer)
+         if (layer == 2) {
+             /* clear pending flag */
+             m_pending_to_show = -1;
++            appLayerVisibleChanged(-1, false);
+         }
+         renderLayers();
+     }
+@@ -782,6 +783,7 @@ void WindowManager::showAppLayer(int app_pid)
+     if (i != m_appLayers.end()) {
+         qDebug("Found layer(%d) to show for app(pid=%d)", m_showLayers[2], surf_pid);
+         m_showLayers[2] = i.value();
++        appLayerVisibleChanged(app_pid, true);
+     } else {
+         QMap<pid_t, t_ilm_surface>::const_iterator j = m_appSurfaces.find(surf_pid);
+         /* check if this app is registered */
+@@ -831,6 +833,7 @@ void WindowManager::showAppLayer(const QString &app_id, int app_pid)
+     if (i != m_appLayers.end()) {
+         qDebug("Found layer(%d) to show for app(pid=%d)", m_showLayers[2], surf_pid);
+         m_showLayers[2] = i.value();
++		appLayerVisibleChanged(app_pid, true);
+     } else {
+         QMap<pid_t, t_ilm_surface>::const_iterator j = m_appSurfaces.find(surf_pid);
+         /* check if this app is registered */
+diff --git a/windowmanager/src/windowmanager.hpp b/windowmanager/src/windowmanager.hpp
+index 12643e7..6ad49ad 100644
+--- a/windowmanager/src/windowmanager.hpp
++++ b/windowmanager/src/windowmanager.hpp
+@@ -138,6 +138,7 @@ public Q_SLOTS: // METHODS
+ 
+ Q_SIGNALS: // SIGNALS
+     void surfaceVisibilityChanged(int surfaceId, bool visible);
++    void appLayerVisibleChanged(int app_id, bool visible);
+ };
+ 
+ #endif // WINDOWMANAGER_HPP
