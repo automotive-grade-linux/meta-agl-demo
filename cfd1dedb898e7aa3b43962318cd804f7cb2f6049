@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9adffdf1_11acffec",
+        "filename": "recipes-demo-hmi/navigation/navigation_git.bb",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-07-28T17:18:05Z",
+      "side": 1,
+      "message": "Changhyeok: problem is likely that RDEPENDS_${PN} is not autodetecting within the wgt file. Thats also not intended.\n\nWe must convert it to a full application wgt.",
+      "parentUuid": "9adffdf1_d15e7712",
+      "revId": "cfd1dedb898e7aa3b43962318cd804f7cb2f6049",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9adffdf1_719b0bca",
         "filename": "recipes-demo-hmi/navigation/poiapp_git.bb",
         "patchSetId": 2
