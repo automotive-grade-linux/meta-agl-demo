@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5ac10518_ed92c59e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 299
+      },
+      "writtenOn": "2017-08-01T06:55:56Z",
+      "side": 1,
+      "message": "navigation,poiapp: ....... is better. just my opinion.",
+      "revId": "cfd1dedb898e7aa3b43962318cd804f7cb2f6049",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9adffdf1_d15e7712",
         "filename": "recipes-demo-hmi/navigation/navigation_git.bb",
         "patchSetId": 2
