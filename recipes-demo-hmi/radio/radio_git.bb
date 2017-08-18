@@ -37,3 +37,5 @@ FILES_${PN} += " \
 	/home/root/app-data/radio/presets-*.conf \
 	/home/root/app-data/radio/presets.conf \
 "
+
+RDEPENDS_${PN} += " agl-service-radio"
