@@ -52,7 +52,6 @@ AGL_APPS = " \
     radio \
     settings \
     high-level-viwi-service \
-    low-can-demo \
     "
 
 RDEPENDS_${PN}_append = " \
