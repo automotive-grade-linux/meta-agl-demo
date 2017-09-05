@@ -12,3 +12,4 @@ ALLOW_EMPTY_${PN} = "1"
 RDEPENDS_${PN} += "\
     sdl-core \
     "
+RDEPENDS_${PN}_porter := ""
