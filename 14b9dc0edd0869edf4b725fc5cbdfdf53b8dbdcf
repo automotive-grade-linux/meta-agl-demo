@@ -16,6 +16,24 @@
       "revId": "14b9dc0edd0869edf4b725fc5cbdfdf53b8dbdcf",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ac10518_87e2fad3",
+        "filename": "recipes-demo-hmi/radio/radio_git.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-09-06T08:29:16Z",
+      "side": 1,
+      "message": "I don\u0027t know for runtime dependencies (I guess no).\nHere, it\u0027s build dependencies.\nI don\u0027t check the build history of this package, just fix current issue.",
+      "parentUuid": "5ac10518_878d1a34",
+      "revId": "14b9dc0edd0869edf4b725fc5cbdfdf53b8dbdcf",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
