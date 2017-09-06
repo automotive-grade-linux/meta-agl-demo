@@ -2,6 +2,8 @@ FILESEXTRAPATHS_prepend := "${THISDIR}/${PN}:"
 
 DEPENDS_append_koelsch = " libegl"
 DEPENDS_append_porter = " libegl"
+DEPENDS_append_h3ulcb = " wayland-kms libgbm"
+DEPENDS_append_m3ulcb = " wayland-kms libgbm"
 
 PACKAGECONFIG_WAYLAND = "${@bb.utils.contains('DISTRO_FEATURES', 'wayland', 'wayland', '', d)}"
 PACKAGECONFIG_GL = "${@bb.utils.contains('DISTRO_FEATURES', 'opengl', 'gles2', '', d)}"
