@@ -12,6 +12,10 @@ DEPENDS = " \
           wayland libdbus-c++ af-main \
           "
 
+
+DEPENDS_append_h3ulcb = " wayland-kms libgbm"
+DEPENDS_append_m3ulcb = " wayland-kms libgbm"
+
 RDEPENDS_${PN} = " flite openjtalk glib-2.0 freetype sqlite3 wayland zlib expat openssl \
                    wayland libdbus-c++ af-main "
 
