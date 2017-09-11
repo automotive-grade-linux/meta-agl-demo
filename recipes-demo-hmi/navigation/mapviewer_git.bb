@@ -9,6 +9,8 @@ DEPENDS = " \
 
 RDEPENDS_${PN} = " navigation "
 
+DEPENDS_append_ulcb = " wayland-kms libgbm"
+
 SRCREV="348edb91ab6ea94e0d60c5a1789e1e9c2ae961c6"
 SRC_URI="git://github.com/AGLExport/mapviwer.git"
 
