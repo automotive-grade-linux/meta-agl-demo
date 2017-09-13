@@ -14,3 +14,4 @@ ALLOW_EMPTY_${PN} = "1"
 
 RDEPENDS_${PN} += "\
     "
+DEPENDS += " opencv "
