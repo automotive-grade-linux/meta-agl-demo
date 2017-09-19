@@ -1,0 +1,25 @@
+From 26f98f7b89bb3c4812a56266d4fc5b42147107ef Mon Sep 17 00:00:00 2001
+From: Sahaj Sarup <sahaj.sarup@linaro.org>
+Date: Tue, 19 Sep 2017 22:29:24 +0530
+Subject: [PATCH] include ? and remove duplicate @
+
+---
+ imports/agl-demo-controls/Symbols.qml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/imports/agl-demo-controls/Symbols.qml b/imports/agl-demo-controls/Symbols.qml
+index a47ccea..5ecffe9 100644
+--- a/imports/agl-demo-controls/Symbols.qml
++++ b/imports/agl-demo-controls/Symbols.qml
+@@ -46,7 +46,7 @@ AbstractKeyboard {
+             }
+ 
+             Repeater {
+-                model: ['@', '#', '%', '&', '*', '-', '+', '(', ')']
++                model: ['?', '#', '%', '&', '*', '-', '+', '(', ')']
+                 delegate: Key {
+                     text: model.modelData
+                     Layout.preferredWidth: 2
+-- 
+2.7.4
+
