@@ -14,7 +14,7 @@ DEPENDS = "af-binder json-c"
 RDEPENDS_${PN} = "agl-service-homescreen-2017"
 
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/p/src/libhomescreen.git;protocol=http;branch=sandbox/yuta-d/hmi-framework"
-SRCREV = "dcbd30e1ff21b6dbdf1955c3741e7ee77786e96f"
+SRCREV = "390902a6b002c6af183c939749fdebfcc4b3e839"
 S = "${WORKDIR}/git"
 
 inherit cmake
