@@ -1,0 +1,8 @@
+Code-Review+1: Scott Murray <scott.murray@konsulko.com>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Fri, 10 Nov 2017 14:35:09 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/11785
+Project: AGL/meta-agl-demo
+Branch: refs/heads/master
