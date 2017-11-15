@@ -21,3 +21,9 @@ RDEPENDS_${PN} += " \
             agl-service-wifi"
 
 inherit qmake5 aglwgt
+
+do_configure_prepend() {
+#DISTRO_VERSION
+sed -i -e "s#@INSERT_DISTRO_VER@#${DISTRO_VERSION} (${DISTRO_CODENAME})#g" app/version/Version.qml
+
+}
