@@ -26,5 +26,6 @@ do_install_append () {
         echo "hdm_dim2" > ${D}${sysconfdir}/modules-load.d/hdm_dim2.conf
         echo "hdm_usb" > ${D}${sysconfdir}/modules-load.d/hdm_usb.conf
         echo "mostcore" > ${D}${sysconfdir}/modules-load.d/mostcore.conf
+        echo "default_conf" > ${D}${sysconfdir}/modules-load.d/default_conf.conf
     fi
 }
