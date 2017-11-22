@@ -31,6 +31,7 @@ MOST_DRIVERS_remove_porter = "most"
 MOST_HVAC = " "
 MOST_HVAC_append = " \
     ${MOST_DRIVERS} \
+    packagegroup-unicens-config \
     "
 
 # can-lin is a binary and only for porter :(
@@ -62,6 +63,7 @@ RDEPENDS_${PN}_append = " \
     ${MAPVIEWER} \
     ${MOST_HVAC} \
     ${AGL_APPS} \
+    packagegroup-unicens-config \
     "
 
 
