@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dabed58f_54d81fef",
+        "filename": "recipes-platform/packagegroups/files/unicens-config.service",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-11-22T19:30:18Z",
+      "side": 1,
+      "message": "This needs to be in\n  meta-agl-demo/recipes-config/unicens-config/files/unicens-config.service.\n\nContent is fine.",
+      "revId": "8092a92dcb8a61725c15f9440bad9b1adf4ff984",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_f4e4b3ad",
+        "filename": "recipes-platform/packagegroups/files/unicens-config.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-11-22T19:30:18Z",
+      "side": 1,
+      "message": "This needs to be in:\n  meta-agl-demo/recipes-config/unicens-config/files/\n\nIs this the config for the starter-kit ?\n\nWe should note this maybe. \n\nWhat if more devices are added (e.g. a 2nd slim module) ?",
+      "revId": "8092a92dcb8a61725c15f9440bad9b1adf4ff984",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_14e2a79f",
+        "filename": "recipes-platform/packagegroups/packagegroup-agl-demo-platform.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-11-22T19:30:18Z",
+      "side": 1,
+      "message": "Wrong. The package should only be named \n\u0027unicens-config\u0027.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "8092a92dcb8a61725c15f9440bad9b1adf4ff984",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_b4ee3b8a",
+        "filename": "recipes-platform/packagegroups/packagegroup-agl-demo-platform.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-11-22T19:30:18Z",
+      "side": 1,
+      "message": "You add it twice ... ${MOST_HVAC} is already added 2 lines above.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "8092a92dcb8a61725c15f9440bad9b1adf4ff984",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_34db2bef",
+        "filename": "recipes-platform/packagegroups/packagegroup-unicens-config.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-11-22T19:30:18Z",
+      "side": 1,
+      "message": "This needs to be in \n meta-agl-demo/recipes-config/unicens-config_1.0.bb\n\nIt is NOT a packagegroup.\n\nThe content is fine, just the name is not.",
+      "revId": "8092a92dcb8a61725c15f9440bad9b1adf4ff984",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
