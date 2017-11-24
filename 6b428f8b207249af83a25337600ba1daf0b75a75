@@ -22,6 +22,30 @@
       "revId": "6b428f8b207249af83a25337600ba1daf0b75a75",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_2a13c05d",
+        "filename": "recipes-demo-hmi/settings/settings_git.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2017-11-24T11:56:01Z",
+      "side": 1,
+      "message": "This should not be done in recipe but in qmake. See #11973",
+      "parentUuid": "dabed58f_16aaaf70",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 98
+      },
+      "revId": "6b428f8b207249af83a25337600ba1daf0b75a75",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
