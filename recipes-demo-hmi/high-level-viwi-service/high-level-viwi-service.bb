@@ -6,9 +6,9 @@ LICENSE     = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=5de84541278ea4e62cacfdc0f890c459"
 
 SRC_URI = "gitsm://github.com/iotbzh/high-level-viwi-service.git;protocol=https"
-SRCREV  = "c4935e58769966a9b79b21c45798ab8828fe0ad0"
+SRCREV  = "42cd0f2e981a53faf45d0eb45a419b5e570afb5c"
 
-PV = "4.0+git${SRCPV}"
+PV = "5.0+git${SRCPV}"
 S  = "${WORKDIR}/git"
 
 # Run-time dependencies
