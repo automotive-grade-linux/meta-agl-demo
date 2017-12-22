@@ -18,3 +18,5 @@ S  = "${WORKDIR}/git"
 DEPENDS = "rtl-sdr glib-2.0 pulseaudio alsa-lib"
 
 inherit cmake aglwgt pkgconfig
+
+EXTRA_OECMAKE_append_m3ulcb = " -DHAVE_KINGFISHER=1"
