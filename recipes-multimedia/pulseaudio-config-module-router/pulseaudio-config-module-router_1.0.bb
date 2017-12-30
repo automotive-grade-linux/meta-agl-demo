@@ -10,4 +10,4 @@ do_install () {
 }
 
 RDEPENDS_${PN} = "module-router"
-RPROVIDES_${PN} = "virtual/pulseaudio-config"
+PROVIDES_${PN} = "virtual/pulseaudio-config"
