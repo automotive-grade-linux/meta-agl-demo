@@ -1,0 +1,9 @@
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-build+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+1: Tasuku Suzuki <tasuku.suzuki@qt.io>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Fri, 05 Jan 2018 17:49:31 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/13099
+Project: AGL/meta-agl-demo
+Branch: refs/heads/master
