@@ -11,7 +11,7 @@ PV = "1.0+git${SRCPV}"
 
 inherit cmake aglwgt pkgconfig
 
-S = "${WORKDIR}/git/agl-identity-service"
+S = "${WORKDIR}/git"
 
 DEPENDS = "curl af-binder json-c systemd"
 
