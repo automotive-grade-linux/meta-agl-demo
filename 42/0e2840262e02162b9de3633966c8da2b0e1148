@@ -1,0 +1,7 @@
+Code-Review+2: ronan Le Martret <ronan.lemartret@iot.bzh>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Fri, 19 Jan 2018 10:28:12 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/13257
+Project: AGL/meta-agl-demo
+Branch: refs/heads/sandbox/ronan/rocko
