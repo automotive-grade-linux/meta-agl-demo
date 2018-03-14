@@ -39,6 +39,10 @@ AGL_APPS = " \
     virtual/mixer \
     "
 
+AGL_HTML5_APPS = " \
+    afm-widget-examples \
+    "
+
 QTAGLEXTRAS = "${@bb.utils.contains("DISTRO_FEATURES", "agl-hmi-framework", " qtaglextras", "",d)}"
 QTAGLEXTRAS_append = " libqtappfw"
 
@@ -81,4 +85,5 @@ RDEPENDS_${PN}_append = " \
     ${CLUSTER_SUPPORT} \
     ${DEMO_PRELOAD} \
     ${HOMESCREEN} \
+    ${AGL_HTML5_APPS} \
     "
