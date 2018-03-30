@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5aaae553_023a72cd",
+        "filename": "recipes-multimedia/lightmediascanner/lightmediascanner_%.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2018-03-30T13:15:16Z",
+      "side": 1,
+      "message": "hmm are these all we need ?",
+      "revId": "155ab788720321b2cbfafb2cd78787265034ec47",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
