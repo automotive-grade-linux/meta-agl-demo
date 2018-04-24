@@ -26,6 +26,7 @@ AUDIO-NEW = "packagegroup-agl-audio"
 
 RDEPENDS_${PN} += "\
     packagegroup-agl-appfw \
+    weston weston-init weston-ini-conf wayland-ivi-extension \
     libqtappfw \
     ${@bb.utils.contains('DISTRO_FEATURES', 'agl-hmi-framework', '${HOMESCREEN-NEW}', '${HOMESCREEN-OLD}', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'agl-audio-4a-framework', '${AUDIO-NEW}', '${AUDIO-OLD}', d)} \
