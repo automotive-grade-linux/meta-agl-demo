@@ -16,7 +16,7 @@ RDEPENDS_${PN} += "\
     "
 
 RDEPENDS_${PN} += "\
-    packagegroup-agl-image-weston \
+    packagegroup-agl-profile-graphical-qt5 \
     packagegroup-agl-demo \
     "
 
