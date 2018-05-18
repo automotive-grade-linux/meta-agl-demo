@@ -1,0 +1,10 @@
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-build+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+1: Matt Porter <mporter@konsulko.com>
+Code-Review+1: Thomas Rini <trini@konsulko.com>
+Code-Review+2: Walt Miner <walt@linux.com>
+Submitted-by: Walt Miner <walt@linux.com>
+Submitted-at: Fri, 18 May 2018 14:20:11 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/13957
+Project: AGL/meta-agl-demo
+Branch: refs/heads/eel
