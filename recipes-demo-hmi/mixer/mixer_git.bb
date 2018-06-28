@@ -21,6 +21,6 @@ DEPENDS += "qtquickcontrols2 \
             qlibwindowmanager \
 "
 
-PROVIDES += "virtual/mixer"
+RPROVIDES_${PN} += "virtual/mixer"
 
 inherit qmake5 aglwgt
