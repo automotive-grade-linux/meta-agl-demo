@@ -1,0 +1,25 @@
+From 58f4ce1a2f6ec2a9f460946d80c1719a419ea35b Mon Sep 17 00:00:00 2001
+From: archana gondane <archana.gondane@sasken.com>
+Date: Tue, 29 May 2018 14:33:13 +0530
+Subject: [PATCH] Disabled WITH_DLT_USE_IPV6
+
+---
+ CMakeLists.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index e6b44a2..ac4cbfc 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -76,7 +76,7 @@ option(WITH_DLT_CXX11_EXT     "Set to ON to build C++11 extensions"
+ option(WITH_DLT_COREDUMPHANDLER     "EXPERIMENTAL! Set to ON to build src/core_dump_handler binaries. EXPERIMENTAL"                   OFF)
+ option(WITH_DLT_LOGSTORAGE_CTRL_UDEV "PROTOTYPE! Set to ON to build logstorage control application with udev support" OFF)
+ option(WITH_DLT_LOGSTORAGE_CTRL_PROP "PROTOTYPE! Set to ON to build logstorage control application with proprietary support" OFF)
+-option(WITH_DLT_USE_IPv6       "Set to ON for IPv6 support"                                                     ON)
++option(WITH_DLT_USE_IPv6       "Set to ON for IPv6 support"                                                     OFF)
+ option(WITH_DLT_KPI        	  "Set to ON to build src/kpi binaries"                                             ON)
+ # RPM settings
+ set( GENIVI_RPM_RELEASE "1")#${DLT_REVISION}")
+-- 
+2.7.4
+
