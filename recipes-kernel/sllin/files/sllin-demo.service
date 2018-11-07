@@ -1,0 +1,11 @@
+[Unit]
+Description = LIN DEMO startup
+After=afm-system-daemon.service
+ 
+[Service]
+Type=simple
+ExecStartPre=/usr/sbin/ldattach 25 /dev/ttySC2
+ExecStart=/usr/bin/send_sllin_init_command.sh
+ 
+[Install]
+WantedBy=default.target
