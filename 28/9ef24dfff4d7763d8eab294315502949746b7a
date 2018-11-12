@@ -1,0 +1,7 @@
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Mon, 12 Nov 2018 17:11:19 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/17869
+Project: AGL/meta-agl-demo
+Branch: refs/heads/flounder
