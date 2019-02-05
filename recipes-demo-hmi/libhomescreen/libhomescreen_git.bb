@@ -15,7 +15,7 @@ inherit cmake
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/p/src/libhomescreen.git;protocol=https;branch=${AGL_BRANCH} \
 	   file://org.agl.statusbar.conf \
 	  "
-SRCREV = "c0146077906057bf97688a617870228eaad0cf54"
+SRCREV = "93ed0898f29d33bc075acb02dc6d5935834d2299"
 S = "${WORKDIR}/git"
 
 do_install_append() {
