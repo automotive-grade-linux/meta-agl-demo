@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b05c86c8_0966a373",
+        "filename": "meta-agl-demo.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1525
+      },
+      "writtenOn": "2019-02-11T23:51:00Z",
+      "side": 1,
+      "message": "Anyone have any answers for these questions? I think question #1 is a \"yes\".  For question #2, what do people build the demo for?  More than just R-Car boards?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 55
+      },
+      "revId": "983ccd69dd6640fe5bdd0ee792a841bbd507c8dc",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f92ac9b0_27682f8b",
         "filename": "meta-agl-demo.md",
         "patchSetId": 1
@@ -48,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "d590d4f0_0d92309f",
+        "filename": "meta-agl-demo.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1525
+      },
+      "writtenOn": "2019-02-11T23:51:00Z",
+      "side": 1,
+      "message": "Jose - Are you saying that the \"meta-security\" layer depends on the \"meta-intel-iot-security\" layer? Or, are you saying that for the \"flounder\" release, the \"agl-appfw-smack\" feature depends on the \"meta-security\" layer rather than the \"meta-intel-iot-security\" layer?",
+      "parentUuid": "6c0f59e9_39242e05",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 1
+      },
+      "revId": "983ccd69dd6640fe5bdd0ee792a841bbd507c8dc",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "daf995e2_ad387b28",
         "filename": "meta-agl-demo.md",
         "patchSetId": 1
@@ -64,6 +111,76 @@
         "startChar": 0,
         "endLine": 122,
         "endChar": 63
+      },
+      "revId": "983ccd69dd6640fe5bdd0ee792a841bbd507c8dc",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f803d642_a9425a2b",
+        "filename": "meta-agl-demo.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1525
+      },
+      "writtenOn": "2019-02-11T23:51:00Z",
+      "side": 1,
+      "message": "The https://github.com/konsulko/meta-rust repo is a fork off of OpenEmbedded\u0027s https://github.com/meta-rust/meta-rust repo, which is in their \"Layer Index\" of approved Yocto Layers.  I noticed that the \"konsulko\" fork is 250 commits behind the OE version.  I am leaving the dependency in for now since you were not sure about \"Flounder\" needing it or not.  However, I am changing the URI to the OE version of the repo.",
+      "parentUuid": "daf995e2_ad387b28",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 63
+      },
+      "revId": "983ccd69dd6640fe5bdd0ee792a841bbd507c8dc",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7c4cafb_b4d44dde",
+        "filename": "meta-agl-demo.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1525
+      },
+      "writtenOn": "2019-02-11T23:51:00Z",
+      "side": 1,
+      "message": "I am confused by this section.  I see where the \"agl-demo-platform.bb\" recipe only does IMAGE_INSTALL only the \"packagegroup-agl-demo-platform\" packagegroup.  There is a comment implying you add demo apps but I don\u0027t see that in the recipe (https://git.automotivelinux.org/AGL/meta-agl-demo/tree/recipes-platform/images/agl-demo-platform.bb).  \n\nAnd, does the rest of the section where it says the \"agl-demo-platform\" contains the following four packagegroups: ... mean the resulting \"agl-demo-platform\" image has those four packagegroups?  I don\u0027t see how the recipe that builds that image is including those packagegroups except for the \"packagegroup-agl-demo-platform\" packagegroup.  Can someone explain this?",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 36
+      },
+      "revId": "983ccd69dd6640fe5bdd0ee792a841bbd507c8dc",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6cc22582_0deceb7e",
+        "filename": "meta-agl-demo.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1525
+      },
+      "writtenOn": "2019-02-11T23:51:00Z",
+      "side": 1,
+      "message": "These packagegroups and the *-appfw* recipes appear to be only in the \"morty\" branch of meta-agl-demo.  These packagegroups do not apply to \"Flounder\"?",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 27
       },
       "revId": "983ccd69dd6640fe5bdd0ee792a841bbd507c8dc",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
