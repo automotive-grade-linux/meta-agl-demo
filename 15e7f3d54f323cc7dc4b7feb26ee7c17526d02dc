@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e8fad8a_7a04886f",
+        "filename": "recipes-platform/images/agl-demo-platform-crosssdk.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2019-02-12T14:38:00Z",
+      "side": 1,
+      "message": "trailing whitespace ...",
+      "revId": "15e7f3d54f323cc7dc4b7feb26ee7c17526d02dc",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
