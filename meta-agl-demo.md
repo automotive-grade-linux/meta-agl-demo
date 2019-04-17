@@ -1,14 +1,10 @@
 ## Introduction
 
-The `meta-agl-demo` layer is the IVI demo layer that uses the core 
-AGL infrastructure provided through profiles.
-The layer sits on top of the profiles as follows:
-
-profile-core <- profile-gfx <- profile-gfx-qt5
-
+The `meta-agl-demo` layer is the reference user interface layer for the DEMO
+platform of Automotive Grade Linux (AGL).
 The layer provides a reference platform and applications.
-The BitBake target name for the demo platform is `agl-demo-platform`,
-which is the full demo platform image.
+The BitBake target name for the DEMO platform is `agl-demo-platform`, which is
+the full DEMO platform image.
 
 ## Layer Dependencies
 
@@ -22,10 +18,8 @@ The `meta-agl-demo` layer has the following base dependencies:
 * Yocto Project Release:
 
   - URI: git://git.yoctoproject.org/poky
-  - Branch: "thud"
-  - Tested Revision: See the [`default.xml`](https://github.com/leon-anavi/AGL-repo/blob/master/default.xml)
-    manifest file for the `AGL-repo` repository for revision
-    information.
+  - Branch: "rocko"
+  - Tested Revision: TBD
 
 * AGL `meta-agl` Layer:
 
@@ -34,10 +28,8 @@ The `meta-agl-demo` layer has the following base dependencies:
 
 * OpenEmbedded `meta-openembedded` Layer:
 
-  - Branch: "thud"
-  - Tested Revision: See the [`default.xml`](https://github.com/leon-anavi/AGL-repo/blob/master/default.xml)
-    manifest file for the `AGL-repo` repository for revision
-    information.
+  - Branch: "rocko"
+  - Tested Revision: TBD
 
   Specifically, out of `meta-openembedded`, these sub-layers are used:
 
@@ -52,10 +44,20 @@ The `meta-agl-demo` layer has the following base dependencies:
   [OpenEmbedded Layer Index](https://layers.openembedded.org/layerindex/branch/master/layers/):
 
   - URI: https://github.com/meta-qt5/meta-qt5.git
-  - Branch:   "thud"
-  - Tested Revision: See the [`default.xml`](https://github.com/leon-anavi/AGL-repo/blob/master/default.xml)
-    manifest file for the `AGL-repo` repository for revision
-    information.
+  - Branch:   "rocko"
+  - Tested Revision: TBD
+
+### Hardware Dependencies
+
+Aside from the previously listed base dependencies, if you are using a
+[supported Renesas board](../../../../getting_started/en/dev/reference/machines/renesas.html)
+supported Renesas board, these dependencies exist:
+
+* AGL's `meta-renesas` Layer:
+
+  - URI: https://gerrit.automotivelinux.org/gerrit/AGL/meta-renesas
+  - Branch: "agl-1.0-bsp-1.8.0"
+  - Tested Revision: 82611ccadef36ab0b8a6fd6fb1cf055e115f1ef5 (or later)
 
 ### Feature Dependencies
 
@@ -63,25 +65,11 @@ The `meta-agl-demo` layer has the following AGL
 [feature](../../../../getting_started/en/dev/reference/image-workflow-initialize-build-environment.html#agl-features)
 dependencies:
 
-**The `agl-appfw-smack` Feature:**
-
-<!--
-* Yocto Project `meta-intel-iot-security` Layer from the OpenEmbedded Layer Index:
-
-  - URI: https://github.com/01org/meta-intel-iot-security
-  - Branch: "thud"
-  - Tested Revision: See the [`default.xml`](https://github.com/leon-anavi/AGL-repo/blob/master/default.xml)
-    manifest file for the `AGL-repo` repository for revision
-    information.
--->
-
 * Yocto Project `meta-security` Layer:
 
   - URI: https://git.yoctoproject.org/cgit/cgit.cgi/meta-security
-  - Branch: "master"
-  - Tested Revision: See the [`default.xml`](https://github.com/leon-anavi/AGL-repo/blob/master/default.xml)
-    manifest file for the `AGL-repo` repository for revision
-    information.
+  - Branch: "rocko"
+  - Tested Revision: TBD
 
 * AGL's `meta-app-framework` Layer Within the `meta-agl-extra` Layer:
 
@@ -98,10 +86,8 @@ dependencies:
 * OpenEmbedded's `meta-openembedded` Layer:
 
   - URI: https://github.com/openembedded/meta-openembedded
-  - Branch: "thud"
-  - Tested Revision: See the [`default.xml`](https://github.com/leon-anavi/AGL-repo/blob/master/default.xml)
-    manifest file for the `AGL-repo` repository for revision
-    information.
+  - Branch: "rocko"
+  - Tested Version: TBD
 
     In particular, the `meta-openembedded` layer depends on the following
     sub-layers:
@@ -109,15 +95,11 @@ dependencies:
       - `meta-filesystems`
       - `meta-ruby`
 
-<!--
 * OpenEmbedded's `meta-rust` Layer:
 
   - URI: https://github.com/meta-rust/meta-rust
-  - Branch: "thud"
-  - Tested Revision: See the `[default.xml](https://github.com/leon-anavi/AGL-repo/blob/master/default.xml)`
-    manifest file for the `AGL-repo` repository for revision
-    information.
--->
+  - Branch: "rocko"
+  - Tested Revision: TBE
 
 **The `agl-netboot` Feature:**
 
@@ -142,16 +124,15 @@ the `packagegroup-agl-demo-platform` packagegroup
 [here](https://git.automotivelinux.org/AGL/meta-agl-demo/tree/recipes-platform/images/agl-demo-platform.bb).
 
 As meta-agl's design of packagegroups, the `agl-demo-platform.bb` recipe installs
-the `packagegroup-agl-demo-platform` packagegroup, which pulls in the following
-packages of the DEMO applications:
+only `packagegroup-agl-demo-platform` and the packages of the DEMO applications.
 
-  * `agl-demo-platform`
+``agl-demo-platform`` contains the following four packagegroups:
+
   * `packagegroup-agl-image-minimal`
   * `packagegroup-agl-image-ivi`
   * `packagegroup-ivi-common-core`
   * `packagegroup-agl-demo-platform`
 
-<!--
 ### packagegroup-agl-appfw*
 
 These packagegroups contain packages for the AGL distribution's
@@ -172,4 +153,4 @@ framework of AGL Distro.
 Because the `packagegroup-agl-demo-qt-examples` is not mandatory for
 the AGL Application Framework and the AGL DEMO, the packagegroup is added
 to the layer's `local.conf` file only when needed.
--->
+
