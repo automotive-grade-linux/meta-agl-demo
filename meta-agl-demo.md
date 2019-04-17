@@ -61,15 +61,9 @@ supported Renesas board, these dependencies exist:
 
 ### Feature Dependencies
 
-**The `agl-appfw-smack` Feature:**
-
-<!--
-* Yocto Project `meta-intel-iot-security` Layer from the OpenEmbedded Layer Index:
-
-  - URI: https://github.com/01org/meta-intel-iot-security
-  - Branch: "rocko"
-  - Tested Revision: TBD
--->
+The `meta-agl-demo` layer has the following AGL
+[feature](../../../../getting_started/en/dev/reference/image-workflow-initialize-build-environment.html#agl-features)
+dependencies:
 
 * Yocto Project `meta-security` Layer:
 
@@ -159,3 +153,4 @@ framework of AGL Distro.
 Because the `packagegroup-agl-demo-qt-examples` is not mandatory for
 the AGL Application Framework and the AGL DEMO, the packagegroup is added
 to the layer's `local.conf` file only when needed.
+
