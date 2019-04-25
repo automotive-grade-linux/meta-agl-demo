@@ -1,0 +1,5 @@
+Submitted-by: José Bollo <jose.bollo@iot.bzh>
+Submitted-at: Thu, 25 Apr 2019 11:33:06 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/21158
+Project: AGL/meta-agl-demo
+Branch: refs/heads/sandbox/jobol/wip-mu
