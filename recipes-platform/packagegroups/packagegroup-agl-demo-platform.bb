@@ -46,6 +46,7 @@ AGL_APPS = " \
     poiapp \
     radio \
     settings \
+    taskmanager \
     high-level-viwi-service \
     agl-service-signal-composer \
     low-can-demo \
