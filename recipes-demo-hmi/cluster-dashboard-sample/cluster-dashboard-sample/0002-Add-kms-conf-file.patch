@@ -1,0 +1,13 @@
+diff -urN a/kms.conf b/kms.conf
+--- a/kms.conf	1970-01-01 08:00:00.000000000 +0800
++++ b/kms.conf	2019-07-01 13:26:28.380884742 +0800
+@@ -0,0 +1,9 @@
++{
++    "device": "/dev/dri/card0",
++    "outputs": [
++      {
++        "name":"LVDS1",
++        "mode":"off"
++      }
++    ]
++}
