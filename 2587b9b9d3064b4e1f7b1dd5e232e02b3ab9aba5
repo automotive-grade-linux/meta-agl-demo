@@ -79,6 +79,30 @@
       "revId": "2587b9b9d3064b4e1f7b1dd5e232e02b3ab9aba5",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b14338bc_a945cb4d",
+        "filename": "recipes-demo-hmi/html5-launcher/html5-launcher_git.bb",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2019-08-20T14:30:21Z",
+      "side": 1,
+      "message": "I don\u0027t see that very generic: nodejs is required because webpack is used but some projects may use different assembling tools (or no tools at all: having a singl html file can be considered as a webapp)\n\nFrom the Yocto POV, building a html5 app shouldn\u0027t be different from other apps: this means that everything must be solved using autobuild scripts and should also be buildable using the standard SDK \u003d\u003e adding another aglwgt-html5 class is the wrong path IMO.\n\nAlso keep in mind that an app may not be only a UI, but also a UI + bindings and other data. So the proper way is probably to extend the existing cmake templates (gerrit:src/cmake-apps-module) to provide a simple way to build the webapp (i.e.: call npm install, npm run build etc. from the CMakefile, as part of a more global build process). @Romain, can you provide your feedback?",
+      "parentUuid": "88fad768_eeb4308f",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "2587b9b9d3064b4e1f7b1dd5e232e02b3ab9aba5",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
