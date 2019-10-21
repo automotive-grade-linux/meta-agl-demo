@@ -17,4 +17,4 @@ S = "${WORKDIR}/git"
 
 inherit cmake_qt5 pkgconfig aglwgt
 
-RDEPENDS_${PN} =  "qtbase"
+RDEPENDS_${PN} =  "qtbase libqtappfw"
