@@ -18,6 +18,8 @@ RDEPENDS_${PN} += "\
     packagegroup-agl-ivi-connectivity \
     packagegroup-agl-ivi-graphics \
     packagegroup-agl-ivi-multimedia \
+    packagegroup-agl-core-navigation \
+    packagegroup-agl-ivi-services \
     "
 #    packagegroup-agl-ivi-automotive \
 #    packagegroup-agl-ivi-speech-services \
