@@ -9,18 +9,19 @@ DEPENDS = "\
         qtbase \
         qtdeclarative \
         qtquickcontrols2 \
-        agl-service-homescreen \
-        agl-service-windowmanager \
         agl-service-weather \
         libqtappfw \
-        qlibwindowmanager \
-        libhomescreen \
 	libafb-helpers-qt \
+	${@bb.utils.contains('DISTRO_FEATURES', 'agl-compositor', 'wayland-native wayland qtwayland qtwayland-native',\
+								  'agl-service-homescreen agl-service-windowmanager qlibwindowmanager libhomescreen', d)} \
 "
+
 
 inherit qmake5 systemd pkgconfig aglwgt
 
-SRC_URI = "git://gerrit.automotivelinux.org/gerrit/apps/homescreen;protocol=https;branch=${AGL_BRANCH}"
+DEV_AGL_BRANCH = "${@bb.utils.contains('DISTRO_FEATURES', 'agl-compositor', 'sandbox/mvlad/agl-compositor' , '${AGL_BRANCH}', d)}"
+
+SRC_URI = "git://gerrit.automotivelinux.org/gerrit/apps/homescreen;protocol=https;branch=${DEV_AGL_BRANCH}"
 SRCREV  = "${AGL_APP_REVISION}"
 
 PV      = "1.0+git${SRCPV}"
