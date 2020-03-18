@@ -11,9 +11,12 @@ SRCREV = "${AGL_APP_REVISION}"
 PV = "4.0+git${SRCPV}"
 S  = "${WORKDIR}/git"
 
+inherit cmake aglwgt
+
+DEPENDS_append += "libappcontroller"
+
 # Run-time dependencies
 RDEPENDS_${PN} += "agl-service-can-low-level"
 
-inherit cmake aglwgt
 
 AGLWGT_AUTOINSTALL_${PN} := "0"
