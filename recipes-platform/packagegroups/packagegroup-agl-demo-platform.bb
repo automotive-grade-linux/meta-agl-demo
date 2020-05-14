@@ -38,7 +38,8 @@ AGL_APPS = " \
     virtual/mixer \
     "
 
-QTAGLEXTRAS = "${@bb.utils.contains("DISTRO_FEATURES", "agl-hmi-framework", " qtaglextras", "",d)}"
+QTAGLEXTRAS_AGL_COMPOSITOR = "${@bb.utils.contains("DISTRO_FEATURES", "agl-compositor", "", " qtaglextras",d)}"
+QTAGLEXTRAS = "${@bb.utils.contains("DISTRO_FEATURES", "agl-hmi-framework", "${QTAGLEXTRAS_AGL_COMPOSITOR}", "",d)}"
 QTAGLEXTRAS_append = " libqtappfw"
 
 # add support for websocket in Qt and QML
