@@ -13,6 +13,8 @@ PV = "1.0+git${SRCPV}"
 S  = "${WORKDIR}/git"
 
 # build-time dependencies
-DEPENDS += "qtquickcontrols2 libhomescreen qlibhomescreen libwindowmanager qlibwindowmanager"
+DEPENDS += "qtquickcontrols2 libhomescreen qlibhomescreen"
+
+DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'agl-compositor', '', ' libwindowmanager qlibwindowmanager', d)}"
 
 inherit qmake5 aglwgt

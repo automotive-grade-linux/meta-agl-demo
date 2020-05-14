@@ -14,8 +14,9 @@ S  = "${WORKDIR}/git"
 
 # build-time dependencies
 DEPENDS += "qtquickcontrols2 libhomescreen \
-            qlibwindowmanager qttools-native \
-            qtaglextras libqtappfw"
+            qttools-native \
+            libqtappfw"
 RDEPENDS_${PN} = "agl-service-hvac"
 
+DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'agl-compositor', '', ' qtaglextras qlibwindowmanager', d)}"
 inherit qmake5 aglwgt

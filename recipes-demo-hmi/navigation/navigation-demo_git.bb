@@ -17,11 +17,11 @@ RPROVIDES_${PN} = "virtual/navigation"
 
 DEPENDS  += "qtquickcontrols2 \
              libhomescreen \
-             qlibwindowmanager \
              qtvirtualkeyboard \
              qtlocation \
             "
 
+DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'agl-compositor', '', ' qlibwindowmanager', d)}"
 RDEPENDS_${PN} = " \
              agl-service-gps \
              agl-service-geoclue \

@@ -18,8 +18,9 @@ DEPENDS += "qtquickcontrols2 \
             qtcharts \
             libqtappfw \
             libhomescreen \
-            qlibwindowmanager \
 "
+
+DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'agl-compositor', '', ' qlibwindowmanager', d)}"
 
 inherit qmake5 aglwgt
 

@@ -8,12 +8,11 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=ae6497158920d9524cf208c09cc4c984"
 
 DEPENDS += "qtquickcontrols2 \
             qlibhomescreen \
-            qlibwindowmanager \
             qtlocation \
-            qtaglextras \
             libqtappfw \
 "
 
+DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'agl-compositor', '', ' qtaglextras qlibwindowmanager', d)}"
 PV = "1.0+git${SRCPV}"
 
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/apps/ondemandnavi;protocol=https;branch=${AGL_BRANCH}"

@@ -10,13 +10,12 @@ DEPENDS = "\
         qtdeclarative \
         qtquickcontrols2 \
         agl-service-homescreen \
-        agl-service-windowmanager \
         agl-service-weather \
         libqtappfw \
-        qlibwindowmanager \
         libhomescreen \
 	libafb-helpers-qt \
 "
+DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'agl-compositor', '', ' agl-service-windowmanager qlibwindowmanager', d)}"
 
 inherit qmake5 systemd pkgconfig aglwgt
 

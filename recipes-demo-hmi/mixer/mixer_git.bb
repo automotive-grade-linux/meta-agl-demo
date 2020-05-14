@@ -15,10 +15,10 @@ S  = "${WORKDIR}/git"
 # build-time dependencies
 DEPENDS += "qtquickcontrols2 \
             qtwebsockets \
-            qtaglextras \
             libafb-helpers-qt \
 "
 
+DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'agl-compositor', '', ' qtaglextras', d)}"
 RDEPENDS_${PN} += "agl-service-audiomixer"
 
 PROVIDES += "virtual/mixer"

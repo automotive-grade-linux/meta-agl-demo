@@ -8,12 +8,12 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=ae6497158920d9524cf208c09cc4c984"
 
 DEPENDS = " \
 	qtquickcontrols2 \
-	qlibwindowmanager \
 	qlibhomescreen \
 	af-binder \
 	libqtappfw \
 "
 
+DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'agl-compositor', '', ' qlibwindowmanager', d)}"
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/apps/alexa-viewer;protocol=https;branch=${AGL_BRANCH}"
 SRCREV  = "${AGL_APP_REVISION}"
 
@@ -27,7 +27,8 @@ OECMAKE_CXX_FLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'agl-devel'
 RDEPENDS_${PN} = " \
 	libqtappfw \
 	libafbwsc \
-	qlibwindowmanager \
 	qlibhomescreen \
 	agl-service-voice-high-capabilities \
 "
+
+RDEPENDS_${PN} = "${@bb.utils.contains('DISTRO_FEATURES', 'agl-compositor', '', ' qlibwindowmanager', d)}"
