@@ -16,23 +16,22 @@ PACKAGES = "\
     "
 
 RDEPENDS_${PN} = " \
-  agl-service-windowmanager \
   agl-service-homescreen \
   homescreen \
-  libwindowmanager \
-  qlibwindowmanager \
   libhomescreen \
   qlibhomescreen \
-  runxdg \
   hmi-debug \
   launcher \
 "
 
+RDEPENDS_${PN}_append = "${@bb.utils.contains('DISTRO_FEATURES', 'agl-compositor', '', ' agl-service-windowmanager libwindowmanager qlibwindowmanager runxdg', d)}"
+
 # NOTE: Currently no coverage versions of these widgets, they should
 #       be added here when available.
 RDEPENDS_${PN}-devel = " \
-  agl-service-windowmanager-dbg \
   agl-service-homescreen-dbg \
   homescreen-dbg \
   launcher-dbg \
 "
+
+RDEPENDS_${PN}-devel_append = "${@bb.utils.contains('DISTRO_FEATURES', 'agl-compositor', '', ' agl-service-windowmanager-dbg', d)}"
