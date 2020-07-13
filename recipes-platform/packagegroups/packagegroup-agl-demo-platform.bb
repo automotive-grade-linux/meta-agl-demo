@@ -20,6 +20,7 @@ RDEPENDS_${PN} += "\
 RDEPENDS_${PN} += "\
     packagegroup-agl-profile-graphical-qt5 \
     packagegroup-hmi-framework \
+    ${@bb.utils.contains('AGL_CLOUDPROXY_WANTED','1', 'packagegroup-cloud-connectivity', '', d)} \
     packagegroup-agl-demo \
     "
 
