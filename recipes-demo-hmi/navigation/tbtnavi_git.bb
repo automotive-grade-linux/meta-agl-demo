@@ -16,6 +16,8 @@ DEPENDS += "qtbase \
             qlibhomescreen \
             qtlocation \
             libqtappfw \
+            wayland-native \
+            qtwayland-native \
 "
 
 PV = "1.0+git${SRCPV}"
