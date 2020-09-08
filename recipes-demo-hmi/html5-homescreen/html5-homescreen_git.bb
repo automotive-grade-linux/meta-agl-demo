@@ -7,7 +7,12 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 PV      = "1.0+git${SRCPV}"
 S       = "${WORKDIR}/git/"
 
-SRC_URI = "git://gerrit.automotivelinux.org/gerrit/apps/html5-homescreen;protocol=https;branch=${AGL_BRANCH}"
+SRC_URI = "\
+    git://gerrit.automotivelinux.org/gerrit/apps/html5-homescreen;protocol=https;branch=${AGL_BRANCH} \
+"
+
+SRC_URI_append_qemux86-64 = "file://0001-Disable-autostart-of-launcher-webapp.patch"
+
 SRCREV = "${AGL_APP_REVISION}"
 
 DEPENDS = "nodejs-native"
