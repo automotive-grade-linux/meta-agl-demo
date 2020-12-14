@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "02935c2d_30b9981c",
+        "filename": "classes/agl-graphical.bbclass",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2020-12-14T17:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c46e6435_9bc61c7b",
+      "revId": "4def65902e18092256bddec4484fe030d6c09e7e",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5eba5c1_0c5991b1",
         "filename": "conf/include/agl-cluster-demo-preload.inc",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "68c0a30c_e2fe4fdc",
+        "filename": "conf/include/agl-cluster-demo-preload.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2020-12-14T17:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5eba5c1_0c5991b1",
+      "revId": "4def65902e18092256bddec4484fe030d6c09e7e",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "286d0a10_580402c8",
         "filename": "conf/layer.conf",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "4def65902e18092256bddec4484fe030d6c09e7e",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "709eacc4_62891432",
+        "filename": "conf/layer.conf",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2020-12-14T17:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "286d0a10_580402c8",
+      "revId": "4def65902e18092256bddec4484fe030d6c09e7e",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
