@@ -4,7 +4,7 @@ HOMEPAGE    = "https://gerrit.automotivelinux.org/gerrit/apps/waltham-receiver.g
 SECTION     = "apps"
 
 LICENSE     = "Apache-2.0 & MIT"
-LIC_FILES_CHKSUM = "file://COPYING;md5=374fee6a7817f1e1a5a7bfb7b7989553"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=ae6497158920d9524cf208c09cc4c984"
 
 DEPENDS = " \
     waltham wayland wayland-native \
