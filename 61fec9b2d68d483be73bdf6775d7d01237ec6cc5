@@ -16,6 +16,24 @@
       "revId": "61fec9b2d68d483be73bdf6775d7d01237ec6cc5",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fb90959_7235dae5",
+        "filename": "recipes-wam/chromium/files/add-a-delay-to-agl-ready-event.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2349
+      },
+      "writtenOn": "2021-06-25T13:22:04Z",
+      "side": 1,
+      "message": "@Marius on my tests 500ms worked well - I did a lot of test runs, but I tested only on qemu\nWe can check on real hardware if this is reliable before merging it\n\nI got the idea of using 500ms from here https://gerrit.automotivelinux.org/gerrit/gitweb?p\u003dapps/homescreen.git;a\u003dblob;f\u003dhomescreen/src/main.cpp;h\u003d376644f3d55f79bb3215fb69cda00917e713d96c;hb\u003drefs/heads/master#l201, but I agree with you that we need to ensure it\u0027s enough time for wam",
+      "parentUuid": "2cf96146_1679c6ec",
+      "revId": "61fec9b2d68d483be73bdf6775d7d01237ec6cc5",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
     }
   ]
 }
