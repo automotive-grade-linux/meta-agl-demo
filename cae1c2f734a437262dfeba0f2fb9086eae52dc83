@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "917eb176_9e9c7dda",
+        "filename": "recipes-platform/packagegroups/packagegroup-agl-ivi-navigation.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2021-07-04T23:13:29Z",
+      "side": 0,
+      "message": "Hmm, tricky. Isn\u0027t the _append_agl-refhw-h3 better as it is independent of the agl-features\u0027ism ?",
+      "revId": "cae1c2f734a437262dfeba0f2fb9086eae52dc83",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    }
+  ]
+}
