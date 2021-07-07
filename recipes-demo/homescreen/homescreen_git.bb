@@ -18,6 +18,9 @@ DEPENDS = " \
     qtwayland-native \
 "
 
+# homescreen needs agl-shell, part of the agl-compositor package
+DEPENDS_append = " agl-compositor"
+
 PV      = "1.0+git${SRCPV}"
 
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/apps/homescreen;protocol=https;branch=${AGL_BRANCH}"
