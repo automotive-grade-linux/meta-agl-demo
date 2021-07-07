@@ -11,6 +11,8 @@ DEPENDS = " \
     gstreamer1.0 gstreamer1.0-plugins-base gstreamer1.0-plugins-bad \
 "
 
+# depends on agl-compositor package for agl-shell-desktop
+DEPENDS_append = " agl-compositor"
 PV = "1.0+git${SRCPV}"
 
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/apps/agl-cluster-demo-receiver;protocol=https;branch=${AGL_BRANCH}"
