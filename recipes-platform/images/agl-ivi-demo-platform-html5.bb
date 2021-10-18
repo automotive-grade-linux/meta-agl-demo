@@ -1,7 +1,7 @@
 SUMMARY = "DEMO platform of AGL HTML5 profile"
 DESCRIPTION = "Contains the web runtime and sample web apps"
 
-require agl-demo-platform.inc
+require agl-image-ivi.bb
 
 LICENSE = "MIT"
 

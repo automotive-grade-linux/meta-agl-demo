@@ -52,10 +52,8 @@ yocto-check-layer -d \
 	$AGLROOT/external/meta-openembedded/meta-perl \
 	$AGLROOT/meta-agl/meta-agl-core \
 	$AGLROOT/external/meta-qt5 \
-	$AGLROOT/meta-agl/meta-app-framework \
 	--additional-layers \
 	$AGLROOT/external/meta-qt5 \
-	$AGLROOT/meta-agl/meta-app-framework \
 	$AGLROOT/external/meta-python2 \
 	-- \
 	$AGLROOT/meta-agl-demo
