@@ -1,0 +1,12 @@
+[Unit]
+Name=AGL Launcher
+Requires=agl-compositor.service
+After=agl-compositor.service
+After=agl-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/launcher
+
+[Install]
+WantedBy=agl-session.target
