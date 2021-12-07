@@ -1,0 +1,369 @@
+From 5ba2b59fd567cf9dd80723a232b609a4672d590f Mon Sep 17 00:00:00 2001
+From: Marius Vlad <marius.vlad@collabora.com>
+Date: Thu, 9 Sep 2021 13:52:18 +0300
+Subject: [PATCH] clients/window: Add functions to set/retrieve app_id
+
+Adds appid for all clients using the toolkit, flower, fullscreen, image,
+resizor, scaler, smoke, stacking, subsurfaces, terminal,
+touch-calibrator, transformed, etc.
+
+Upstream-Status: Submitted
+(https://gitlab.freedesktop.org/wayland/weston/-/merge_requests/611)
+
+Signed-off-by: Marius Vlad <marius.vlad@collabora.com>
+---
+ clients/calibrator.c         |  1 +
+ clients/clickdot.c           |  1 +
+ clients/cliptest.c           |  1 +
+ clients/confine.c            |  1 +
+ clients/content_protection.c |  1 +
+ clients/dnd.c                |  1 +
+ clients/editor.c             |  1 +
+ clients/eventdemo.c          |  1 +
+ clients/flower.c             |  1 +
+ clients/fullscreen.c         |  1 +
+ clients/gears.c              |  1 +
+ clients/image.c              |  1 +
+ clients/keyboard.c           |  1 +
+ clients/nested.c             |  1 +
+ clients/resizor.c            |  1 +
+ clients/scaler.c             |  1 +
+ clients/smoke.c              |  1 +
+ clients/stacking.c           |  1 +
+ clients/subsurfaces.c        |  1 +
+ clients/terminal.c           |  1 +
+ clients/touch-calibrator.c   |  1 +
+ clients/transformed.c        |  1 +
+ clients/window.c             | 18 ++++++++++++++++++
+ clients/window.h             |  6 ++++++
+ 24 files changed, 46 insertions(+)
+
+diff --git a/clients/calibrator.c b/clients/calibrator.c
+index 21ca876f7..2b9349d24 100644
+--- a/clients/calibrator.c
++++ b/clients/calibrator.c
+@@ -232,6 +232,7 @@ calibrator_create(struct display *display, bool enable_button)
+ 	calibrator->window = window_create(display);
+ 	calibrator->widget = window_add_widget(calibrator->window, calibrator);
+ 	window_set_title(calibrator->window, "Wayland calibrator");
++	window_set_appid(calibrator->window, "wayland-calibrator");
+ 	calibrator->display = display;
+ 
+ 	calibrator->current_test = ARRAY_LENGTH(test_ratios) - 1;
+diff --git a/clients/clickdot.c b/clients/clickdot.c
+index 4e8a945e7..30706e5e5 100644
+--- a/clients/clickdot.c
++++ b/clients/clickdot.c
+@@ -281,6 +281,7 @@ clickdot_create(struct display *display)
+ 	clickdot->window = window_create(display);
+ 	clickdot->widget = window_frame_create(clickdot->window, clickdot);
+ 	window_set_title(clickdot->window, "Wayland ClickDot");
++	window_set_appid(clickdot->window, "wayland-clickDot");
+ 	clickdot->display = display;
+ 	clickdot->buffer = NULL;
+ 
+diff --git a/clients/cliptest.c b/clients/cliptest.c
+index 89983850a..ce4bef99b 100644
+--- a/clients/cliptest.c
++++ b/clients/cliptest.c
+@@ -522,6 +522,7 @@ cliptest_create(struct display *display)
+ 	cliptest->window = window_create(display);
+ 	cliptest->widget = window_frame_create(cliptest->window, cliptest);
+ 	window_set_title(cliptest->window, "cliptest");
++	window_set_appid(cliptest->window, "cliptest");
+ 	cliptest->display = display;
+ 
+ 	window_set_user_data(cliptest->window, cliptest);
+diff --git a/clients/confine.c b/clients/confine.c
+index 6f3845712..a08ad9964 100644
+--- a/clients/confine.c
++++ b/clients/confine.c
+@@ -423,6 +423,7 @@ confine_create(struct display *display)
+ 	confine->window = window_create(display);
+ 	confine->widget = window_frame_create(confine->window, confine);
+ 	window_set_title(confine->window, "Wayland Confine");
++	window_set_appid(confine->window, "wayland-confine");
+ 	confine->display = display;
+ 	confine->buffer = NULL;
+ 
+diff --git a/clients/content_protection.c b/clients/content_protection.c
+index 27e2b8a9d..9b463c10b 100644
+--- a/clients/content_protection.c
++++ b/clients/content_protection.c
+@@ -368,6 +368,7 @@ int main(int argc, char *argv[])
+ 	pc_player->relaxed = create_button(pc_player, str_type_relaxed);
+ 
+ 	window_set_title(pc_player->window, "Player");
++	window_set_appid(pc_player->window, "weston-content-protection");
+ 	widget_set_redraw_handler(pc_player->widget, redraw_handler);
+ 	widget_set_resize_handler(pc_player->widget, resize_handler);
+ 	window_schedule_resize(pc_player->window, WIDTH, HEIGHT);
+diff --git a/clients/dnd.c b/clients/dnd.c
+index 92ed4e9a1..3cfd40c2a 100644
+--- a/clients/dnd.c
++++ b/clients/dnd.c
+@@ -789,6 +789,7 @@ dnd_create(struct display *display)
+ 	dnd->window = window_create(display);
+ 	dnd->widget = window_frame_create(dnd->window, dnd);
+ 	window_set_title(dnd->window, "Wayland Drag and Drop Demo");
++	window_set_appid(dnd->window, "wayland-drag-and-drop-demo");
+ 
+ 	dnd->display = display;
+ 	dnd->key = 100;
+diff --git a/clients/editor.c b/clients/editor.c
+index a59f9679a..7a081b651 100644
+--- a/clients/editor.c
++++ b/clients/editor.c
+@@ -1652,6 +1652,7 @@ main(int argc, char *argv[])
+ 	editor.selected_text = NULL;
+ 
+ 	window_set_title(editor.window, "Text Editor");
++	window_set_appid(editor.window, "text-editor");
+ 	window_set_key_handler(editor.window, key_handler);
+ 	window_set_keyboard_focus_handler(editor.window,
+ 					  keyboard_focus_handler);
+diff --git a/clients/eventdemo.c b/clients/eventdemo.c
+index 0a1a7ca91..926b3e1bf 100644
+--- a/clients/eventdemo.c
++++ b/clients/eventdemo.c
+@@ -400,6 +400,7 @@ eventdemo_create(struct display *d)
+ 	} else {
+ 		e->widget = window_frame_create(e->window, e);
+ 		window_set_title(e->window, title);
++		window_set_appid(e->window, title);
+ 	}
+ 	e->display = d;
+ 
+diff --git a/clients/flower.c b/clients/flower.c
+index e3471ce7e..60564362c 100644
+--- a/clients/flower.c
++++ b/clients/flower.c
+@@ -187,6 +187,7 @@ int main(int argc, char *argv[])
+ 	flower.window = window_create(d);
+ 	flower.widget = window_add_widget(flower.window, &flower);
+ 	window_set_title(flower.window, "Flower");
++	window_set_appid(flower.window, "Flower");
+ 
+ 	widget_set_resize_handler(flower.widget, resize_handler);
+ 	widget_set_redraw_handler(flower.widget, redraw_handler);
+diff --git a/clients/fullscreen.c b/clients/fullscreen.c
+index 1b44ad535..90a7f342d 100644
+--- a/clients/fullscreen.c
++++ b/clients/fullscreen.c
+@@ -550,6 +550,7 @@ int main(int argc, char *argv[])
+ 		window_add_widget(fullscreen.window, &fullscreen);
+ 
+ 	window_set_title(fullscreen.window, "Fullscreen");
++	window_set_appid(fullscreen.window, "Fullscreen");
+ 
+ 	widget_set_transparent(fullscreen.widget, 0);
+ 
+diff --git a/clients/gears.c b/clients/gears.c
+index 6090a850a..e221109ce 100644
+--- a/clients/gears.c
++++ b/clients/gears.c
+@@ -413,6 +413,7 @@ gears_create(struct display *display)
+ 	gears->window = window_create(display);
+ 	gears->widget = window_frame_create(gears->window, gears);
+ 	window_set_title(gears->window, "Wayland Gears");
++	window_set_appid(gears->window, "wayland-gears");
+ 
+ 	gears->display = display_get_egl_display(gears->d);
+ 	if (gears->display == NULL)
+diff --git a/clients/image.c b/clients/image.c
+index 0a8fb5b5b..94a65af99 100644
+--- a/clients/image.c
++++ b/clients/image.c
+@@ -383,6 +383,7 @@ image_create(struct display *display, const char *filename,
+ 	image->window = window_create(display);
+ 	image->widget = window_frame_create(image->window, image);
+ 	window_set_title(image->window, title);
++	window_set_appid(image->window, "wayland-image");
+ 	image->display = display;
+ 	image->image_counter = image_counter;
+ 	*image_counter += 1;
+diff --git a/clients/keyboard.c b/clients/keyboard.c
+index 92525dae9..8aa426475 100644
+--- a/clients/keyboard.c
++++ b/clients/keyboard.c
+@@ -997,6 +997,7 @@ keyboard_create(struct virtual_keyboard *virtual_keyboard)
+ 	virtual_keyboard->keyboard = keyboard;
+ 
+ 	window_set_title(keyboard->window, "Virtual keyboard");
++	window_set_title(keyboard->window, "virtual-keyboard");
+ 	window_set_user_data(keyboard->window, keyboard);
+ 
+ 	widget_set_redraw_handler(keyboard->widget, redraw_handler);
+diff --git a/clients/nested.c b/clients/nested.c
+index 4bbaa27ea..06b5fc188 100644
+--- a/clients/nested.c
++++ b/clients/nested.c
+@@ -807,6 +807,7 @@ nested_create(struct display *display)
+ 	nested->window = window_create(display);
+ 	nested->widget = window_frame_create(nested->window, nested);
+ 	window_set_title(nested->window, "Wayland Nested");
++	window_set_appid(nested->window, "wayland-nested");
+ 	nested->display = display;
+ 
+ 	window_set_user_data(nested->window, nested);
+diff --git a/clients/resizor.c b/clients/resizor.c
+index cfc5d419e..d9c142a2d 100644
+--- a/clients/resizor.c
++++ b/clients/resizor.c
+@@ -392,6 +392,7 @@ resizor_create(struct display *display)
+ 	resizor->window = window_create(display);
+ 	resizor->widget = window_frame_create(resizor->window, resizor);
+ 	window_set_title(resizor->window, "Wayland Resizor");
++	window_set_appid(resizor->window, "wayland-resizor");
+ 	resizor->display = display;
+ 
+ 	window_set_key_handler(resizor->window, key_handler);
+diff --git a/clients/scaler.c b/clients/scaler.c
+index 91736fb36..d369a9a99 100644
+--- a/clients/scaler.c
++++ b/clients/scaler.c
+@@ -303,6 +303,7 @@ main(int argc, char *argv[])
+ 	box.window = window_create(d);
+ 	box.widget = window_add_widget(box.window, &box);
+ 	window_set_title(box.window, "Scaler Test Box");
++	window_set_appid(box.window, "scaler-test-box");
+ 	window_set_buffer_scale(box.window, BUFFER_SCALE);
+ 
+ 	widget_set_resize_handler(box.widget, resize_handler);
+diff --git a/clients/smoke.c b/clients/smoke.c
+index f1b90ec7a..863e237ae 100644
+--- a/clients/smoke.c
++++ b/clients/smoke.c
+@@ -285,6 +285,7 @@ int main(int argc, char *argv[])
+ 	smoke.window = window_create(d);
+ 	smoke.widget = window_add_widget(smoke.window, &smoke);
+ 	window_set_title(smoke.window, "smoke");
++	window_set_appid(smoke.window, "smoke");
+ 
+ 	window_set_buffer_type(smoke.window, WINDOW_BUFFER_TYPE_SHM);
+ 	clock_gettime(CLOCK_MONOTONIC, &ts);
+diff --git a/clients/stacking.c b/clients/stacking.c
+index 5e9084f87..3df6e77cc 100644
+--- a/clients/stacking.c
++++ b/clients/stacking.c
+@@ -74,6 +74,7 @@ new_window(struct stacking *stacking, struct window *parent_window)
+ 	new_widget = window_frame_create(new_window, new_window);
+ 
+ 	window_set_title(new_window, "Stacking Test");
++	window_set_appid(new_window, "stacking-test");
+ 	window_set_key_handler(new_window, key_handler);
+ 	window_set_keyboard_focus_handler(new_window, keyboard_focus_handler);
+ 	window_set_fullscreen_handler(new_window, fullscreen_handler);
+diff --git a/clients/subsurfaces.c b/clients/subsurfaces.c
+index df4372f0d..17e399732 100644
+--- a/clients/subsurfaces.c
++++ b/clients/subsurfaces.c
+@@ -733,6 +733,7 @@ demoapp_create(struct display *display)
+ 	app->window = window_create(app->display);
+ 	app->widget = window_frame_create(app->window, app);
+ 	window_set_title(app->window, "Wayland Sub-surface Demo");
++	window_set_appid(app->window, "wayland-sub-surface-demo");
+ 
+ 	window_set_key_handler(app->window, key_handler);
+ 	window_set_user_data(app->window, app);
+diff --git a/clients/terminal.c b/clients/terminal.c
+index f062a993c..03c8d96d4 100644
+--- a/clients/terminal.c
++++ b/clients/terminal.c
+@@ -2949,6 +2949,7 @@ terminal_create(struct display *display)
+ 	terminal->widget = window_frame_create(terminal->window, terminal);
+ 	terminal->title = xstrdup("Wayland Terminal");
+ 	window_set_title(terminal->window, terminal->title);
++	window_set_appid(terminal->window, "wayland-terminal");
+ 	widget_set_transparent(terminal->widget, 0);
+ 
+ 	init_state_machine(&terminal->state_machine);
+diff --git a/clients/touch-calibrator.c b/clients/touch-calibrator.c
+index 66208d16f..41d1b618b 100644
+--- a/clients/touch-calibrator.c
++++ b/clients/touch-calibrator.c
+@@ -557,6 +557,7 @@ calibrator_create(struct display *display, const char *match_name)
+ 	cal->widget = window_add_widget(cal->window, cal);
+ 	window_inhibit_redraw(cal->window);
+ 	window_set_title(cal->window, "Touchscreen calibrator");
++	window_set_appid(cal->window, "touchscreen-calibrator");
+ 	cal->display = display;
+ 
+ 	widget_set_redraw_handler(cal->widget, redraw_handler);
+diff --git a/clients/transformed.c b/clients/transformed.c
+index 59f44bcaa..0418c6d89 100644
+--- a/clients/transformed.c
++++ b/clients/transformed.c
+@@ -277,6 +277,7 @@ int main(int argc, char *argv[])
+ 		window_add_widget(transformed.window, &transformed);
+ 
+ 	window_set_title(transformed.window, "Transformed");
++	window_set_appid(transformed.window, "Transformed");
+ 
+ 	widget_set_transparent(transformed.widget, 0);
+ 	widget_set_default_cursor(transformed.widget, CURSOR_BLANK);
+diff --git a/clients/window.c b/clients/window.c
+index f54d38e75..19fb36378 100644
+--- a/clients/window.c
++++ b/clients/window.c
+@@ -230,6 +230,7 @@ struct window {
+ 	struct display *display;
+ 	struct wl_list window_output_list;
+ 	char *title;
++	char *appid;
+ 	struct rectangle saved_allocation;
+ 	struct rectangle min_allocation;
+ 	struct rectangle pending_allocation;
+@@ -1610,6 +1611,7 @@ window_destroy(struct window *window)
+ 	wl_list_remove(&window->link);
+ 
+ 	free(window->title);
++	free(window->appid);
+ 	free(window);
+ }
+ 
+@@ -4835,6 +4837,22 @@ window_get_title(struct window *window)
+ 	return window->title;
+ }
+ 
++void
++window_set_appid(struct window *window, const char *appid)
++{
++	assert(!window->appid);
++	window->appid = strdup(appid);
++
++	if (window->xdg_toplevel)
++		xdg_toplevel_set_app_id(window->xdg_toplevel, window->appid);
++}
++
++const char *
++window_get_appid(struct window *window)
++{
++	return window->appid;
++}
++
+ void
+ window_set_text_cursor_position(struct window *window, int32_t x, int32_t y)
+ {
+diff --git a/clients/window.h b/clients/window.h
+index c66dd065e..7cf82da16 100644
+--- a/clients/window.h
++++ b/clients/window.h
+@@ -500,9 +500,15 @@ window_set_locked_pointer_motion_handler(
+ void
+ window_set_title(struct window *window, const char *title);
+ 
++void
++window_set_appid(struct window *window, const char *appid);
++
+ const char *
+ window_get_title(struct window *window);
+ 
++const char *
++window_get_appid(struct window *window);
++
+ void
+ window_set_text_cursor_position(struct window *window, int32_t x, int32_t y);
+ 
+-- 
+GitLab
