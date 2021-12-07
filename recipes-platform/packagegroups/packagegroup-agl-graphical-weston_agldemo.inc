@@ -1,3 +1,3 @@
 RDEPENDS:${PN} += " \
-                  agl-compositor \
+                  agl-compositor-init \
                   "
