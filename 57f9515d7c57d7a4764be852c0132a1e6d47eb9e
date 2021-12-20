@@ -52,6 +52,24 @@
       "revId": "57f9515d7c57d7a4764be852c0132a1e6d47eb9e",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "165df651_6c5aa704",
+        "filename": "recipes-demo/launcher/files/launcher.service",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 2466
+      },
+      "writtenOn": "2021-12-20T09:02:03Z",
+      "side": 1,
+      "message": "Yes, this condition exists so we have the shell/wm up and running first and don\u0027t start launcher as the first wayland client. applaunchd is D-Bus activated, so not part of the systemd dependencies.",
+      "parentUuid": "840b29b9_1bfd1dd3",
+      "revId": "57f9515d7c57d7a4764be852c0132a1e6d47eb9e",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
