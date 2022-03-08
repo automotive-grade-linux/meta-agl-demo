@@ -16,6 +16,24 @@
       "revId": "54346ef22702aa41531aaa0e6f662cc91fce4905",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51cacf92_19d1da6a",
+        "filename": "recipes-demo/html5-launcher/html5-launcher_git.bb",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1529
+      },
+      "writtenOn": "2022-03-08T10:54:59Z",
+      "side": 1,
+      "message": "My fault. Just submitted https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl-demo/+/27251 with the missing file!",
+      "parentUuid": "d0459b55_b1bd4577",
+      "revId": "54346ef22702aa41531aaa0e6f662cc91fce4905",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
     }
   ]
 }
