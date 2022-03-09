@@ -10,6 +10,8 @@ IMAGE_INSTALL:append = "\
     packagegroup-agl-image-ivi \
     packagegroup-agl-ivi-services \
     ${@bb.utils.contains('DISTRO_FEATURES', 'pipewire', 'packagegroup-pipewire', '', d)} \
+    wireplumber-config-agl \
+    wireplumber-policy-config-agl \
     can-utils \
     iproute2 \
     "
