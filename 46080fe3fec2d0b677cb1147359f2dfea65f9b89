@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fdafbcd_857dfd4d",
+        "filename": "recipes-demo/html5-homescreen/files/homescreen.service",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2022-03-23T21:25:35Z",
+      "side": 1,
+      "message": "I\u0027ve tried for now 5 boots with this change an not dice, homescreen did not came up. \n\nMore than I don\u0027t think seems to be applied at all, judging by the logs of WebAppMgr, there\u0027s literally no 5 seconds delay anywhere, when booting up. \n\nGoing to update the jira spec with it w/ those debug logs. \n\nWhat is interesting is if I manually stop and start the session the delay does kick in, but *not* when booting, so probably this is related to systemd?",
+      "revId": "46080fe3fec2d0b677cb1147359f2dfea65f9b89",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    }
+  ]
+}
