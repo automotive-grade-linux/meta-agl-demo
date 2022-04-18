@@ -30,7 +30,7 @@ SRC_URI = "\
     file://WebAppMgr.env \
 "
 S = "${WORKDIR}/git"
-SRCREV = "8dd3f17d374b227d3f8c053621c058cebb68a9e9"
+SRCREV = "c072a913ad017fdca3f270d146055fd9a7c1d252"
 
 PV = "ose55.agl.marlin"
 
