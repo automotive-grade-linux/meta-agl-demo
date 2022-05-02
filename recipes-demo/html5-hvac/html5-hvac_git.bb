@@ -14,6 +14,8 @@ SRC_URI = " \
 "
 SRCREV = "e64d69bdad0bb302900ec631b54ad6b6d6dcbacd"
 
+inherit pythonnative
+
 DEPENDS = "nodejs-native"
 
 do_compile() {
@@ -33,7 +35,7 @@ do_install() {
   install ${WORKDIR}/webapps-hvac.desktop ${D}${APPLICATIONS_DIR}
 }
 
-FILES_${PN} = " \
+FILES:${PN} = " \
   ${WAM_APPLICATIONS_DIR}/${PN} \
   ${APPLICATIONS_DIR} \
 "

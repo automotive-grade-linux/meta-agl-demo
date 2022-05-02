@@ -14,6 +14,8 @@ SRC_URI = " \
 "
 SRCREV = "cb6b66c3bd94a6ab18cad3ad87c827d4f7e623e9"
 
+inherit pythonnative
+
 DEPENDS = "nodejs-native"
 
 do_compile() {
@@ -33,10 +35,10 @@ do_install() {
   install ${WORKDIR}/launcher.desktop ${D}${APPLICATIONS_DIR}
 }
 
-FILES_${PN} = " \
+FILES:${PN} = " \
   ${WAM_APPLICATIONS_DIR}/${PN} \
   ${APPLICATIONS_DIR} \
 "
 
-RCONFLICTS_${PN} = "launcher"
-RDEPENDS_${PN} = "applaunchd"
+RCONFLICTS:${PN} = "launcher"
+RDEPENDS:${PN} = "applaunchd"

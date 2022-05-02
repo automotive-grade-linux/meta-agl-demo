@@ -63,6 +63,10 @@ GN_ARGS += "\
 "
 
 GN_ARGS:append = " \
+  ozone_platform_wayland_external=false \
+  ozone_platform_wayland=true \
+  use_system_libwayland=true \
+  use_system_wayland_scanner=false \
   use_system_minigbm=false \
   use_wayland_gbm=false \
 "

@@ -14,6 +14,8 @@ SRC_URI = " \
 "
 SRCREV = "7b796408f4ee1ca1b92a02445513d939079af46e"
 
+inherit pythonnative
+
 DEPENDS = "nodejs-native"
 
 do_compile() {
@@ -33,9 +35,9 @@ do_install() {
   install ${WORKDIR}/webapps-html5-background.desktop ${D}${APPLICATIONS_DIR}
 }
 
-FILES_${PN} = " \
+FILES:${PN} = " \
   ${WAM_APPLICATIONS_DIR}/${PN} \
   ${APPLICATIONS_DIR} \
 "
 
-RCONFLICTS_${PN} = "homescreen"
+RCONFLICTS:${PN} = "homescreen"

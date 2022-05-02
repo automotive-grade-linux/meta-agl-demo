@@ -14,6 +14,8 @@ SRC_URI = " \
 "
 SRCREV = "5c9e060c508ab5ea49241d3a88f86075d6dc39cf"
 
+inherit pythonnative
+
 DEPENDS = "nodejs-native"
 
 do_compile() {
@@ -33,10 +35,10 @@ do_install() {
   ln -s ../homescreen.service ${D}${systemd_user_unitdir}/agl-session.target.wants/homescreen.service
 }
 
-FILES_${PN} = " \
+FILES:${PN} = " \
   ${WAM_APPLICATIONS_DIR}/${PN} \
   ${systemd_user_unitdir} \
 "
 
-RCONFLICTS_${PN} = "homescreen"
-RDEPENDS_${PN} = "applaunchd html5-background"
+RCONFLICTS:${PN} = "homescreen"
+RDEPENDS:${PN} = "applaunchd html5-background"
