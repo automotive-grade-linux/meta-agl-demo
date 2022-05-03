@@ -1,0 +1,10 @@
+ci-image-build+1: Jenkins Job builder account
+Code-Review+1: Marius Vlad <marius.vlad@collabora.com>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Code-Review+1: Jose Dapena Paz <jdapena@igalia.com>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Tue, 03 May 2022 20:31:56 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl-demo/+/27420
+Project: AGL/meta-agl-demo
+Branch: refs/heads/marlin
