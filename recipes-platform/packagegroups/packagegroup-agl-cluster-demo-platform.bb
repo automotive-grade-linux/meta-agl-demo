@@ -16,6 +16,7 @@ RDEPENDS:${PN} += "\
     packagegroup-agl-ttf-fonts \
     packagegroup-agl-source-han-sans-ttf-fonts \
     packagegroup-agl-networking \
+    udisks2 \
     "
 
 AGL_APPS = " \
