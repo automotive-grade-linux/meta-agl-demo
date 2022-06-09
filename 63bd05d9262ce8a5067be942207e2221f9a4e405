@@ -50,6 +50,23 @@
       "message": " \n| x86_64-agl-linux-g++  -march\u003dcorei7 -mtune\u003dcorei7 -mfpmath\u003dsse -msse4.2 -fstack-protector-strong  -D_FORTIFY_SOURCE\u003d2 -Wformat -Wformat-security -Werror\u003dformat-security --sysroot\u003d/w/workspace/ci-platform-meta-agl-demo-verify-CIB-qemux86-64/repoclone/output/tmp/work/corei7-64-agl-linux/ondemandnavi/2.0+gitAUTOINC+07707ac350-r0/recipe-sysroot -c -pipe  -O2 -pipe -g -feliminate-unused-debug-types -fmacro-prefix-map\u003d/w/workspace/ci-platform-meta-agl-demo-verify-CIB-qemux86-64/repoclone/output/tmp/work/corei7-64-agl-linux/ondemandnavi/2.0+gitAUTOINC+07707ac350-r0\u003d/usr/src/debug/ondemandnavi/2.0+gitAUTOINC+07707ac350-r0                      -fdebug-prefix-map\u003d/w/workspace/ci-platform-meta-agl-demo-verify-CIB-qemux86-64/repoclone/output/tmp/work/corei7-64-agl-linux/ondemandnavi/2.0+gitAUTOINC+07707ac350-r0\u003d/usr/src/debug/ondemandnavi/2.0+gitAUTOINC+07707ac350-r0                      -fdebug-prefix-map\u003d/w/workspace/ci-platform-meta-agl-demo-verify-CIB-qemux86-64/repoclone/output/tmp/work/corei7-64-agl-linux/ondemandnavi/2.0+gitAUTOINC+07707ac350-r0/recipe-sysroot\u003d                      -fdebug-prefix-map\u003d/w/workspace/ci-platform-meta-agl-demo-verify-CIB-qemux86-64/repoclone/output/tmp/work/corei7-64-agl-linux/ondemandnavi/2.0+gitAUTOINC+07707ac350-r0/recipe-sysroot-native\u003d  -fvisibility-inlines-hidden --sysroot\u003d/w/workspace/ci-platform-meta-agl-demo-verify-CIB-qemux86-64/repoclone/output/tmp/work/corei7-64-agl-linux/ondemandnavi/2.0+gitAUTOINC+07707ac350-r0/recipe-sysroot -O2 -std\u003dgnu++11 -Wall -Wextra -D_REENTRANT -fPIC -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -DQT_NO_DEBUG -DQT_QUICK_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_GUI_LIB -DQT_POSITIONING_LIB -DQT_CORE_LIB -I../../git/app -I. -I../../recipe-sysroot/usr/include/qtappfw-navigation -I../../recipe-sysroot/usr/include/QtQml -I../../recipe-sysroot/usr/include/QtNetwork -I../../recipe-sysroot/usr/include/QtCore -I../../recipe-sysroot/usr/include/QtQuick -I../../recipe-sysroot/usr/include/QtQmlModels -I../../recipe-sysroot/usr/include/QtGui -I../../recipe-sysroot/usr/include/QtPositioning -I. -I../../recipe-sysroot/usr/lib/mkspecs/linux-oe-g++ -o moc_guidance_module.o moc_guidance_module.cpp\n| In file included from moc_guidance_module.cpp:10:\n| ../../git/app/guidance_module.h: In member function \u0027void Guidance_Module::guidance(const QString\u0026)\u0027:\n| ../../git/app/guidance_module.h:32:15: warning: ignoring return value of \u0027int system(const char*)\u0027, declared with attribute warn_unused_result [-Wunused-result]\n|    32 |         system(tts_voice);\n|       |         ~~~~~~^~~~~~~~~~~\n| ../../git/app/main.cpp: In function \u0027int main(int, char**)\u0027:\n| ../../git/app/main.cpp:51:49: error: no matching function for call to \u0027Navigation::Navigation(QQmlContext*\u0026)\u0027\n|    51 |  Navigation *navigation \u003d new Navigation(context);\n|       |                                                 ^\n| In file included from ../../git/app/main.cpp:27:\n| ../../recipe-sysroot/usr/include/qtappfw-navigation/navigation.h:30:11: note: candidate: \u0027Navigation::Navigation(VehicleSignals*, QObject*)\u0027\n|    30 |  explicit Navigation(VehicleSignals *vs, QObject *parent \u003d Q_NULLPTR);\n|       |           ^~~~~~~~~~\n| ../../recipe-sysroot/usr/include/qtappfw-navigation/navigation.h:30:38: note:   no known conversion for argument 1 from \u0027QQmlContext*\u0027 to \u0027VehicleSignals*\u0027\n|    30 |  explicit Navigation(VehicleSignals *vs, QObject *parent \u003d Q_NULLPTR);\n|       |                      ~~~~~~~~~~~~~~~~^~\n| Makefile:585: recipe for target \u0027main.o\u0027 failed",
       "revId": "63bd05d9262ce8a5067be942207e2221f9a4e405",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "661ceeb8_48838555",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2022-06-09T09:53:22Z",
+      "side": 1,
+      "message": "recheck",
+      "revId": "63bd05d9262ce8a5067be942207e2221f9a4e405",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
