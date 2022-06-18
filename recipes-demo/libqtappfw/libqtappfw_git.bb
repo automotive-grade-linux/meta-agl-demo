@@ -17,7 +17,7 @@ DEPENDS = " \
 "
 
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/src/libqtappfw;protocol=https;branch=${AGL_BRANCH}"
-SRCREV  = "4ce04ff30e753556cf9cb371780f2a873f6fedaa"
+SRCREV  = "b2cb90d9f5e3e87e963e42f4320edcfad8391f50"
 S       = "${WORKDIR}/git"
 
 # PV needs to be modified with SRCPV to work AUTOREV correctly
