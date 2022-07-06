@@ -16,6 +16,24 @@
       "message": "Hi,\n\nCherry-picked from marlin these are need to bump homescreen (well a new update version of homescreen).\n\nOne thing to note is that in marlin we don\u0027t really have that SHA1 from the patch (for that particular branch, see the commit description), so instead I use the SHA1 from the master branch (libqtappfw repository also has the cherry-pick patches from marlin).\n\nWith these I can build a new version of homescreen. \n\n",
       "revId": "f2cc60795e6af7d20bcb4b972f84604b84843768",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc5393c_998e15d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2022-07-06T16:41:22Z",
+      "side": 1,
+      "message": "Pff, s/bump/build.",
+      "parentUuid": "4642ea38_f4d7fd48",
+      "revId": "f2cc60795e6af7d20bcb4b972f84604b84843768",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
