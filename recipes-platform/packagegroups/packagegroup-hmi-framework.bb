@@ -17,6 +17,7 @@ PACKAGES = "\
 
 RDEPENDS:${PN} = " \
   homescreen \
+  polkit-rule-agl-app \
   "
   
 #  hmi-debug \
