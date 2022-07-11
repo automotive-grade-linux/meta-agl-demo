@@ -33,6 +33,41 @@
       "message": "It think it would probably be better to just pull this in as a RDEPENDS of applaunchd.",
       "revId": "96ca7450a73d698b5405142c98981b88f555b3d4",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a21c3402_0f655c6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2622
+      },
+      "writtenOn": "2022-07-11T19:14:33Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "30cf3f1f_2918de6e",
+      "revId": "96ca7450a73d698b5405142c98981b88f555b3d4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf18bdb_8c6c042a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2622
+      },
+      "writtenOn": "2022-07-11T19:14:33Z",
+      "side": 1,
+      "message": "This patch can be dropped now - it\u0027s done as RDEPENDS in applaunchd",
+      "revId": "96ca7450a73d698b5405142c98981b88f555b3d4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
