@@ -10,7 +10,7 @@ IMAGE_INSTALL:append = "\
     agl-compositor \
     agl-compositor-init \
     packagegroup-agl-profile-graphical \
-    packagegroup-agl-ivi-services \
+    packagegroup-agl-cluster-demo-preload-flutter \
     "
 
 # flutter
@@ -18,7 +18,6 @@ IMAGE_INSTALL:append = "\
     weston-ini-conf-landscape \
     \
     flutter-cluster-dashboard-runtimerelease \
-    flutter-cluster-dashboard-runtimerelease-init \
     flutter-auto-runtimerelease \
     "
 
