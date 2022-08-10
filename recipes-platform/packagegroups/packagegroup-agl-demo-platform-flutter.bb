@@ -20,7 +20,7 @@ RDEPENDS:${PN} += "\
 AGL_APPS = " \
     hvac \
     dashboard \
-    flutter-gallery-runtimerelease \
+    flutter-app-dashboard \
     "
 
 RDEPENDS:${PN}:append = " \
