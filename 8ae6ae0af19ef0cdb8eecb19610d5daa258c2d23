@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c615297_1925098c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2022-08-15T14:56:20Z",
+      "side": 1,
+      "message": "After looking at it a bit further, the recipe name should IMO be just \"flutter-dashboard\" since the \"-app\" is somewhat redundant and just using \"flutter-\" as the prefix matches the use of \"html5-\" used for all the HTML5 apps.",
+      "revId": "8ae6ae0af19ef0cdb8eecb19610d5daa258c2d23",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cffb9af_1e7588d8",
+        "filename": "recipes-demo/flutter-dashboard/flutter-app-dashboard_git.bb",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2022-08-15T14:56:20Z",
+      "side": 1,
+      "message": "This is the display name, so \"Flutter Dashboard\" would be better IMO.",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "8ae6ae0af19ef0cdb8eecb19610d5daa258c2d23",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
