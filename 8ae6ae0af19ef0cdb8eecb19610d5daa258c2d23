@@ -39,6 +39,30 @@
       },
       "revId": "8ae6ae0af19ef0cdb8eecb19610d5daa258c2d23",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5082d7f_018f4590",
+        "filename": "recipes-demo/flutter-dashboard/flutter-app-dashboard_git.bb",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2624
+      },
+      "writtenOn": "2022-08-17T12:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cffb9af_1e7588d8",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "8ae6ae0af19ef0cdb8eecb19610d5daa258c2d23",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
