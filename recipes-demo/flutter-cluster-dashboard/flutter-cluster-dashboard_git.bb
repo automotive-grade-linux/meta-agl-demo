@@ -13,10 +13,11 @@ SRC_URI = "git://github.com/aakash-s45/ic;protocol=https;branch=master \
     file://flutter_cluster_dashboard_on_bg-debug.json \
     file://flutter_cluster_dashboard_on_bg-profile.json \
     file://flutter_cluster_dashboard_on_bg-release.json \
+    file://flutter-cluster-dashboard.yaml \
 "
 
 PV = "1.0+git${SRCPV}"
-SRCREV = "798851a33bb614fb1e5473a8046e63cd9b9026f4"
+SRCREV = "2282217e8b1cfa09b3a8ad8d085518f4b5dd33b2"
 
 S = "${WORKDIR}/git"
 
@@ -37,7 +38,10 @@ do_install:append() {
     ln -s ../flutter-cluster-dashboard.service ${D}${systemd_user_unitdir}/agl-session.target.wants/flutter-cluster-dashboard.service
 
     install -D -m 0644 ${WORKDIR}/${APP_CONFIG} ${D}${datadir}/flutter/default.json
+
+    install -d ${D}${sysconfdir}/xdg/AGL
+    install -m 0644 ${WORKDIR}/flutter-cluster-dashboard.yaml ${D}${sysconfdir}/xdg/AGL/
 }
 
 
-FILES:${PN} += "${datadir} ${systemd_user_unitdir}"
+FILES:${PN} += "${datadir} ${systemd_user_unitdir} ${sysconfdir}/xdg/AGL"
