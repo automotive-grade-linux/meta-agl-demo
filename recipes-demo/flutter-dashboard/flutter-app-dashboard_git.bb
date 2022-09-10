@@ -11,8 +11,11 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://License.md;md5=f712ede8d4f845976061925d1416fc40"
 
 
-SRC_URI = "git://github.com/hritik-chouhan/dashboard_for_recipe.git;protocol=https;branch=main"
-SRCREV = "c3234da907ff46fb113f308b5ab257089fdcab4f"
+SRC_URI = "git://github.com/hritik-chouhan/dashboard_for_recipe.git;protocol=https;branch=main \
+    file://dashboard_config.yaml \
+    "
+
+SRCREV = "35ce229561b41ed745882ef4f73d96c530793103"
 S = "${WORKDIR}/git"
 
 inherit agl-app flutter-app
@@ -28,3 +31,10 @@ FLUTTER_BUILD_ARGS = "bundle -v"
 AGL_APP_TEMPLATE = "agl-app-flutter"
 AGL_APP_ID = "dashboard_app"
 AGL_APP_NAME = "Flutter Dashboard"
+
+do_install:append() {
+    install -d ${D}${sysconfdir}/xdg/AGL
+    install -m 0644 ${WORKDIR}/dashboard_config.yaml ${D}${sysconfdir}/xdg/AGL/
+}
+
+FILES:${PN} += "${sysconfdir}/xdg/AGL"
