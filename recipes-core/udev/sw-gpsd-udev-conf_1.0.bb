@@ -13,4 +13,4 @@ do_install() {
     fi
 }
 
-RDEPENDS:${PN} += "systemd"
+RDEPENDS:${PN} += "udev"
