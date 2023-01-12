@@ -16,6 +16,24 @@
       "message": "Could you please add another small paragraph here just saying that switching to the this new ini configuration will disable activation by default in compositor?\n\nThe explanation is indeed correct, just that I feel that it doesn\u0027t really explain why we use this new config file, that\u0027s all.\n\nAlso, there wasn\u0027t any change in WAM so I guess s/wam/chromium?",
       "revId": "81fcc99a272a10a44aac0b0c1327539fa0e401ab",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec42cf40_178c310c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 2349
+      },
+      "writtenOn": "2023-01-12T12:41:48Z",
+      "side": 1,
+      "message": "Thanks for the review Marius, I think it makes sense to change to chromium, and I will add the paragraph explaining the change better",
+      "parentUuid": "7f78b8b2_af9b076a",
+      "revId": "81fcc99a272a10a44aac0b0c1327539fa0e401ab",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
