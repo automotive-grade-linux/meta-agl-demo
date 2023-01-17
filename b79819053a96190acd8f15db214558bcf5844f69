@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e11b985a_cc8ad618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2023-01-17T15:03:46Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1: Verified-1\n\u003e \n\u003e CI-cycle failed. URL:\n\nDamn, this actually needs a push in connman-glib master. ",
+      "revId": "b79819053a96190acd8f15db214558bcf5844f69",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
