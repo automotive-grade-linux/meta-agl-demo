@@ -50,9 +50,13 @@ FILES:${PN} += "${sysconfdir}/init ${sysconfdir}/wam ${libdir}/webappmanager/plu
 
 CXXFLAGS:append:agl-devel = " -DAGL_DEVEL"
 
+WAM_DEVEL_SWITCHES ?= "--neva-certificates-path=/etc/kuksa-val/nssdb"
+
 do_install:append:agl-devel() {
     # Enable remote inspector and dev mode
     install -d ${D}${localstatedir}/agl-devel/preferences
     touch ${D}${localstatedir}/agl-devel/preferences/debug_system_apps
     touch ${D}${localstatedir}/agl-devel/preferences/devmode_enabled
+    # Add command-line switches needed in dev mode
+    echo "WAM_DEVEL_SWITCHES=\"${WAM_DEVEL_SWITCHES}\"" >> ${D}${sysconfdir}/default/WebAppMgr.env
 }
