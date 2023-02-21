@@ -16,6 +16,24 @@
       "message": "Don\u0027t know how feasible would this be, but just fyi, we can cat the CA certificate, into /usr/share/ca-certificates/ directly and browsers should be able to resolve their root of trust with it. \n\nWith that, you wouldn\u0027t need to supply any additional certificate path to chromium, but then again, not sure if that\u0027s something we\u0027d want. \n\n",
       "revId": "0e48c0d47934ef6421e7f0f85c0152cc7abda01b",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba5a6ba3_8efdef94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2349
+      },
+      "writtenOn": "2023-02-21T13:19:48Z",
+      "side": 1,
+      "message": "Thanks for the suggestion Marius, I experimented a bit with it, updated the /usr/share store, and it was still failing. I checked chromium\u0027s source, and unless I\u0027m missing something, chromium doesn\u0027t use this store and loads a ready-only db (Firefox nss store from libnssckbi.so) and also uses it\u0027s own nssdb store on $HOME/.pki/nssdb\n\nI did a few changes to my previous commits, and split the kuksa recipe changes into https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl-demo/+/28518 and https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl-demo/+/28470, if we decide to go with this approach we can drop this wam change",
+      "parentUuid": "53ed29a9_77b758de",
+      "revId": "0e48c0d47934ef6421e7f0f85c0152cc7abda01b",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
