@@ -1,0 +1,29 @@
+From 476638c72f28983a10b5791fb3a987037499226b Mon Sep 17 00:00:00 2001
+From: Ashok Sidipotu <ashok.sidipotu@collabora.com>
+Date: Thu, 16 Mar 2023 15:41:56 +0530
+Subject: [PATCH] audiomixer: fix compilation issue
+
+Set _XOPEN_SOURCE=700 to fix the compilation error with pipewire headers.
+
+Signed-off-by: Ashok Sidipotu <ashok.sidipotu@collabora.com>
+Change-Id: Ib009c9ecb1828286fd83173ac5cb6ebba5c78b97
+Upstream-Status: Submitted [https://gerrit.automotivelinux.org/gerrit/c/apps/agl-service-audiomixer/+/28574]
+---
+ src/meson.build | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/src/meson.build b/src/meson.build
+index 282d130..b1603fc 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -15,4 +15,7 @@ executable('agl-service-audiomixer',
+            src,
+            dependencies: [boost_dep, openssl_dep, thread_dep, systemd_dep, wp_dep],
+            install: true,
++           c_args : [
++           '-D_XOPEN_SOURCE=700',
++           ],
+            install_dir : get_option('sbindir'))
+-- 
+2.39.2
+
