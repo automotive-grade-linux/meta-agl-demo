@@ -31,6 +31,7 @@ AGL_APPS = " \
 
 RDEPENDS:${PN}:append = " \
     weston-ini-conf-no-activate \
+    weston-ini-conf-grpc-proxy \
     launcher \
     qtquickcontrols2-agl \
     qtquickcontrols2-agl-style \

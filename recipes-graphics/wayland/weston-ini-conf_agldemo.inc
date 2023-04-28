@@ -27,14 +27,17 @@ do_compile:append() {
     sed -e "s/@GUEST_VM1_IMAGE@/${GUEST_VM1_IMAGE}/g" \
         -e "s/@GUEST_VM2_IMAGE@/${GUEST_VM2_IMAGE}/g" \
         ${WORKDIR}/weston.ini.kvm.in > ${WORKDIR}/weston.ini.kvm
+
+    cat ${WORKDIR}/grpc-server.cfg > ${WORKDIR}/weston.ini.grpc-proxy
 }
 
 do_install:append() {
     install -m 0644 ${WORKDIR}/weston.ini.flutter ${D}${weston_ini_dir}/
     install -m 0644 ${WORKDIR}/weston.ini.kvm ${D}${weston_ini_dir}/
+    install -m 0644 ${WORKDIR}/weston.ini.grpc-proxy ${D}${weston_ini_dir}/
 }
 
-PACKAGE_BEFORE_PN += "${PN}-flutter ${PN}-kvm"
+PACKAGE_BEFORE_PN += "${PN}-flutter ${PN}-kvm ${PN}-grpc-proxy"
 
 FILES:${PN}-flutter = "${weston_ini_dir}/weston.ini.flutter"
 
@@ -49,3 +52,11 @@ RPROVIDES:${PN}-kvm = "weston-ini"
 RCONFLICTS:${PN}-kvm = "${PN}"
 ALTERNATIVE:${PN}-kvm = "weston.ini"
 ALTERNATIVE_TARGET_${PN}-kvm = "${weston_ini_dir}/weston.ini.kvm"
+
+FILES:${PN}-grpc-proxy = "${weston_ini_dir}/weston.ini.grpc-proxy"
+
+RPROVIDES:${PN}-grpc-proxy = "weston-ini"
+RCONFLICTS:${PN}-grpc-proxy = "${PN}"
+ALTERNATIVE:${PN}-grpc-proxy = "weston.ini"
+ALTERNATIVE_PRIORITY:${PN}-grpc-proxy = "15"
+ALTERNATIVE_TARGET_${PN}-grpc-proxy = "${weston_ini_dir}/weston.ini.grpc-proxy"
