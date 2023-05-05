@@ -67,6 +67,24 @@
       "message": "FTBS.",
       "revId": "5263cd41cce39bffcc4ddb7b19d224debbef6fae",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d9e8709_c981c494",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2023-05-05T12:47:03Z",
+      "side": 1,
+      "message": "Yeah, I suppose this this is because https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/28806 is assumed be merged.",
+      "parentUuid": "79896cff_d25b78e8",
+      "revId": "5263cd41cce39bffcc4ddb7b19d224debbef6fae",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
