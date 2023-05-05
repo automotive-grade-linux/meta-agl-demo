@@ -16,6 +16,23 @@
       "message": "recheck",
       "revId": "1b3251269c6af42270a60b11ba2efa13d571dae7",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d416fe_279aeb4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2023-05-05T12:58:29Z",
+      "side": 1,
+      "message": "\u003e Patch Set 2: Verified-1\n\u003e \n\u003e CI-cycle failed. URL:\n\nThis failed due to a jenkins failure/java exception. ",
+      "revId": "1b3251269c6af42270a60b11ba2efa13d571dae7",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
