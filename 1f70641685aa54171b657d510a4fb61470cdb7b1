@@ -16,6 +16,23 @@
       "message": "Understood. Now this is more a *container-guest* property than a demo property.\nFor me this could be in a container-guest (sub-layer\u003d that embeds all the modifications. ",
       "revId": "1f70641685aa54171b657d510a4fb61470cdb7b1",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85af65b1_b0f16cdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2023-05-09T14:04:03Z",
+      "side": 1,
+      "message": "Could this become a ROOTFS_POSTPROCESS_COMMAND ?",
+      "revId": "1f70641685aa54171b657d510a4fb61470cdb7b1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
