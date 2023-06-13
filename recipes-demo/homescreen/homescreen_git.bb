@@ -25,7 +25,7 @@ SRC_URI = "git://gerrit.automotivelinux.org/gerrit/apps/homescreen;protocol=http
            file://homescreen.conf \
            file://homescreen.token \
 "
-SRCREV = "c9ae3bc5a102caad6d8040cd268a64295654e162"
+SRCREV = "5d4671ca8e09985471336eef7f6ecfaa79fd768e"
 
 S = "${WORKDIR}/git"
 
