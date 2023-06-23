@@ -1,0 +1,35 @@
+# @@@LICENSE
+#
+# Copyright (c) 2017-2018 LG Electronics, Inc.
+#
+# Confidential computer software. Valid license from LG required for
+# possession, use or copying. Consistent with FAR 12.211 and 12.212,
+# Commercial Computer Software, Computer Software Documentation, and
+# Technical Data for Commercial Items are licensed to the U.S. Government
+# under vendor's standard commercial license.
+#
+# LICENSE@@@
+
+[Unit]
+Description="WebAppMgr is responsible for running web apps and manage their lifecycle"
+After=agl-compositor.service
+Requires=agl-compositor.service
+Before=graphical.target
+BindTo=agl-compositor.service
+Wants=nss-agl-driver-db.service
+
+[Service]
+User=agl-driver
+Type=simple
+UMask=0077
+OOMScoreAdjust=-1000
+WorkingDirectory=/home/agl-driver
+EnvironmentFile=-/etc/default/WebAppMgr.env
+Environment=XDG_RUNTIME_DIR=/run/user/1001/
+ExecStart=/usr/bin/WebAppMgr --use-gl=egl --ozone-platform=wayland --no-sandbox --use-viz-fmp-with-timeout=0 --in-process-gpu --remote-debugging-port=9998 --user-data-dir="/home/agl-driver/wamdata" --webos-wam --agl-shell-appid=homescreen --disable-gpu-vsync --ignore-gpu-blocklist --ignore-gpu-blacklist --allow-file-access-from-files --ignore-certificate-errors --ignore-ssl-errors --v=1
+ExecStop=pkill -U %U WebAppMgr
+Restart=on-failure
+RestartSec=50
+
+[Install]
+WantedBy=graphical.target
