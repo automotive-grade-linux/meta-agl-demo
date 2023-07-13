@@ -10,6 +10,9 @@ SRC_URI = " \
 "
 SRCREV = "e85c42ae77592afdb72df8e8d4f27e0e7ad17bb9"
 
+FILESDIR = "${@bb.utils.contains('AGL_FEATURES', 'agl-cef', '${THISDIR}/files/cef', '${THISDIR}/files/default', d)}"
+FILESEXTRAPATHS:prepend := "${FILESDIR}:"
+
 PV      = "1.0+git${SRCPV}"
 S       = "${WORKDIR}/git"
 B       = "${WORKDIR}/build"
