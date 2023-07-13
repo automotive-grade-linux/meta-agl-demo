@@ -7,6 +7,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 SRC_URI = " \
     git://gerrit.automotivelinux.org/gerrit/apps/html5-homescreen;protocol=https;branch=master \
     file://homescreen.service \
+    file://homescreen-cef.service \
 "
 SRCREV = "e85c42ae77592afdb72df8e8d4f27e0e7ad17bb9"
 
@@ -33,7 +34,11 @@ SYSTEMD_SERVICE:${PN} = "homescreen.service"
 do_install() {
     install -d ${D}${WAM_APPLICATIONS_DIR}/${PN}
     cp -R --no-dereference --preserve=mode,links ${S}/dist/* ${D}${WAM_APPLICATIONS_DIR}/${PN}
-    install -D -m 0644 ${WORKDIR}/homescreen.service ${D}${systemd_system_unitdir}/homescreen.service
+    if ${@bb.utils.contains('AGL_FEATURES', 'agl-cef', 'true', 'false', d)}; then
+        install -D -m 0644 ${WORKDIR}/homescreen-cef.service ${D}${systemd_system_unitdir}/homescreen.service
+    else
+        install -D -m 0644 ${WORKDIR}/homescreen.service ${D}${systemd_system_unitdir}/homescreen.service
+    fi
 }
 
 FILES:${PN} = " \
