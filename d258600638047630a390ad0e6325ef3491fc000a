@@ -85,6 +85,23 @@
       "message": "As discussed, we can go ahead with this together with the certificate fix. Please update the commit message with usual information. Tnx. ",
       "revId": "d258600638047630a390ad0e6325ef3491fc000a",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebff9c6_7d739abb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2023-07-31T15:40:03Z",
+      "side": 1,
+      "message": "Created SPEC-4868  for the kuksa.val certificates. We can reuse it.",
+      "revId": "d258600638047630a390ad0e6325ef3491fc000a",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
