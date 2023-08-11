@@ -24,4 +24,5 @@ PIPEWIRE = "\
 
 RDEPENDS:${PN} += "\
     ${PIPEWIRE} \
+    camera-gstreamer \
     "
