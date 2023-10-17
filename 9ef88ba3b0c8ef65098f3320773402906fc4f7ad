@@ -33,6 +33,23 @@
       "message": "LGTM, but packagegroup-agl-demo-platform looks a bit weird because of duplication of RDEPENDS.",
       "revId": "9ef88ba3b0c8ef65098f3320773402906fc4f7ad",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80249460_9e29ea9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2023-10-17T10:57:21Z",
+      "side": 1,
+      "message": "Ready to be merged based on discussion.",
+      "revId": "9ef88ba3b0c8ef65098f3320773402906fc4f7ad",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
