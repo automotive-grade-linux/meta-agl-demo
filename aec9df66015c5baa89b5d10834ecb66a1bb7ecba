@@ -50,6 +50,24 @@
       "message": "recheck",
       "revId": "aec9df66015c5baa89b5d10834ecb66a1bb7ecba",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "647c9dc9_8f65a99c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2023-10-31T18:30:31Z",
+      "side": 1,
+      "message": "I did not do that since the application itself is named \"agl-demo-control-panel\" and it seemed more in line with typical Yocto recipe expectations to use that name for its recipe.  If there\u0027s a  preference for having the image use that name, I can rework things to use a different name for the application recipe.  I did discuss the image name with Jan-Simon a bit, another option was \"agl-image-demo-control-panel\", but the other existing agl-image-* recipes in our tree are intended to be simple base images that are expected to be reused, which this one does not really match.",
+      "parentUuid": "a9469a46_5d3ba60d",
+      "revId": "aec9df66015c5baa89b5d10834ecb66a1bb7ecba",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
