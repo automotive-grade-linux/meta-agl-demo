@@ -16,6 +16,23 @@
       "message": "Perhaps the image name would be better as simply \"agl-demo-control-panel\" rather than \"agl-ivi-demo-control-panel\". Other than that, looks pretty good to me.\nTested on R-car reference hardware.",
       "revId": "aec9df66015c5baa89b5d10834ecb66a1bb7ecba",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "869e9fdd_b4a3ea15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2891
+      },
+      "writtenOn": "2023-10-31T12:26:18Z",
+      "side": 1,
+      "message": "Nitpicking me would say \"clean the extra spaces\", but too nitpicky maybe 😊",
+      "revId": "aec9df66015c5baa89b5d10834ecb66a1bb7ecba",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
