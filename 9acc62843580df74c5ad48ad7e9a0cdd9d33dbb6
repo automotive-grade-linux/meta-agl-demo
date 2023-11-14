@@ -33,6 +33,23 @@
       "message": "Note that this update and https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/29405 would be a circular dependency. Either one would depend on the other - it\u0027s just the dependency part which should probably be addressed at some point.",
       "revId": "9acc62843580df74c5ad48ad7e9a0cdd9d33dbb6",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5965146e_f5592826",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2023-11-14T13:24:49Z",
+      "side": 1,
+      "message": "I would suggest the following order:\n\n- merge https://gerrit.automotivelinux.org/gerrit/c/apps/homescreen/+/29403 first\n- then merge https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/29405 second\n- this one to be last",
+      "revId": "9acc62843580df74c5ad48ad7e9a0cdd9d33dbb6",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
