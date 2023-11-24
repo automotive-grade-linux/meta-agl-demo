@@ -30,6 +30,11 @@ PV = "2.0.1+git${SRCPV}"
 
 inherit meson pkgconfig
 
+<<<<<<< HEAD   (c75d04 KVM demo updates)
+=======
+EXTRA_OEMESON += "-Dprotos=${STAGING_INCDIR}"
+
+>>>>>>> CHANGE (b5ca98 Explicitly add CA certificate package to cluster images)
 RRECOMMENDS:${PN} += "bluez5 connman mpd"
 
 BBCLASSEXTEND = "nativesdk"

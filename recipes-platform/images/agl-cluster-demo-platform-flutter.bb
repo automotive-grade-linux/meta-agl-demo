@@ -7,6 +7,7 @@ require recipes-platform/images/agl-image-compositor.bb
 IMAGE_FEATURES += "splash package-management ssh-server-openssh"
 
 # Break out KUKSA.val packages, as demo unit configuration
+<<<<<<< HEAD   (c75d04 KVM demo updates)
 # points at KUKSA.val server on the IVI board instead of
 # running the full stack locally.
 IMAGE_KUKSA_PACKAGES = " \
@@ -18,6 +19,13 @@ IMAGE_KUKSA_PACKAGES = " \
     kuksa-dbc-feeder \
     kuksa-vss-init \
     ${@bb.utils.contains('DISTRO_FEATURES', 'agl-devel', 'kuksa-databroker-cli' , '', d)} \
+=======
+# points at KUKSA.val server on the IVI board in full demo
+# builds with the "agl-demo-preload" feature enabled.
+KUKSA_DATABROKER_PACKAGES = " \
+    packagegroup-agl-kuksa-val-databroker \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'agl-devel', 'packagegroup-agl-kuksa-val-databroker-devel' , '', d)} \
+>>>>>>> CHANGE (b5ca98 Explicitly add CA certificate package to cluster images)
 "
 
 
@@ -29,7 +37,8 @@ IMAGE_INSTALL += "\
     packagegroup-agl-networking \
     cluster-receiver \
     \
-    ${@bb.utils.contains("AGL_FEATURES", "agl-demo-preload", "", "${IMAGE_KUKSA_PACKAGES}", d)} \
+    kuksa-certificates-agl-ca \
+    ${@bb.utils.contains("AGL_FEATURES", "agl-demo-preload", "", "${KUKSA_DATABROKER_PACKAGES}", d)} \
     simple-can-simulator \
     "
 
