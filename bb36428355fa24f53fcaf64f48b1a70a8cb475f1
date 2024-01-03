@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e8147e4_fdafd128",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2024-01-03T23:33:03Z",
+      "side": 1,
+      "message": "I am not a big fan of this approach, as having the 2 .ini files just increases maintenance.  It should be possible to just sed the enableOSM line in the file if the MapBox key has been configured, I will upload a version tomorrow that does that.",
+      "revId": "bb36428355fa24f53fcaf64f48b1a70a8cb475f1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
