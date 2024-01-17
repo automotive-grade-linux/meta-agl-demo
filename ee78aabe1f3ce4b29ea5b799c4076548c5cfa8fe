@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac497dda_aa2d8a89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2024-01-17T14:01:04Z",
+      "side": 1,
+      "message": "Similar to what we had in meta-agl, this adds a bbappend to overwrite the monitor lua file when selecting agl-demo.",
+      "revId": "ee78aabe1f3ce4b29ea5b799c4076548c5cfa8fe",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
