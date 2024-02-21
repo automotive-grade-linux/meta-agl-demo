@@ -22,6 +22,30 @@
       },
       "revId": "3cc784732e7fbb1f4fd32fe3afd31d7ff6895b2d",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5934b959_8c871819",
+        "filename": "recipes-platform/images/agl-ivi-demo-platform-flutter.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2024-02-21T22:17:45Z",
+      "side": 1,
+      "message": "I\u0027m a bit on the fence.  Without it, there\u0027s not a particularly good test of the applaunchd functionality in the image.",
+      "parentUuid": "6bfd08bd_32f449ff",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "3cc784732e7fbb1f4fd32fe3afd31d7ff6895b2d",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
