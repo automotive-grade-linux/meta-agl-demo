@@ -1,0 +1,8 @@
+ci-image-build+1: Jenkins Job builder account
+Code-Review+2: Scott Murray <scott.murray@konsulko.com>
+Verified+1: Jenkins Job builder account
+Submitted-by: Scott Murray <scott.murray@konsulko.com>
+Submitted-at: Mon, 18 Mar 2024 21:23:02 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl-demo/+/29636
+Project: AGL/meta-agl-demo
+Branch: refs/heads/quillback
