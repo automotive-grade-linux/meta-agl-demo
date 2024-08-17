@@ -27,5 +27,10 @@ RDEPENDS:${PN} += " \
     linux-firmware-ath9k \
     linux-firmware-ralink \
     iproute2 \
+<<<<<<< HEAD   (0f13b0 Remove Kingfisher btwilink disabling)
+=======
+    pre-install-music-data \
+    ${DEMO_PLATFORM_CONF} \
+>>>>>>> CHANGE (06c570 Add music data package for demo)
     ${TTF_FONTS} \
     "
