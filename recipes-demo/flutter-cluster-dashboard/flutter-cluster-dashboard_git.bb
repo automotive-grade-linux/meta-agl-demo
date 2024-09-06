@@ -21,7 +21,7 @@ SRC_URI = "git://gerrit.automotivelinux.org/gerrit/apps/flutter-instrument-clust
 "
 
 PV = "1.0+git${SRCPV}"
-SRCREV = "4a6dd91a1e1c7821eae1668449885a8c04825071"
+SRCREV = "15093ee4880d535c65faed929801c2d79d1a212c"
 
 S = "${WORKDIR}/git"
 
