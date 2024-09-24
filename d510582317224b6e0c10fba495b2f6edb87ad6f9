@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89ff6646_18d68203",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2024-09-24T14:24:42Z",
+      "side": 1,
+      "message": "I know this is WIP, but this really cannot go in as is.  Either the bbappends are no longer applicable and should be removed, or they need to be renamed to match the new upstream recipe name.  As well, it needs to be investigated whether replacements are needed for the qtwayland patches that bbappend applies.",
+      "revId": "d510582317224b6e0c10fba495b2f6edb87ad6f9",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
