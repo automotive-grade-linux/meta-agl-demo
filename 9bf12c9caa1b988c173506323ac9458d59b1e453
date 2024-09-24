@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b04ce9_45969cf3",
+        "filename": "conf/layer.conf",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2024-09-24T14:11:41Z",
+      "side": 1,
+      "message": "This seems like a quite invasive workaround, and is surprising since I\u0027m guessing AGL is far from the first meta-qt6 user using scarthgap.  Do you have a pointer to an upstream bug that discusses the root issue?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "9bf12c9caa1b988c173506323ac9458d59b1e453",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
