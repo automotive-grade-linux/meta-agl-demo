@@ -10,3 +10,5 @@ PLATFORM_SERVICES_INSTALL = ""
 
 # We do not want weston-terminal visible
 IMAGE_INSTALL:remove = "weston-terminal-conf"
+# Use the one that enables the DRM+PipeWire backend
+IMAGE_INSTALL:remove = "agl-compositor-init"
