@@ -34,6 +34,23 @@
       "parentUuid": "e5d3cefe_c49965d1",
       "revId": "b1973d5eb536905f6b538fed6c9776e1afe5b3a9",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d534c953_ad5911f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-01-08T12:58:32Z",
+      "side": 1,
+      "message": "Hi !\n\nI see these warnings:\n\n\n`WARNING: ucl-tools-0.0+git-r0 do_package_qa: QA Issue: ucl-tools: recipe doesn\u0027t inherit features_check [unhandled-features-check]\nWARNING: ula-tools-0.0+git-r0 do_package_qa: QA Issue: File /usr/lib/.debug/libulaclient.so in package ula-tools-dbg contains reference to TMPDIR\n File /usr/lib/go/pkg/.debug/libulaclient.so in package ula-tools-dbg contains reference to TMPDIR [buildpaths]\nWARNING: ula-tools-0.0+git-r0 do_package_qa: QA Issue: File /usr/lib/go/pkg/libulaclient.so in package ula-tools-staticdev contains reference to TMPDIR [buildpaths]\nWARNING: ula-tools-0.0+git-r0 do_package_qa: QA Issue: File /usr/lib/libulaclient.so in package ula-tools contains reference to TMPDIR [buildpaths]\nWARNING: ula-tools-0.0+git-r0 do_package_qa: QA Issue: ula-tools: recipe doesn\u0027t inherit features_check [unhandled-features-check]`",
+      "revId": "b1973d5eb536905f6b538fed6c9776e1afe5b3a9",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
