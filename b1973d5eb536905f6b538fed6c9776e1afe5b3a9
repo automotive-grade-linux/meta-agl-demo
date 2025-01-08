@@ -51,6 +51,29 @@
       "message": "Hi !\n\nI see these warnings:\n\n\n`WARNING: ucl-tools-0.0+git-r0 do_package_qa: QA Issue: ucl-tools: recipe doesn\u0027t inherit features_check [unhandled-features-check]\nWARNING: ula-tools-0.0+git-r0 do_package_qa: QA Issue: File /usr/lib/.debug/libulaclient.so in package ula-tools-dbg contains reference to TMPDIR\n File /usr/lib/go/pkg/.debug/libulaclient.so in package ula-tools-dbg contains reference to TMPDIR [buildpaths]\nWARNING: ula-tools-0.0+git-r0 do_package_qa: QA Issue: File /usr/lib/go/pkg/libulaclient.so in package ula-tools-staticdev contains reference to TMPDIR [buildpaths]\nWARNING: ula-tools-0.0+git-r0 do_package_qa: QA Issue: File /usr/lib/libulaclient.so in package ula-tools contains reference to TMPDIR [buildpaths]\nWARNING: ula-tools-0.0+git-r0 do_package_qa: QA Issue: ula-tools: recipe doesn\u0027t inherit features_check [unhandled-features-check]`",
       "revId": "b1973d5eb536905f6b538fed6c9776e1afe5b3a9",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc8465ae_a3656444",
+        "filename": "meta-agl-uhmi-demo/recipes-config/uhmi-config/files/wired-sender.network",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-01-08T14:53:16Z",
+      "side": 1,
+      "message": "Built the images and fired them up. \n\nroot@agl-host0:/etc/systemd/network# systemctl -a  |grep connman\n  connman.service                                                                     loaded    active   running   Connection service\n  \n--\u003e Connman is running, so it will use dhcp  and systemd network is not active.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 24
+      },
+      "revId": "b1973d5eb536905f6b538fed6c9776e1afe5b3a9",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
