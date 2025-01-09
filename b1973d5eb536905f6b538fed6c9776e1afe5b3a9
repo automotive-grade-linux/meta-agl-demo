@@ -70,6 +70,42 @@
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec63e4e3_4c5b86ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2831
+      },
+      "writtenOn": "2025-01-09T10:54:06Z",
+      "side": 1,
+      "message": "Hi Simon-san!\nThank you for your review.\n\nI can see Those WARNINGs in my environment.\n[unhandled-features-check] warning is easily resolved to add \"inherit features-check\" in ula-tools/ucl-tools .bb file.\nBut, there are no sample of GO build in AGL recipes and it\u0027s little difficult to resolve [buildpaths] warning.\n\nI will continue to investigate about this and if I can find solusion, I will commit it to meta-agl-devel.",
+      "parentUuid": "d534c953_ad5911f8",
+      "revId": "b1973d5eb536905f6b538fed6c9776e1afe5b3a9",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "780568ad_88f78c57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2831
+      },
+      "writtenOn": "2025-01-09T10:54:06Z",
+      "side": 1,
+      "message": "I\u0027m glad this demo image was helpfull to use UHMI!\nWhich do you think these files should be placed in meta-agl-demo or meta-agl-devel/meta-uhmi?",
+      "parentUuid": "e17b3009_dd877f2a",
+      "revId": "b1973d5eb536905f6b538fed6c9776e1afe5b3a9",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b895ac7d_5f4d9e31",
@@ -95,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a815ff44_4a189471",
+        "filename": "meta-agl-uhmi-demo/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2831
+      },
+      "writtenOn": "2025-01-09T10:54:06Z",
+      "side": 1,
+      "message": "As you mentioned, it does not return to the console.\nSo, I will add an \"\u0026\" to README.md at the next commit.",
+      "parentUuid": "b895ac7d_5f4d9e31",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 104
+      },
+      "revId": "b1973d5eb536905f6b538fed6c9776e1afe5b3a9",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc8465ae_a3656444",
         "filename": "meta-agl-uhmi-demo/recipes-config/uhmi-config/files/wired-sender.network",
         "patchSetId": 1
@@ -106,6 +166,30 @@
       "writtenOn": "2025-01-08T14:53:16Z",
       "side": 1,
       "message": "Built the images and fired them up. \n\nroot@agl-host0:/etc/systemd/network# systemctl -a  |grep connman\n  connman.service                                                                     loaded    active   running   Connection service\n  \n--\u003e Connman is running, so it will use dhcp  and systemd network is not active.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 24
+      },
+      "revId": "b1973d5eb536905f6b538fed6c9776e1afe5b3a9",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b2224b_cd79a995",
+        "filename": "meta-agl-uhmi-demo/recipes-config/uhmi-config/files/wired-sender.network",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 2831
+      },
+      "writtenOn": "2025-01-09T10:54:06Z",
+      "side": 1,
+      "message": "Thank you for your comment.\nI will investigate using connman to set static IP address without systemd-network settings to avoid conflicts with it.",
+      "parentUuid": "dc8465ae_a3656444",
       "range": {
         "startLine": 1,
         "startChar": 0,
