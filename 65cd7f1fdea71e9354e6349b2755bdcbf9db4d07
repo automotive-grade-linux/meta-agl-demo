@@ -50,6 +50,42 @@
       "message": "You mention tests ... do you have commandlines to run in mind ?",
       "revId": "65cd7f1fdea71e9354e6349b2755bdcbf9db4d07",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df215045_04c62215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2025-01-10T13:16:54Z",
+      "side": 1,
+      "message": "agl-shell-activation has -h help menu, but for window-management-grpc-client I do not. I\u0027ll add a jira for it.",
+      "parentUuid": "bede7b57_03760ed5",
+      "revId": "65cd7f1fdea71e9354e6349b2755bdcbf9db4d07",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8698f689_77d93d8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2025-01-10T13:16:54Z",
+      "side": 1,
+      "message": "Migration of windows from one output to another, activation/deactivation, starting window as floating, changing window role from default, normal to floating and back. These kind of tests. \n\nSpecifically I\u0027d like to have these in at the moment to figure out what I need for UHMI, rather than having these for testing.",
+      "parentUuid": "7ce8bc94_d77f318e",
+      "revId": "65cd7f1fdea71e9354e6349b2755bdcbf9db4d07",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
