@@ -142,6 +142,24 @@
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b43739_43cebb6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2831
+      },
+      "writtenOn": "2025-01-10T12:10:36Z",
+      "side": 1,
+      "message": "\u003e About GO - I see these flags mentioned in some recipes. This might be a hint:\nexport GOFLAGS\u003d\"-mod\u003dvendor -trimpath\"\n\nI can resolve all warning refering your advice!\nThank you very much!\n\n\u003e Why not move the whole subfolder tree below there ?\nmeta-agl-demo/meta-agl-uhmi-demo -\u003e meta-agl-devel/meta-uhmi/meta-agl-uhmi-demo\n\nThat sounds good.\nI will remove this commit and move to meta-agl-devel/meta-uhmi/meta-agl-uhmi-demo.",
+      "parentUuid": "2f1b2afb_28357fcc",
+      "revId": "b1973d5eb536905f6b538fed6c9776e1afe5b3a9",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b895ac7d_5f4d9e31",
