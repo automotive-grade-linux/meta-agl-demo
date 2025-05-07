@@ -50,6 +50,24 @@
       "message": "is this really the case ?\n\nAKA all of agl-demo needs agl-ic ?\n\nI\u0027d for now object and say we select agl-ic separately to allow\nagl-ic to make different selections from the IVI demo.",
       "revId": "a69d4cf844ac8270a08b219876593153b2f6af7f",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb75bc56_4cd341c5",
+        "filename": "templates/feature/agl-demo/included.dep",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2025-05-07T08:26:11Z",
+      "side": 1,
+      "message": "Cluster-refgui depends to cluster-service.\nIf cluster-service stay on meta-agl-ic, meta-agl-demo need to refer to meta-agl-ic.\n If cluster-service stay on meta-agl-ic-container, meta-agl-demo need to refer to meta-agl-ic-container.\nIMU, the starting point of ths work is to get benefit for all stand alone recipe stay on meta-agl-demo and possible to use cluster-refgui and momi ivi apps in other demo ivi images.  If meta-agl-demo dose not depend to meta-agl-ic,  cluster-refgui and agl-instrument-cluster-standalone-demo can\u0027t build without AGL_FEATURE +\u003d agl-ic-container.",
+      "parentUuid": "26c2ab64_7c75f3bb",
+      "revId": "a69d4cf844ac8270a08b219876593153b2f6af7f",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
