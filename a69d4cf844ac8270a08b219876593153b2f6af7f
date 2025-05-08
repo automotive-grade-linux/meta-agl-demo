@@ -35,6 +35,23 @@
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e8a2b5_48d5453c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-05-08T06:57:10Z",
+      "side": 1,
+      "message": "Looking through the chain. I\u0027ll try to join the devcall while in Lund.",
+      "revId": "a69d4cf844ac8270a08b219876593153b2f6af7f",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26c2ab64_7c75f3bb",
