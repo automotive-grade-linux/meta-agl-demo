@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a662aa9d_802bd8c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2025-05-26T19:27:00Z",
+      "side": 1,
+      "message": "I\u0027ll update this for the follow on change from Yamaguchi-san.",
+      "revId": "eb82aea25307bfb2284db71d4ea3984edf40f5c5",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
