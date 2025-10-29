@@ -21,3 +21,8 @@ RDEPENDS:${PN}:append = " \
     applaunchd-template-agl-app-flutter \
     psplash-portrait-config \
     "
+
+FLUTTER_APPSTORE_ENABLE ??= "0"
+FLUTTER_APPSTORE_PACKAGES = "aglstore"
+
+RDEPENDS:${PN}:append = " ${@bb.utils.contains('FLUTTER_APPSTORE_ENABLE', '1', '${FLUTTER_APPSTORE_PACKAGES}', '', d)} "
