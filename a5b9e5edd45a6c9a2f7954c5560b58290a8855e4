@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af212756_65633311",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2025-11-10T18:30:58Z",
+      "side": 1,
+      "message": "I\u0027d greatly prefer if the recipe was named something like flutter-flatpak-store to both match the other flutter application recipes wrt naming, and to explicitly not have \"agl\" in the name.  Having \"agl\" in the name is IMO both redundant and perhaps a bit confusing, as AGL will not be providing the store.  Not giving the impression that AGL is providing the store would be better, as this has been a highly debated topic at times in the past, and members have previously made it clear that AGL should not be doing so.",
+      "revId": "a5b9e5edd45a6c9a2f7954c5560b58290a8855e4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
