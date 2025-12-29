@@ -1,8 +1,8 @@
 ## Introduction
 
-The `meta-agl-demo` layer is the reference user interface layer for the DEMO
-platform of Automotive Grade Linux (AGL).
-The layer provides a demo applications and images.
+The `meta-agl-demo` layer is the reference user interface layer
+for the DEMO-UI of Automotive Grade Linux (AGL).
+The layer provides demo applications and images.
 
 ## Layer Dependencies
 
@@ -16,7 +16,7 @@ The `meta-agl-demo` layer has the following base dependencies:
 * Yocto Project Release:
 
   - URI: git://git.yoctoproject.org/poky
-  - Branch: "dunfell"
+  - Branch: "scarthgap"
   - Tested Revision: See the [`default.xml`](https://github.com/leon-anavi/AGL-repo/blob/master/default.xml)
     manifest file for the `AGL-repo` repository for revision
     information.<br/><br/>
@@ -28,7 +28,7 @@ The `meta-agl-demo` layer has the following base dependencies:
 
 * OpenEmbedded `meta-openembedded` Layer:
 
-  - Branch: "thud"
+  - Branch: "scarthgap"
   - Tested Revision: See the [`default.xml`](https://github.com/leon-anavi/AGL-repo/blob/master/default.xml)
     manifest file for the `AGL-repo` repository for revision
     information.
@@ -44,7 +44,7 @@ The `meta-agl-demo` layer has the following base dependencies:
   [OpenEmbedded Layer Index](https://layers.openembedded.org/layerindex/branch/master/layers/):
 
   - URI: https://github.com/meta-qt5/meta-qt5.git
-  - Branch:   "dunfell"
+  - Branch:   "scarthgap"
   - Tested Revision: See the [`default.xml`](https://github.com/leon-anavi/AGL-repo/blob/master/default.xml)
     manifest file for the `AGL-repo` repository for revision
     information.<br/><br/>
@@ -72,7 +72,7 @@ dependencies:
 * OpenEmbedded's `meta-openembedded` Layer:
 
   - URI: https://github.com/openembedded/meta-openembedded
-  - Branch: "dunfell"
+  - Branch: "scarthgap"
   - Tested Revision: See the [`default.xml`](https://github.com/leon-anavi/AGL-repo/blob/master/default.xml)
     manifest file for the `AGL-repo` repository for revision
     information.
@@ -99,4 +99,4 @@ details:
 <https://wiki.automotivelinux.org/agl-distro/contributing>
 
 Layer maintainers:
-* Jan-Simon Möller <jsmoeller@linuxfoundation.org>
+* Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
