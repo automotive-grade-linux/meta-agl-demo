@@ -5,6 +5,6 @@ kuksa:
   use-tls : true
   tls-server-name : localhost
 radio:
-  hostname : 172.16.10.1
+  hostname : localhost
 mpd:
-  hostname : 172.16.10.1
+  hostname : localhost
