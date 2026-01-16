@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51fb7095_092f27c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2026-01-16T18:56:59Z",
+      "side": 1,
+      "message": "I see a minor issue with a small gray box being displayed during routing with both the default and maplibre styling, but that seems like it can be addressed with another JIRA issue.",
+      "revId": "304b39007c759fae2cc0ee298cdcba82cdb97a3e",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
