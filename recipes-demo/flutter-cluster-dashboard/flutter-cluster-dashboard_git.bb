@@ -18,7 +18,6 @@ SRC_URI = "git://gerrit.automotivelinux.org/gerrit/apps/flutter-instrument-clust
     file://cluster-dashboard.yaml.kvm-demo-preconfigured \
     file://cluster-dashboard.token \
     file://kvm.conf \
-    file://0001-Implement-dummy-signal.patch \
 "
 
 PV = "1.0+git${SRCPV}"
@@ -36,8 +35,6 @@ PUBSPEC_IGNORE_LOCKFILE = "1"
 
 SYSTEMD_SERVICE:${PN} = "flutter-cluster-dashboard.service"
 
-ENABLE_STANDALONE_DUMMY_SIGNAL = "1"
-
 do_install:append() {
     install -D -m 0644 ${WORKDIR}/${BPN}.service ${D}${systemd_system_unitdir}/${BPN}.service
 
@@ -50,10 +47,6 @@ do_install:append() {
     install -m 0644 ${WORKDIR}/cluster-dashboard.yaml.kvm-demo ${D}${sysconfdir}/xdg/AGL/
     install -m 0644 ${WORKDIR}/cluster-dashboard.yaml.kvm-demo-preconfigured ${D}${sysconfdir}/xdg/AGL/
     install -m 0644 ${WORKDIR}/cluster-dashboard.token ${D}${sysconfdir}/xdg/AGL/cluster-dashboard/
-
-    if [ "${ENABLE_STANDALONE_DUMMY_SIGNAL}" = "1" ]; then
-        touch ${D}${sysconfdir}/xdg/AGL/cluster-dashboard/enable-dummy-signal
-    fi
 }
 
 ALTERNATIVE_LINK_NAME[cluster-dashboard.yaml] = "${sysconfdir}/xdg/AGL/cluster-dashboard.yaml"
