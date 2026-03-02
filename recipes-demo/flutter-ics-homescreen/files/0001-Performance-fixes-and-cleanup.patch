@@ -1,0 +1,1805 @@
+From d5010be13444c21fcf4e474166ab90ec762c4578 Mon Sep 17 00:00:00 2001
+From: Scott Murray <scott.murray@konsulko.com>
+Date: Sat, 28 Feb 2026 10:59:08 -0500
+Subject: [PATCH] Performance fixes and cleanup
+
+Changes:
+- Removed setState usage from bottom button bar implementation,
+  as it was driving excessive repaints.  This was causing very
+  noticeable problems on the Sparrow Hawk KVM demo.
+- Reworked/removed other unnecessary setState usage.  Most of the
+  remaining usage seems constrained enough to leave alone, except
+  for the HVAC page, where some further rework to simplify things
+  seems worthwhile when time permits.
+- Reworked dashboard temperature widgets to remove use of an
+  external function, as that is considered a strong performance
+  anti-pattern.  This seems to have fixed the issue that SPEC-5055
+  was originally opened for.
+- Reworked the dashboard gauge widgets to be stateless to improve
+  performance, and simplified things by removing the seemingly
+  unnecessary animation and ticker state usage in them.  They have
+  also been wrapped in a RepaintBoundary widget to try improve
+  performance when they are being updated via vehicle signals.
+- Reworked the position slider widget in the media player to
+  optimize rebuilds on position updates, and added SizedBox's
+  around the generated position text to constrain relayouts that
+  were causing annoying flickering during playback on the Sparrow
+  Hawk KVM demo.
+- Added RiverPod providers for a significant number of the larger
+  and reused SVG images as well as animations to explicitly
+  cache the constructed widgets instead of just relying on asset
+  caching.  More investigation into the behavior of the asset
+  and render cache behavior would be required to pin down whether
+  the improvement from this is worthwhile enough to do for all
+  images.
+- Removed unused media player volume bar widget.
+- Added environment variable hooks for enabling the performance
+  overlay or checked mode banner.
+
+Bug-AGL: SPEC-5055
+
+Change-Id: I08dc55e379e2077ebf8a14b7fcc47d63e020bb75
+Signed-off-by: Scott Murray <scott.murray@konsulko.com>
+---
+ lib/core/constants/constants.dart             |  16 +-
+ lib/data/data_providers/app.dart              |   9 +-
+ .../common_widget/custom_bottom_bar.dart      |  27 ++-
+ lib/presentation/common_widget/fan_bar.dart   |  16 +-
+ .../common_widget/generic_button.dart         |  74 +++---
+ .../common_widget/volume_bar.dart             |  19 +-
+ lib/presentation/router/routes/routes.dart    |   4 +-
+ .../screens/dashboard/dashboard.dart          |  23 +-
+ .../screens/dashboard/widgets/car_status.dart |  24 +-
+ .../dashboard/widgets/circle_indicator.dart   |  96 +-------
+ .../dashboard/widgets/dashboard_content.dart  |  29 +--
+ .../dashboard/widgets/hybrid/hybrid.dart      | 229 +++++++++---------
+ .../dashboard/widgets/temperature.dart        |  99 ++++----
+ .../screens/hvac/hvac_content.dart            |  18 +-
+ .../hvac/widgets/fan_speed_controls.dart      |  57 +++--
+ lib/presentation/screens/media/media.dart     |  79 +++---
+ .../screens/media/media_player_controls.dart  | 176 ++++++--------
+ .../screens/media/player_navigation.dart      |   6 -
+ .../media/widgets/media_volume_bar.dart       | 124 ----------
+ 19 files changed, 461 insertions(+), 664 deletions(-)
+ delete mode 100644 lib/presentation/screens/media/widgets/media_volume_bar.dart
+
+diff --git a/lib/core/constants/constants.dart b/lib/core/constants/constants.dart
+index 7bb8e75..f03b784 100644
+--- a/lib/core/constants/constants.dart
++++ b/lib/core/constants/constants.dart
+@@ -7,9 +7,13 @@ const maxSpeed = 240.0;
+ const maxRpm = 8000;
+ final GlobalKey<ScaffoldState> homeScaffoldKey = GlobalKey();
+ const debugDisplay = bool.fromEnvironment('DEBUG_DISPLAY');
+-const disableBkgAnimationDefault = bool.fromEnvironment('DISABLE_BKG_ANIMATION');
+-const randomHybridAnimationDefault = bool.fromEnvironment('RANDOM_HYBRID_ANIMATION');
+-const enableVoiceAssistantDefault = bool.fromEnvironment('ENABLE_VOICE_ASSISTANT');
+-
+-
+-
++const debugShowCheckedModeBanner =
++    bool.fromEnvironment('DEBUG_SHOW_CHECKED_MODE_BANNER');
++const debugShowPerformanceOverlay =
++    bool.fromEnvironment('DEBUG_SHOW_PERFORMANCE_OVERLAY');
++const disableBkgAnimationDefault =
++    bool.fromEnvironment('DISABLE_BKG_ANIMATION');
++const randomHybridAnimationDefault =
++    bool.fromEnvironment('RANDOM_HYBRID_ANIMATION');
++const enableVoiceAssistantDefault =
++    bool.fromEnvironment('ENABLE_VOICE_ASSISTANT');
+diff --git a/lib/data/data_providers/app.dart b/lib/data/data_providers/app.dart
+index 05e56f0..b29aef5 100644
+--- a/lib/data/data_providers/app.dart
++++ b/lib/data/data_providers/app.dart
+@@ -13,10 +13,11 @@ class App extends StatelessWidget {
+   @override
+   Widget build(BuildContext context) {
+     return MaterialApp(
+-        debugShowCheckedModeBanner: false,
+-        theme: theme,
+-        home: const AppView(),
+-      );
++      debugShowCheckedModeBanner: debugShowCheckedModeBanner,
++      showPerformanceOverlay: debugShowPerformanceOverlay,
++      theme: theme,
++      home: const AppView(),
++    );
+   }
+ }
+ 
+diff --git a/lib/presentation/common_widget/custom_bottom_bar.dart b/lib/presentation/common_widget/custom_bottom_bar.dart
+index ee5168d..d4cd94f 100644
+--- a/lib/presentation/common_widget/custom_bottom_bar.dart
++++ b/lib/presentation/common_widget/custom_bottom_bar.dart
+@@ -2,6 +2,20 @@
+ 
+ import '../../export.dart';
+ 
++class SelectedNotifier extends Notifier<String> {
++  @override
++  String build() {
++    return "Home";
++  }
++
++  void update(String selected) {
++    state = selected;
++  }
++}
++
++final selectedProvider =
++    NotifierProvider<SelectedNotifier, String>(SelectedNotifier.new);
++
+ class CustomBottomBar extends ConsumerStatefulWidget {
+   const CustomBottomBar({super.key});
+ 
+@@ -10,13 +24,6 @@ class CustomBottomBar extends ConsumerStatefulWidget {
+ }
+ 
+ class CustomBottomBarState extends ConsumerState<CustomBottomBar> {
+-  @override
+-  void initState() {
+-    super.initState();
+-    // "ref" can be used in all life-cycles of a StatefulWidget.
+-    //ref.read(counterProvider);
+-  }
+-
+   double iconSize = 57;
+   List<BottomBarItems> navItems = [
+     BottomBarItems(title: "Home", image: "Dashboard"),
+@@ -25,7 +32,6 @@ class CustomBottomBarState extends ConsumerState<CustomBottomBar> {
+     BottomBarItems(title: "Settings", image: "Settings"),
+     BottomBarItems(title: "Apps", image: "Apps")
+   ];
+-  String selectedNav = "Home";
+ 
+   void _onItemTapped(String title) {
+     AppState status = AppState.dashboard;
+@@ -41,9 +47,7 @@ class CustomBottomBarState extends ConsumerState<CustomBottomBar> {
+       case "Apps":
+         status = AppState.apps;
+     }
+-    setState(() {
+-      selectedNav = title;
+-    });
++    ref.read(selectedProvider.notifier).update(title);
+     ref.read(appLauncherProvider).activateApp("homescreen");
+     ref.read(currentTimeProvider.notifier).isYearChanged = false;
+     ref.read(appProvider.notifier).update(status);
+@@ -51,6 +55,7 @@ class CustomBottomBarState extends ConsumerState<CustomBottomBar> {
+ 
+   @override
+   Widget build(BuildContext context) {
++    var selectedNav = ref.watch(selectedProvider.notifier);
+     return Padding(
+       padding: const EdgeInsets.all(24.0),
+       child: Row(
+diff --git a/lib/presentation/common_widget/fan_bar.dart b/lib/presentation/common_widget/fan_bar.dart
+index e119089..0ffe559 100644
+--- a/lib/presentation/common_widget/fan_bar.dart
++++ b/lib/presentation/common_widget/fan_bar.dart
+@@ -3,6 +3,10 @@ import 'package:flutter_ics_homescreen/presentation/custom_icons/custom_icons.da
+ 
+ enum FanMode { off, min, medium, max }
+ 
++final fanButtonBackgroundProvider = Provider((ref) {
++  return SvgPicture.asset('assets/fanButtonBg.svg');
++});
++
+ class FanBar extends ConsumerStatefulWidget {
+   const FanBar({super.key});
+ 
+@@ -15,8 +19,8 @@ class FanBarState extends ConsumerState<FanBar> {
+ 
+   @override
+   Widget build(BuildContext context) {
+-    final vehicle = ref.watch(vehicleProvider.select((vehicle) => vehicle));
+-    selectedFanSpeed = vehicle.fanSpeed;
++    final selectedFanSpeed =
++        ref.watch(vehicleProvider.select((vehicle) => vehicle.fanSpeed));
+ 
+     return Column(children: [
+       Container(
+@@ -57,7 +61,7 @@ class FanBarState extends ConsumerState<FanBar> {
+                       ? Stack(
+                           alignment: Alignment.center,
+                           children: [
+-                            SvgPicture.asset('assets/fanButtonBg.svg'),
++                            ref.read(fanButtonBackgroundProvider),
+                             const Icon(
+                               CustomIcons.fan_on_enabled,
+                               color: Colors.white,
+@@ -88,7 +92,7 @@ class FanBarState extends ConsumerState<FanBar> {
+                       ? Stack(
+                           alignment: Alignment.center,
+                           children: [
+-                            SvgPicture.asset('assets/fanButtonBg.svg'),
++                            ref.read(fanButtonBackgroundProvider),
+                             const Icon(
+                               CustomIcons.fan_on_enabled,
+                               color: Colors.white,
+@@ -120,7 +124,7 @@ class FanBarState extends ConsumerState<FanBar> {
+                       ? Stack(
+                           alignment: Alignment.center,
+                           children: [
+-                            SvgPicture.asset('assets/fanButtonBg.svg'),
++                            ref.read(fanButtonBackgroundProvider),
+                             const Icon(
+                               CustomIcons.fan_on_enabled,
+                               color: Colors.white,
+@@ -169,7 +173,7 @@ class FanBarState extends ConsumerState<FanBar> {
+                   ? Stack(
+                       alignment: Alignment.center,
+                       children: [
+-                        SvgPicture.asset('assets/fanButtonBg.svg'),
++                        ref.read(fanButtonBackgroundProvider),
+                         const Icon(
+                           Icons.mode_fan_off,
+                           color: Colors.white,
+diff --git a/lib/presentation/common_widget/generic_button.dart b/lib/presentation/common_widget/generic_button.dart
+index e418cd5..e8fa8aa 100644
+--- a/lib/presentation/common_widget/generic_button.dart
++++ b/lib/presentation/common_widget/generic_button.dart
+@@ -1,6 +1,24 @@
+ import 'package:flutter_ics_homescreen/export.dart';
+ 
+-class GenericButton extends StatefulWidget {
++class TapStateNotifier extends Notifier<bool> {
++  @override
++  bool build() {
++    return false;
++  }
++
++  void down() {
++    state = true;
++  }
++
++  void up() {
++    state = false;
++  }
++}
++
++final tapStateProvider =
++    NotifierProvider<TapStateNotifier, bool>(TapStateNotifier.new);
++
++class GenericButton extends ConsumerStatefulWidget {
+   final double height;
+   final double width;
+   final String text;
+@@ -15,45 +33,39 @@ class GenericButton extends StatefulWidget {
+   });
+ 
+   @override
+-  State<GenericButton> createState() => _GenericButtonState();
++  ConsumerState<GenericButton> createState() => _GenericButtonState();
+ }
+ 
+-class _GenericButtonState extends State<GenericButton> {
+-  LinearGradient gradientEnable1 = const LinearGradient(colors: <Color>[
+-    Color(0xFF2962FF),
+-    Color(0x802962FF),
+-  ]);
+-  LinearGradient gradientEnable2 = const LinearGradient(colors: <Color>[
+-    Color(0xFF1A237E),
+-    Color(0xFF141F64),
+-  ]);
++class _GenericButtonState extends ConsumerState<GenericButton> {
+   @override
+   Widget build(BuildContext context) {
++    LinearGradient gradientEnable1 = const LinearGradient(colors: <Color>[
++      Color(0xFF2962FF),
++      Color(0x802962FF),
++    ]);
++    LinearGradient gradientEnable2 = const LinearGradient(colors: <Color>[
++      Color(0xFF1A237E),
++      Color(0xFF141F64),
++    ]);
++    final bool tapped = ref.watch(tapStateProvider);
++    if (tapped) {
++      gradientEnable1 = const LinearGradient(colors: <Color>[
++        Color(0x802962FF),
++        Color(0xFF2962FF),
++      ]);
++      gradientEnable2 = const LinearGradient(colors: <Color>[
++        Color(0xFF1A237E),
++        Color(0xFF1C2D92),
++      ]);
++    }
++
+     return GestureDetector(
+       onTapDown: (details) {
+-        setState(() {
+-          gradientEnable1 = const LinearGradient(colors: <Color>[
+-            Color(0x802962FF),
+-            Color(0xFF2962FF),
+-          ]);
+-          gradientEnable2 = const LinearGradient(colors: <Color>[
+-            Color(0xFF1A237E),
+-            Color(0xFF1C2D92),
+-          ]);
+-        });
++        ref.read(tapStateProvider.notifier).down();
+         //change style
+       },
+       onTapUp: (details) {
+-        setState(() {
+-          gradientEnable1 = const LinearGradient(colors: <Color>[
+-            Color(0xFF2962FF),
+-            Color(0x802962FF),
+-          ]);
+-          gradientEnable2 = const LinearGradient(colors: <Color>[
+-            Color(0xFF1A237E),
+-            Color(0xFF141F64),
+-          ]);
+-        });
++        ref.read(tapStateProvider.notifier).up();
+         widget.onTap();
+       },
+       child: Container(
+diff --git a/lib/presentation/common_widget/volume_bar.dart b/lib/presentation/common_widget/volume_bar.dart
+index b966fc9..d2bf0c2 100644
+--- a/lib/presentation/common_widget/volume_bar.dart
++++ b/lib/presentation/common_widget/volume_bar.dart
+@@ -10,37 +10,31 @@ class VolumeBar extends ConsumerStatefulWidget {
+ }
+ 
+ class VolumeBarState extends ConsumerState<VolumeBar> {
+-  double val = 0;
+   @override
+   void initState() {
+     super.initState();
+   }
+ 
+   void increaseVolume() {
++    double val = ref.read(audioStateProvider).volume;
+     val += 10;
+     if (val > 100) {
+       val = 100;
+     }
+-    setState(() {
+-      ref.read(audioStateProvider.notifier).setVolume(val);
+-    });
++    ref.read(audioStateProvider.notifier).setVolume(val);
+   }
+ 
+   void decreaseVolume() {
++    double val = ref.read(audioStateProvider).volume;
+     val -= 10;
+     if (val < 0) {
+       val = 0;
+     }
+-    setState(() {
+-      ref.read(audioStateProvider.notifier).setVolume(val);
+-    });
++    ref.read(audioStateProvider.notifier).setVolume(val);
+   }
+ 
+-  void setVolume(double newWalue) {
+-    setState(() {
+-      val = newWalue;
+-      ref.read(audioStateProvider.notifier).setVolume(val);
+-    });
++  void setVolume(double value) {
++    ref.read(audioStateProvider.notifier).setVolume(value);
+   }
+ 
+   void play() {
+@@ -55,7 +49,6 @@ class VolumeBarState extends ConsumerState<VolumeBar> {
+   Widget build(BuildContext context) {
+     final volumeValue =
+         ref.watch(audioStateProvider.select((audio) => audio.volume));
+-    val = volumeValue.toDouble();
+     final isPlaying = ref.watch(playStateProvider);
+ 
+     return Column(
+diff --git a/lib/presentation/router/routes/routes.dart b/lib/presentation/router/routes/routes.dart
+index 24eab3a..ab3e22f 100644
+--- a/lib/presentation/router/routes/routes.dart
++++ b/lib/presentation/router/routes/routes.dart
+@@ -12,9 +12,9 @@ List<Page<dynamic>> onGenerateAppViewPages(
+ ) {
+   switch (state) {
+     case AppState.home:
+-      return [DasboardPage.page()];
++      return [DashboardPage.page()];
+     case AppState.dashboard:
+-      return [DasboardPage.page()];
++      return [DashboardPage.page()];
+     case AppState.hvac:
+       return [HvacPage.page()];
+     case AppState.apps:
+diff --git a/lib/presentation/screens/dashboard/dashboard.dart b/lib/presentation/screens/dashboard/dashboard.dart
+index 977bb31..f65077b 100644
+--- a/lib/presentation/screens/dashboard/dashboard.dart
++++ b/lib/presentation/screens/dashboard/dashboard.dart
+@@ -1,25 +1,27 @@
+-
+ import '/export.dart';
+ import 'widgets/dashboard_content.dart';
+ 
+-class DasboardPage extends ConsumerWidget {
+-  const DasboardPage({super.key});
++final dashboardTextureProvider = Provider((ref) {
++  return SvgPicture.asset(
++    'assets/dashboardTextures.svg',
++    alignment: Alignment.center,
++  );
++});
++
++class DashboardPage extends ConsumerWidget {
++  const DashboardPage({super.key});
+ 
+-  static Page<void> page() => const MaterialPage<void>(child: DasboardPage());
++  static Page<void> page() => const MaterialPage<void>(child: DashboardPage());
+   @override
+   Widget build(BuildContext context, WidgetRef ref) {
+     return Stack(
+-        children: [
+-      
++      children: [
+         Padding(
+           padding: const EdgeInsets.only(top: 150.0),
+           child: SizedBox(
+             width: double.infinity,
+             height: double.infinity,
+-            child: SvgPicture.asset(
+-              'assets/dashboardTextures.svg',
+-              alignment: Alignment.center,
+-            ),
++            child: ref.read(dashboardTextureProvider),
+           ),
+         ),
+         const Padding(
+@@ -27,7 +29,6 @@ class DasboardPage extends ConsumerWidget {
+           child: DashBoard(),
+         ),
+       ],
+-      
+     );
+   }
+ }
+diff --git a/lib/presentation/screens/dashboard/widgets/car_status.dart b/lib/presentation/screens/dashboard/widgets/car_status.dart
+index 174905d..5cadcbb 100644
+--- a/lib/presentation/screens/dashboard/widgets/car_status.dart
++++ b/lib/presentation/screens/dashboard/widgets/car_status.dart
+@@ -4,6 +4,15 @@ import 'package:gradient_borders/gradient_borders.dart';
+ 
+ import '../../../../export.dart';
+ 
++final carImageProvider = Provider((ref) {
++  return SvgPicture.asset(
++    'assets/Car Illustration.svg',
++    width: 625,
++    height: 440,
++    fit: BoxFit.fitHeight,
++  );
++});
++
+ class CarStatus extends ConsumerWidget {
+   const CarStatus({super.key});
+ 
+@@ -21,12 +30,7 @@ class CarStatus extends ConsumerWidget {
+             Padding(
+               padding: const EdgeInsets.symmetric(
+                   horizontal: 47.0), // Adding horizontal padding
+-              child: SvgPicture.asset(
+-                'assets/Car Illustration.svg',
+-                width: 625,
+-                height: 440,
+-                fit: BoxFit.fitHeight,
+-              ),
++              child: ref.read(carImageProvider),
+             ),
+             const RightCarStatus(),
+           ],
+@@ -37,9 +41,7 @@ class CarStatus extends ConsumerWidget {
+ }
+ 
+ class LeftCarStatus extends ConsumerWidget {
+-  const LeftCarStatus({
+-    super.key,
+-  });
++  const LeftCarStatus({super.key});
+ 
+   @override
+   Widget build(BuildContext context, WidgetRef ref) {
+@@ -115,9 +117,7 @@ class LeftCarStatus extends ConsumerWidget {
+ }
+ 
+ class RightCarStatus extends ConsumerWidget {
+-  const RightCarStatus({
+-    super.key,
+-  });
++  const RightCarStatus({super.key});
+ 
+   @override
+   Widget build(BuildContext context, WidgetRef ref) {
+diff --git a/lib/presentation/screens/dashboard/widgets/circle_indicator.dart b/lib/presentation/screens/dashboard/widgets/circle_indicator.dart
+index 97c32f2..ea8a4e2 100644
+--- a/lib/presentation/screens/dashboard/widgets/circle_indicator.dart
++++ b/lib/presentation/screens/dashboard/widgets/circle_indicator.dart
+@@ -3,39 +3,11 @@ import 'package:flutter_ics_homescreen/export.dart';
+ 
+ import 'custom_circle.dart';
+ 
+-class RPMProgressIndicator extends ConsumerStatefulWidget {
++class RPMProgressIndicator extends ConsumerWidget {
+   const RPMProgressIndicator({super.key});
+ 
+   @override
+-  RPMProgressIndicatorState createState() => RPMProgressIndicatorState();
+-}
+-
+-class RPMProgressIndicatorState extends ConsumerState<RPMProgressIndicator>
+-    with TickerProviderStateMixin {
+-  late AnimationController controller;
+-
+-  @override
+-  void initState() {
+-    controller = AnimationController(
+-      /// [AnimationController]s can be created with `vsync: this` because of
+-      /// [TickerProviderStateMixin].
+-      vsync: this,
+-      duration: const Duration(seconds: 5),
+-    )..addListener(() {
+-        //setState(() {});
+-      });
+-    controller.repeat(reverse: true);
+-    super.initState();
+-  }
+-
+-  @override
+-  void dispose() {
+-    controller.dispose();
+-    super.dispose();
+-  }
+-
+-  @override
+-  Widget build(BuildContext context) {
++  Widget build(BuildContext context, WidgetRef ref) {
+     final rpm =
+         ref.watch(vehicleProvider.select((vehicle) => vehicle.engineSpeed));
+     return Column(
+@@ -109,39 +81,11 @@ class RPMProgressIndicatorState extends ConsumerState<RPMProgressIndicator>
+   }
+ }
+ 
+-class SpeedProgressIndicator extends ConsumerStatefulWidget {
++class SpeedProgressIndicator extends ConsumerWidget {
+   const SpeedProgressIndicator({super.key});
+ 
+   @override
+-  SpeedProgressIndicatorState createState() => SpeedProgressIndicatorState();
+-}
+-
+-class SpeedProgressIndicatorState extends ConsumerState<SpeedProgressIndicator>
+-    with TickerProviderStateMixin {
+-  late AnimationController controller;
+-
+-  @override
+-  void initState() {
+-    controller = AnimationController(
+-      /// [AnimationController]s can be created with `vsync: this` because of
+-      /// [TickerProviderStateMixin].
+-      vsync: this,
+-      duration: const Duration(seconds: 5),
+-    )..addListener(() {
+-        //setState(() {});
+-      });
+-    controller.repeat(reverse: true);
+-    super.initState();
+-  }
+-
+-  @override
+-  void dispose() {
+-    controller.dispose();
+-    super.dispose();
+-  }
+-
+-  @override
+-  Widget build(BuildContext context) {
++  Widget build(BuildContext context, WidgetRef ref) {
+     final speed = ref.watch(vehicleProvider.select((vehicle) => vehicle.speed));
+     final unit =
+         ref.watch(unitStateProvider.select((unit) => unit.distanceUnit));
+@@ -200,39 +144,11 @@ class SpeedProgressIndicatorState extends ConsumerState<SpeedProgressIndicator>
+   }
+ }
+ 
+-class FuelProgressIndicator extends ConsumerStatefulWidget {
++class FuelProgressIndicator extends ConsumerWidget {
+   const FuelProgressIndicator({super.key});
+ 
+   @override
+-  FuelProgressIndicatorState createState() => FuelProgressIndicatorState();
+-}
+-
+-class FuelProgressIndicatorState extends ConsumerState<FuelProgressIndicator>
+-    with TickerProviderStateMixin {
+-  late AnimationController controller;
+-
+-  @override
+-  void initState() {
+-    controller = AnimationController(
+-      /// [AnimationController]s can be created with `vsync: this` because of
+-      /// [TickerProviderStateMixin].
+-      vsync: this,
+-      duration: const Duration(seconds: 5),
+-    )..addListener(() {
+-        //setState(() {});
+-      });
+-    controller.repeat(reverse: true);
+-    super.initState();
+-  }
+-
+-  @override
+-  void dispose() {
+-    controller.dispose();
+-    super.dispose();
+-  }
+-
+-  @override
+-  Widget build(BuildContext context) {
++  Widget build(BuildContext context, WidgetRef ref) {
+     final fuelLevel =
+         ref.watch(vehicleProvider.select((vehicle) => vehicle.fuelLevel));
+     return Column(
+diff --git a/lib/presentation/screens/dashboard/widgets/dashboard_content.dart b/lib/presentation/screens/dashboard/widgets/dashboard_content.dart
+index c4239ae..069c785 100644
+--- a/lib/presentation/screens/dashboard/widgets/dashboard_content.dart
++++ b/lib/presentation/screens/dashboard/widgets/dashboard_content.dart
+@@ -39,7 +39,8 @@ class DashBoardState extends ConsumerState<DashBoard>
+       });
+     }
+ 
+-    bool randomHybridAnimation = ref.read(appConfigProvider).randomHybridAnimation;
++    bool randomHybridAnimation =
++        ref.read(appConfigProvider).randomHybridAnimation;
+     if (randomHybridAnimation) {
+       timer = Timer.periodic(const Duration(seconds: 5), (timer) {
+         Random random = Random();
+@@ -61,23 +62,14 @@ class DashBoardState extends ConsumerState<DashBoard>
+ 
+   @override
+   Widget build(BuildContext context) {
+-    Widget svgImage = Align(
+-      alignment: Alignment.bottomCenter,
+-      child: SvgPicture.asset(
+-        'assets/Car Illustration.svg',
+-        width: 625,
+-        height: 440,
+-        fit: BoxFit.fitHeight,
+-      ),
+-    );
+-
+     Widget fadeContent = FadeTransition(
+         opacity: _animation,
+         child: const Column(
+           mainAxisAlignment: MainAxisAlignment.spaceAround,
+           crossAxisAlignment: CrossAxisAlignment.center,
+           children: <Widget>[
+-            Row(
++            RepaintBoundary(
++                child: Row(
+               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+               //mainAxisSize: MainAxisSize.max,
+               children: [
+@@ -85,12 +77,12 @@ class DashBoardState extends ConsumerState<DashBoard>
+                 SpeedProgressIndicator(),
+                 FuelProgressIndicator(),
+               ],
+-            ),
+-            HybridModel(),
++            )),
++            RepaintBoundary(child: HybridModel()),
+             Row(
+               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+               children: [
+-                TemperatureWidget(),
++                TemperatureRowWidget(),
+                 RangeWidget(),
+               ],
+             ),
+@@ -105,9 +97,10 @@ class DashBoardState extends ConsumerState<DashBoard>
+           child: fadeContent,
+         ),
+         Positioned(
+-          bottom: 138,
+-          child: svgImage,
+-        ),
++            bottom: 138,
++            child: Align(
++                alignment: Alignment.bottomCenter,
++                child: ref.read(carImageProvider))),
+       ],
+     );
+   }
+diff --git a/lib/presentation/screens/dashboard/widgets/hybrid/hybrid.dart b/lib/presentation/screens/dashboard/widgets/hybrid/hybrid.dart
+index 24eabd6..ce9b84b 100644
+--- a/lib/presentation/screens/dashboard/widgets/hybrid/hybrid.dart
++++ b/lib/presentation/screens/dashboard/widgets/hybrid/hybrid.dart
+@@ -1,142 +1,153 @@
+ import 'package:flutter_ics_homescreen/export.dart';
+ 
+-class HybridBackground extends StatelessWidget {
+-  const HybridBackground({
+-    super.key,
+-  });
++final hybridBackgroundProvider = Provider((ref) {
++  return SvgPicture.asset('animations/hybrid_model/hybrid_bg.svg');
++});
++
++class HybridBackground extends ConsumerWidget {
++  const HybridBackground({super.key});
+ 
+   @override
+-  Widget build(BuildContext context) {
+-    return SvgPicture.asset('animations/hybrid_model/hybrid_bg.svg');
++  Widget build(BuildContext context, WidgetRef ref) {
++    return ref.watch(hybridBackgroundProvider);
+   }
+ }
+ 
+-class TopArrow extends StatelessWidget {
+-  const TopArrow({
+-    super.key,
+-  });
++final topArrowBlueProvider = Provider((ref) {
++  return SvgPicture.asset('animations/hybrid_model/top_blue.svg');
++});
++
++final topArrowRedProvider = Provider((ref) {
++  return Lottie.asset('animations/hybrid_model/top_arrow_red.json');
++});
++
++class TopArrow extends ConsumerWidget {
++  const TopArrow({super.key});
+ 
+   @override
+-  Widget build(BuildContext context) {
+-    return Align(
+-      alignment: const Alignment(0, -0.75),
+-      child: Consumer(builder: (context, ref, child) {
+-        final arrowState = ref.watch(hybridStateProvider.select((hybrid) => hybrid.topArrowState));
+-        Widget? widget;
+-        switch (arrowState) {
+-          case ArrowState.blue:
+-            widget = SvgPicture.asset(
+-              'animations/hybrid_model/top_blue.svg',
+-            );
+-            break;
+-          case ArrowState.red:
+-            widget = Lottie.asset('animations/hybrid_model/top_arrow_red.json');
+-
+-            break;
+-
+-          default:
+-        }
+-
+-        return widget ??
+-            SvgPicture.asset(
+-              'animations/hybrid_model/left_blue.svg',
+-            );
+-      }),
+-    );
++  Widget build(BuildContext context, WidgetRef ref) {
++    final arrowState =
++        ref.watch(hybridStateProvider.select((hybrid) => hybrid.topArrowState));
++    Widget? widget;
++    switch (arrowState) {
++      case ArrowState.red:
++        widget = ref.read(topArrowRedProvider);
++        break;
++      default:
++        widget = ref.read(topArrowBlueProvider);
++    }
++    return Align(alignment: const Alignment(0, -0.75), child: widget);
+   }
+ }
+ 
+-class LeftArrow extends StatelessWidget {
+-  const LeftArrow({
+-    super.key,
+-  });
++final leftArrowBlueProvider = Provider((ref) {
++  return SvgPicture.asset('animations/hybrid_model/left_blue.svg');
++});
++
++final leftArrowRedProvider = Provider((ref) {
++  return Lottie.asset('animations/hybrid_model/left_arrow_red.json');
++});
++
++class LeftArrow extends ConsumerWidget {
++  const LeftArrow({super.key});
+ 
+   @override
+-  Widget build(BuildContext context) {
+-    return Align(
+-      alignment: const Alignment(-0.7, 0.5),
+-      child: Consumer(builder: (context, ref, child) {
+-        final arrowState = ref.watch(hybridStateProvider.select((hybrid) => hybrid.leftArrowState));
+-        Widget? widget;
+-        switch (arrowState) {
+-          case ArrowState.blue:
+-            widget = SvgPicture.asset(
+-              'animations/hybrid_model/left_blue.svg',
+-            );
+-            break;
+-          case ArrowState.red:
+-            widget =
+-                Lottie.asset('animations/hybrid_model/left_arrow_red.json');
+-
+-            break;
+-
+-          default:
+-        }
+-
+-        return widget ??
+-            SvgPicture.asset(
+-              'animations/hybrid_model/left_blue.svg',
+-            );
+-      }),
+-    );
++  Widget build(BuildContext context, WidgetRef ref) {
++    final arrowState = ref
++        .watch(hybridStateProvider.select((hybrid) => hybrid.leftArrowState));
++    Widget? widget;
++    switch (arrowState) {
++      case ArrowState.red:
++        widget = ref.read(leftArrowRedProvider);
++        break;
++      default:
++        widget = ref.read(leftArrowBlueProvider);
++    }
++    return Align(alignment: const Alignment(-0.7, 0.5), child: widget);
+   }
+ }
+ 
+-class RightArrow extends StatelessWidget {
+-  const RightArrow({
+-    super.key,
+-  });
++final rightArrowBlueProvider = Provider((ref) {
++  return SvgPicture.asset('animations/hybrid_model/right_blue.svg');
++});
++
++final rightArrowYellowProvider = Provider((ref) {
++  return Lottie.asset('animations/hybrid_model/right_arrow_yellow.json');
++});
++
++final rightArrowGreenProvider = Provider((ref) {
++  return Lottie.asset('animations/hybrid_model/right_arrow_green.json');
++});
++
++class RightArrow extends ConsumerWidget {
++  const RightArrow({super.key});
+ 
+   @override
+-  Widget build(BuildContext context) {
+-    return Align(
+-      alignment: const Alignment(0.70, 0.5),
+-      child: Consumer(builder: (context, ref, child) {
+-        final arrowState = ref.watch(hybridStateProvider.select((hybrid) => hybrid.rightArrowState));
+-
+-        Widget? widget;
+-        switch (arrowState) {
+-          case ArrowState.blue:
+-            widget = SvgPicture.asset(
+-              'animations/hybrid_model/right_blue.svg',
+-            );
+-            break;
+-          case ArrowState.yellow:
+-            widget =
+-                Lottie.asset('animations/hybrid_model/right_arrow_yellow.json');
+-
+-            break;
+-          case ArrowState.green:
+-            widget =
+-                Lottie.asset('animations/hybrid_model/right_arrow_green.json');
+-
+-            break;
+-          default:
+-        }
+-
+-        return widget ??
+-            SvgPicture.asset(
+-              'animations/hybrid_model/right_blue.svg',
+-            );
+-      }),
+-    );
++  Widget build(BuildContext context, WidgetRef ref) {
++    final arrowState = ref
++        .watch(hybridStateProvider.select((hybrid) => hybrid.rightArrowState));
++    Widget? widget;
++    switch (arrowState) {
++      case ArrowState.yellow:
++        widget = ref.read(rightArrowYellowProvider);
++        break;
++      case ArrowState.green:
++        widget = ref.read(rightArrowGreenProvider);
++        break;
++      default:
++        widget = ref.read(rightArrowBlueProvider);
++    }
++    return Align(alignment: const Alignment(0.70, 0.5), child: widget);
+   }
+ }
+ 
++final batteryWhiteProvider = Provider((ref) {
++  return SvgPicture.asset('animations/hybrid_model/battery_white.svg');
++});
++
++final batteryRedProvider = Provider((ref) {
++  return SvgPicture.asset('animations/hybrid_model/battery_red.svg');
++});
++
++final batteryGreenProvider = Provider((ref) {
++  return SvgPicture.asset('animations/hybrid_model/battery_green.svg');
++});
++
++final batteryYellowProvider = Provider((ref) {
++  return SvgPicture.asset('animations/hybrid_model/battery_yellow.svg');
++});
++
++final batteryOrangeProvider = Provider((ref) {
++  return SvgPicture.asset('animations/hybrid_model/battery_orange.svg');
++});
++
+ class BatteryHybrid extends ConsumerWidget {
+-  const BatteryHybrid({
+-    super.key,
+-  });
++  const BatteryHybrid({super.key});
+ 
+   @override
+   Widget build(BuildContext context, WidgetRef ref) {
+     final batteryState =
+         ref.watch(hybridStateProvider.select((hybrid) => hybrid.batteryState));
++    Widget? widget;
++    switch (batteryState) {
++      case BatteryState.red:
++        widget = ref.read(batteryRedProvider);
++        break;
++      case BatteryState.green:
++        widget = ref.read(batteryGreenProvider);
++        break;
++      case BatteryState.yellow:
++        widget = ref.read(batteryYellowProvider);
++        break;
++      case BatteryState.orange:
++        widget = ref.read(batteryOrangeProvider);
++        break;
++      default:
++        widget = ref.read(batteryWhiteProvider);
++    }
+     return Align(
+       alignment: const Alignment(0, 0.8),
+-      child: SvgPicture.asset(
+-        'animations/hybrid_model/battery_${batteryState.name}.svg',
+-      ),
++      child: widget,
+     );
+   }
+ }
+diff --git a/lib/presentation/screens/dashboard/widgets/temperature.dart b/lib/presentation/screens/dashboard/widgets/temperature.dart
+index 1701c68..f03fcc4 100644
+--- a/lib/presentation/screens/dashboard/widgets/temperature.dart
++++ b/lib/presentation/screens/dashboard/widgets/temperature.dart
+@@ -1,23 +1,17 @@
+ import '../../../../export.dart';
+ 
+-class TemperatureWidget extends ConsumerWidget {
+-  const TemperatureWidget({super.key});
++class TemperatureRowWidget extends ConsumerWidget {
++  const TemperatureRowWidget({super.key});
+ 
+   @override
+   Widget build(BuildContext context, WidgetRef ref) {
+-    final temperature = ref.watch(vehicleProvider.select((vehicle) => vehicle));
+-    // final outsideTemperature = ref
+-    //     .watch(vehicleProvider.select((vehicle) => vehicle.outsideTemperature));
+-    final tempUnit =
+-        ref.watch(unitStateProvider.select((unit) => unit.temperatureUnit));
+-
+-    TextStyle temperatureTextStyle = const TextStyle(
++    const TextStyle temperatureTextStyle = const TextStyle(
+       fontFamily: 'BrunoAce',
+       color: Colors.white,
+       fontSize: 44,
+     );
+ 
+-    TextStyle unitTextStyle = const TextStyle(
++    const TextStyle unitTextStyle = const TextStyle(
+       fontFamily: 'BrunoAce',
+       color: Color(0xFFC1D8FF),
+       fontSize: 38,
+@@ -25,7 +19,7 @@ class TemperatureWidget extends ConsumerWidget {
+ 
+     return Container(
+       width:
+-          442, // needs to be adjusted after the celsius and farenheight symbols are fixed
++          442, // needs to be adjusted after the celsius and fahrenheit symbols are fixed
+       height: 130, // Height of the oval
+       //padding: const EdgeInsets.all(10),
+       decoration: ShapeDecoration(
+@@ -47,54 +41,61 @@ class TemperatureWidget extends ConsumerWidget {
+           ),
+         ),
+       ),
+-      child: Row(
++      child: const Row(
+         mainAxisAlignment: MainAxisAlignment.center,
+         children: [
+           // Inside temperature
+-          buildTemperatureRow(
+-            context,
+-            Icons.thermostat_outlined,
+-            "Inside",
+-            temperature.insideTemperature,
+-            tempUnit,
+-            temperatureTextStyle,
+-            unitTextStyle,
+-            false,
++          TemperatureWidget(
++            tempStyle: temperatureTextStyle,
++            unitStyle: unitTextStyle,
++            isOutside: false,
+           ),
+-          const SizedBox(width: 10),
++          SizedBox(width: 10),
+           // Outside temperature
+-          buildTemperatureRow(
+-            context,
+-            Icons.thermostat_outlined,
+-            "Outside",
+-            temperature.outsideTemperature,
+-            tempUnit,
+-            temperatureTextStyle,
+-            unitTextStyle,
+-            true,
++          TemperatureWidget(
++            tempStyle: temperatureTextStyle,
++            unitStyle: unitTextStyle,
++            isOutside: true,
+           ),
+         ],
+       ),
+     );
+   }
++}
+ 
+-  Widget buildTemperatureRow(
+-    BuildContext context,
+-    IconData icon,
+-    String label,
+-    double temperatureValue,
+-    TemperatureUnit tempUnit,
+-    TextStyle tempTextStyle,
+-    TextStyle unitTextStyle,
+-    bool isOutside,
+-  ) {
+-    int temperatureAsInt = temperatureValue.toInt();
+-    double convertedTemperature = tempUnit == TemperatureUnit.celsius
++class TemperatureWidget extends ConsumerWidget {
++  const TemperatureWidget(
++      {super.key,
++      required this.tempStyle,
++      required this.unitStyle,
++      required this.isOutside});
++
++  final TextStyle tempStyle;
++  final TextStyle unitStyle;
++  final bool isOutside;
++
++  @override
++  Widget build(BuildContext context, WidgetRef ref) {
++    double value = 0;
++    String label = "Outside";
++    if (isOutside) {
++      value = ref.watch(
++          vehicleProvider.select((vehicle) => vehicle.outsideTemperature));
++    } else {
++      value = ref.watch(
++          vehicleProvider.select((vehicle) => vehicle.insideTemperature));
++      label = "Inside";
++    }
++    final unit =
++        ref.watch(unitStateProvider.select((unit) => unit.temperatureUnit));
++
++    int temperatureAsInt = value.toInt();
++    double convertedTemperature = unit == TemperatureUnit.celsius
+         ? temperatureAsInt.toDouble()
+         : (temperatureAsInt * 9 / 5) + 32;
+ 
+     // Format the temperature for display.
+-    String temperatureDisplay = tempUnit == TemperatureUnit.celsius
++    String temperatureDisplay = unit == TemperatureUnit.celsius
+         ? '$temperatureAsInt'
+         : convertedTemperature.toStringAsFixed(0);
+ 
+@@ -107,8 +108,8 @@ class TemperatureWidget extends ConsumerWidget {
+       child: Row(
+         mainAxisSize: MainAxisSize.min,
+         children: [
+-          Icon(
+-            icon,
++          const Icon(
++            Icons.thermostat_outlined,
+             color: const Color(0xFF2962FF),
+             size: 48,
+           ),
+@@ -127,11 +128,11 @@ class TemperatureWidget extends ConsumerWidget {
+               RichText(
+                 text: TextSpan(
+                   text: temperatureDisplay,
+-                  style: tempTextStyle,
++                  style: tempStyle,
+                   children: <TextSpan>[
+                     TextSpan(
+-                      text: tempUnit == TemperatureUnit.celsius ? '°C' : '°F',
+-                      style: unitTextStyle,
++                      text: unit == TemperatureUnit.celsius ? '°C' : '°F',
++                      style: unitStyle,
+                     ),
+                   ],
+                 ),
+diff --git a/lib/presentation/screens/hvac/hvac_content.dart b/lib/presentation/screens/hvac/hvac_content.dart
+index a796e12..ebb2191 100644
+--- a/lib/presentation/screens/hvac/hvac_content.dart
++++ b/lib/presentation/screens/hvac/hvac_content.dart
+@@ -45,11 +45,16 @@ class HVACState extends ConsumerState<HVAC> {
+ 
+   @override
+   Widget build(BuildContext context) {
+-    bool isACSelected = ref.watch(vehicleProvider.select((vehicle) => vehicle.isAirConditioningActive));
+-    bool isFrontDefrostSelected = ref.watch(vehicleProvider.select((vehicle) => vehicle.isFrontDefrosterActive));
+-    bool isRearDefrostSelected = ref.watch(vehicleProvider.select((vehicle) => vehicle.isRearDefrosterActive));
+-    bool isRecirculationSelected = ref.watch(vehicleProvider.select((vehicle) => vehicle.isRecirculationActive));
+-    bool isSYNCSelected = ref.watch(vehicleProvider.select((vehicle) => vehicle.temperatureSynced));
++    bool isACSelected = ref.watch(
++        vehicleProvider.select((vehicle) => vehicle.isAirConditioningActive));
++    bool isFrontDefrostSelected = ref.watch(
++        vehicleProvider.select((vehicle) => vehicle.isFrontDefrosterActive));
++    bool isRearDefrostSelected = ref.watch(
++        vehicleProvider.select((vehicle) => vehicle.isRearDefrosterActive));
++    bool isRecirculationSelected = ref.watch(
++        vehicleProvider.select((vehicle) => vehicle.isRecirculationActive));
++    bool isSYNCSelected = ref
++        .watch(vehicleProvider.select((vehicle) => vehicle.temperatureSynced));
+     Size size = MediaQuery.sizeOf(context);
+ 
+     return Column(
+@@ -176,7 +181,8 @@ class HVACState extends ConsumerState<HVAC> {
+             ClimateControls(
+                 onPressed: () {
+                   if (!isSYNCSelected) {
+-                    int temperature = ref.read(vehicleProvider.select((vehicle) => vehicle.driverTemperature));
++                    int temperature = ref.read(vehicleProvider
++                        .select((vehicle) => vehicle.driverTemperature));
+                     ref
+                         .read(vehicleProvider.notifier)
+                         .setTemperature(side: Side.right, value: temperature);
+diff --git a/lib/presentation/screens/hvac/widgets/fan_speed_controls.dart b/lib/presentation/screens/hvac/widgets/fan_speed_controls.dart
+index e9a9719..5b26ae1 100644
+--- a/lib/presentation/screens/hvac/widgets/fan_speed_controls.dart
++++ b/lib/presentation/screens/hvac/widgets/fan_speed_controls.dart
+@@ -2,6 +2,20 @@ import 'package:flutter_ics_homescreen/export.dart';
+ import 'package:gradient_borders/gradient_borders.dart';
+ import 'package:rive/rive.dart' as rive;
+ 
++final fanOffImageProvider = Provider((ref) {
++  // It's not ideal to hardcode the size here, but seems less messy
++  // than sticking another provider or a global in for it.
++  return SvgPicture.asset(
++    "assets/ACMainButtonOff.svg",
++    width: 80,
++    height: 80,
++  );
++});
++
++final fanAnimationFileProvider = FutureProvider((ref) async {
++  return await rive.RiveFile.asset('assets/new_file.riv');
++});
++
+ class FanSpeedControls extends ConsumerStatefulWidget {
+   const FanSpeedControls({super.key});
+ 
+@@ -10,7 +24,7 @@ class FanSpeedControls extends ConsumerStatefulWidget {
+ }
+ 
+ class FanSpeedControlsState extends ConsumerState<FanSpeedControls>
+-    with TickerProviderStateMixin {
++    with SingleTickerProviderStateMixin {
+   bool isPressed = false;
+   LinearGradient gradientEnable1 = const LinearGradient(colors: <Color>[
+     Color(0xFF2962FF),
+@@ -45,7 +59,6 @@ class FanSpeedControlsState extends ConsumerState<FanSpeedControls>
+       vsync: this,
+       duration: const Duration(seconds: 1),
+     );
+-
+     animationController.addListener(() {
+       setState(() {
+         // _currentColorIndex = (_currentColorIndex + 1) % colorsList.length;
+@@ -67,11 +80,15 @@ class FanSpeedControlsState extends ConsumerState<FanSpeedControls>
+     double fanSpeedHeight = MediaQuery.sizeOf(context).height * 0.15;
+     double strokeWidth = MediaQuery.sizeOf(context).height * 0.03;
+ 
+-    double iconSize = 80;
++    const double iconSize = 80;
+ 
+-    int selectedFanSpeed = ref.watch(vehicleProvider.select((vehicle) => vehicle.fanSpeed));
++    int selectedFanSpeed =
++        ref.watch(vehicleProvider.select((vehicle) => vehicle.fanSpeed));
+     controlProgress = selectedFanSpeed * 0.3;
+ 
++    AsyncValue<rive.RiveFile> fanAnimationFile =
++        ref.watch(fanAnimationFileProvider);
++
+     return Stack(
+       children: [
+         Center(
+@@ -171,30 +188,30 @@ class FanSpeedControlsState extends ConsumerState<FanSpeedControls>
+                           .updateFanSpeed(controlProgress ~/ 0.3);
+                     });
+                   },
+-                  onTapDown: (details) {
+-                  },
+-                  onTapUp: (details) {
+-                  },
++                  onTapDown: (details) {},
++                  onTapUp: (details) {},
+                   child: Container(
+                       width: size,
+                       height: size,
+                       alignment: Alignment.center,
+                       child: !_isPlaying && controlProgress == 0.0
+-                          ? SvgPicture.asset(
+-                              "assets/ACMainButtonOff.svg",
+-                              width: iconSize,
+-                              height: iconSize,
+-                            )
++                          ? ref.read(fanOffImageProvider)
+                           : SizedBox(
+                               width: iconSize,
+                               height: iconSize,
+-                              child: rive.RiveAnimation.asset(
+-                                  'assets/new_file.riv',
+-                                  controllers: [_controller],
+-                                  onInit: (_) => setState(() {
+-                                        _controller.isActive = true;
+-                                      }))))
+-                  ),
++                              child: fanAnimationFile.when(
++                                  loading: () => const SizedBox(
++                                      width: iconSize, height: iconSize),
++                                  error: (err, stack) => const SizedBox(
++                                      width: iconSize, height: iconSize),
++                                  data: (fanAnimationFile) {
++                                    return rive.RiveAnimation.direct(
++                                        fanAnimationFile,
++                                        controllers: [_controller],
++                                        onInit: (_) => setState(() {
++                                              _controller.isActive = true;
++                                            }));
++                                  })))),
+             ),
+           ),
+         ))
+diff --git a/lib/presentation/screens/media/media.dart b/lib/presentation/screens/media/media.dart
+index e2ba927..d100637 100644
+--- a/lib/presentation/screens/media/media.dart
++++ b/lib/presentation/screens/media/media.dart
+@@ -5,41 +5,31 @@ import 'package:flutter_ics_homescreen/data/data_providers/play_controller.dart'
+ import 'media_nav_notifier.dart';
+ import 'player_navigation.dart';
+ 
+-class MediaPage extends StatelessWidget {
++final mediaPlayerBackgroundTextureProvider = Provider((ref) {
++  return SvgPicture.asset(
++    'assets/MediaPlayerBackgroundTextures.svg',
++    // alignment: Alignment.center,
++    fit: BoxFit.cover,
++    //width: 200,
++    //height: 200,
++  );
++});
++
++class MediaPage extends ConsumerWidget {
+   const MediaPage({super.key});
+ 
+   static Page<void> page() => const MaterialPage<void>(child: MediaPage());
+   @override
+-  Widget build(BuildContext context) {
++  Widget build(BuildContext context, WidgetRef ref) {
+     Size size = MediaQuery.sizeOf(context);
+ 
+     return Stack(
+       children: [
+-        // SizedBox(
+-        //   width: size.width,
+-        //   height: size.height,
+-        //   //color: Colors.black,
+-        //   // decoration:
+-        //   //   BoxDecoration(gradient: AGLDemoColors.gradientBackgroundColor),
+-        //   child: SvgPicture.asset(
+-        //     'assets/Media.svg',
+-        //     alignment: Alignment.center,
+-        //     fit: BoxFit.cover,
+-        //     //width: 200,
+-        //     //height: 200,
+-        //   ),
+-        // ),
+         SizedBox(
+           width: size.width,
+           height: size.height,
+           // color: Colors.black,
+-          child: SvgPicture.asset(
+-            'assets/MediaPlayerBackgroundTextures.svg',
+-            // alignment: Alignment.center,
+-            fit: BoxFit.cover,
+-            //width: 200,
+-            //height: 200,
+-          ),
++          child: ref.read(mediaPlayerBackgroundTextureProvider),
+         ),
+         const Padding(
+           padding: EdgeInsets.symmetric(vertical: 50, horizontal: 50),
+@@ -91,28 +81,26 @@ class _MediaState extends ConsumerState<Media> {
+   }
+ 
+   onPressed(MediaNavState type) {
+-    setState(() {
+-      if (type == MediaNavState.fm) {
+-        ref.read(mediaNavStateProvider.notifier).set(MediaNavState.fm);
+-        ref.read(playControllerProvider).setSource(PlaySource.radio);
++    if (type == MediaNavState.fm) {
++      ref.read(mediaNavStateProvider.notifier).set(MediaNavState.fm);
++      ref.read(playControllerProvider).setSource(PlaySource.radio);
+ 
+-        bool mediaPlaying = false;
+-        if (ref.read(mediaPlayerStateProvider).playState == PlayState.playing) {
+-          ref.read(mpdClientProvider).pause();
+-          mediaPlaying = true;
+-        }
+-        ref.read(mediaPlayingStateProvider.notifier).set(mediaPlaying);
+-        ref.read(radioClientProvider).start();
+-      } else if (type == MediaNavState.media) {
+-        ref.read(mediaNavStateProvider.notifier).set(MediaNavState.media);
+-        ref.read(playControllerProvider).setSource(PlaySource.media);
++      bool mediaPlaying = false;
++      if (ref.read(mediaPlayerStateProvider).playState == PlayState.playing) {
++        ref.read(mpdClientProvider).pause();
++        mediaPlaying = true;
++      }
++      ref.read(mediaPlayingStateProvider.notifier).set(mediaPlaying);
++      ref.read(radioClientProvider).start();
++    } else if (type == MediaNavState.media) {
++      ref.read(mediaNavStateProvider.notifier).set(MediaNavState.media);
++      ref.read(playControllerProvider).setSource(PlaySource.media);
+ 
+-        ref.read(radioClientProvider).stop();
+-        if (ref.read(mediaPlayingStateProvider)) {
+-          ref.read(mpdClientProvider).play();
+-        }
++      ref.read(radioClientProvider).stop();
++      if (ref.read(mediaPlayingStateProvider)) {
++        ref.read(mpdClientProvider).play();
+       }
+-    });
++    }
+   }
+ 
+   @override
+@@ -140,13 +128,6 @@ class _MediaState extends ConsumerState<Media> {
+                       : Container(),
+             ),
+           ),
+-          /*
+-          if (navState == MediaNavState.media || navState == MediaNavState.fm)
+-            const Padding(
+-              padding: EdgeInsets.symmetric(horizontal: 144, vertical: 23.5),
+-              child: CustomVolumeSlider(),
+-            ),
+-          */
+         ],
+       ),
+     );
+diff --git a/lib/presentation/screens/media/media_player_controls.dart b/lib/presentation/screens/media/media_player_controls.dart
+index 478c23a..8ced02a 100644
+--- a/lib/presentation/screens/media/media_player_controls.dart
++++ b/lib/presentation/screens/media/media_player_controls.dart
+@@ -1,3 +1,4 @@
++import 'package:dart_mpd/dart_mpd.dart';
+ import 'package:flutter_ics_homescreen/core/utils/helpers.dart';
+ import 'package:flutter_ics_homescreen/export.dart';
+ import 'package:flutter_ics_homescreen/presentation/screens/settings/settings_screens/audio_settings/widget/slider_widgets.dart';
+@@ -22,27 +23,19 @@ class MediaPlayerControls extends ConsumerStatefulWidget {
+ }
+ 
+ class _MediaPlayerControlsState extends ConsumerState<MediaPlayerControls> {
+-  //@override
+-  //void initState() {
+-  //  super.initState();
+-  //}
+-
+   @override
+   Widget build(BuildContext context) {
+     var currentSong = ref.watch(
+         mediaPlayerStateProvider.select((mediaplayer) => mediaplayer.song));
+-    var songPosition = ref.watch(mediaPlayerPositionProvider);
+ 
+     String songName = "";
+     String songDetail = "";
+-    String songPositionString = "00:00";
+-    String songLengthString = "00:00";
++    Duration songLength = Duration.zero;
+     if (currentSong != null) {
+       songName = currentSong.title;
+       songDetail = currentSong.artist;
+-      songLengthString = timeToString(currentSong.duration);
++      songLength = currentSong.duration;
+     }
+-    songPositionString = timeToString(songPosition);
+ 
+     return Material(
+       color: Colors.transparent,
+@@ -55,34 +48,8 @@ class _MediaPlayerControlsState extends ConsumerState<MediaPlayerControls> {
+               shadows: [Helpers.dropShadowRegular],
+               fontSize: 44),
+         ),
+-        MediaPlayerControlsDetails(
+-          songDetail: songDetail,
+-        ),
+-        Column(children: [
+-          const MediaPlayerControlsSlider(),
+-          Padding(
+-            padding: const EdgeInsets.symmetric(vertical: 5),
+-            child: Row(
+-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+-              children: [
+-                Text(
+-                  songPositionString,
+-                  style: TextStyle(
+-                      color: Colors.white,
+-                      fontSize: 26,
+-                      shadows: [Helpers.dropShadowRegular]),
+-                ),
+-                Text(
+-                  songLengthString,
+-                  style: TextStyle(
+-                      color: Colors.white,
+-                      fontSize: 26,
+-                      shadows: [Helpers.dropShadowRegular]),
+-                )
+-              ],
+-            ),
+-          ),
+-        ]),
++        MediaPlayerControlsDetails(songDetail: songDetail),
++        MediaPlayerControlsSlider(songLength: songLength),
+         const MediaPlayerControlsActions(),
+       ]),
+     );
+@@ -155,69 +122,84 @@ class _MediaPlayerControlsDetailsState
+   }
+ }
+ 
+-class MediaPlayerControlsSlider extends ConsumerStatefulWidget {
+-  const MediaPlayerControlsSlider({super.key});
+-
+-  @override
+-  ConsumerState<MediaPlayerControlsSlider> createState() =>
+-      MediaPlayerControlsSliderState();
+-}
++class MediaPlayerControlsSlider extends ConsumerWidget {
++  const MediaPlayerControlsSlider({super.key, required this.songLength});
+ 
+-class MediaPlayerControlsSliderState
+-    extends ConsumerState<MediaPlayerControlsSlider> {
+-  //late Duration songPosition;
+-
+-  //@override
+-  //void initState() {
+-  //  songPosition = ref.read(mediaPlayerPositionProvider);
+-  //  super.initState();
+-  //}
++  final Duration songLength;
+ 
+   @override
+-  Widget build(BuildContext context) {
+-    var currentSong = ref.watch(
+-        mediaPlayerStateProvider.select((mediaplayer) => mediaplayer.song));
++  Widget build(BuildContext context, WidgetRef ref) {
+     var songPosition = ref.watch(mediaPlayerPositionProvider);
+ 
+-    Duration songLength = Duration.zero;
+-    if (currentSong != null) {
+-      songLength = currentSong.duration;
++    if (songLength == Duration.zero) {
++      songPosition = Duration.zero;
+     }
++    String songLengthString = timeToString(songLength);
++    String songPositionString = timeToString(songPosition);
+ 
+-    return SizedBox(
+-      height: 80,
+-      child: SliderTheme(
+-        data: SliderThemeData(
+-          overlayShape: SliderComponentShape.noOverlay,
+-          valueIndicatorShape: SliderComponentShape.noOverlay,
+-          activeTickMarkColor: Colors.transparent,
+-          inactiveTickMarkColor: Colors.transparent,
+-          inactiveTrackColor: AGLDemoColors.periwinkleColor,
+-          thumbShape: const PolygonSliderThumb(sliderValue: 3, thumbRadius: 23),
+-          //trackHeight: 5,
+-        ),
+-        child: Slider(
+-          max: songLength.inMilliseconds.toDouble(),
+-          value: songPosition.inMilliseconds.toDouble(),
+-          onChangeStart: (double value) {
+-            // Disable timer so position will not change while control is
+-            // being dragged.  It will be re-enabled via the playback state
+-            // update from MPD.
+-            ref.read(mediaPlayerPositionProvider.notifier).pause();
+-          },
+-          onChanged: (double newValue) {
+-            setState(() {
++    return Column(children: [
++      SizedBox(
++        height: 80,
++        child: SliderTheme(
++          data: SliderThemeData(
++            overlayShape: SliderComponentShape.noOverlay,
++            valueIndicatorShape: SliderComponentShape.noOverlay,
++            activeTickMarkColor: Colors.transparent,
++            inactiveTickMarkColor: Colors.transparent,
++            inactiveTrackColor: AGLDemoColors.periwinkleColor,
++            thumbShape:
++                const PolygonSliderThumb(sliderValue: 3, thumbRadius: 23),
++            //trackHeight: 5,
++          ),
++          child: Slider(
++            max: songLength.inMilliseconds.toDouble(),
++            value: songPosition.inMilliseconds.toDouble(),
++            onChangeStart: (double value) {
++              // Disable timer so position will not change while control is
++              // being dragged.  It will be re-enabled via the playback state
++              // update from MPD.
++              ref.read(mediaPlayerPositionProvider.notifier).pause();
++            },
++            onChanged: (double newValue) {
+               ref
+                   .read(mediaPlayerPositionProvider.notifier)
+                   .set(Duration(milliseconds: newValue.toInt()));
+-            });
+-          },
+-          onChangeEnd: (double newValue) {
+-            ref.read(mpdClientProvider).seek(newValue.toInt());
+-          },
++            },
++            onChangeEnd: (double newValue) {
++              ref.read(mpdClientProvider).seek(newValue.toInt());
++            },
++          ),
+         ),
+       ),
+-    );
++      Padding(
++        padding: const EdgeInsets.symmetric(vertical: 5),
++        child: Row(
++          mainAxisAlignment: MainAxisAlignment.spaceBetween,
++          children: [
++            SizedBox(
++                width: 80,
++                height: 40,
++                child: Text(
++                  songPositionString,
++                  style: TextStyle(
++                      color: Colors.white,
++                      fontSize: 26,
++                      shadows: [Helpers.dropShadowRegular]),
++                )),
++            SizedBox(
++                width: 80,
++                height: 40,
++                child: Text(
++                  songLengthString,
++                  style: TextStyle(
++                      color: Colors.white,
++                      fontSize: 26,
++                      shadows: [Helpers.dropShadowRegular]),
++                ))
++          ],
++        ),
++      ),
++    ]);
+   }
+ }
+ 
+@@ -260,13 +242,11 @@ class _MediaPlayerControlsActionsState
+         InkWell(
+             customBorder: const CircleBorder(),
+             onTap: () {
+-              setState(() {
+-                if (isPlaying) {
+-                  ref.read(mpdClientProvider).pause();
+-                } else {
+-                  ref.read(mpdClientProvider).play();
+-                }
+-              });
++              if (isPlaying) {
++                ref.read(mpdClientProvider).pause();
++              } else {
++                ref.read(mpdClientProvider).play();
++              }
+             },
+             onTapDown: (details) {
+               setState(() {
+@@ -274,7 +254,9 @@ class _MediaPlayerControlsActionsState
+               });
+             },
+             onTapUp: (details) {
+-              isPressed = false;
++              setState(() {
++                isPressed = false;
++              });
+             },
+             child: Container(
+               width: 64,
+diff --git a/lib/presentation/screens/media/player_navigation.dart b/lib/presentation/screens/media/player_navigation.dart
+index 70a9906..8b9d31d 100644
+--- a/lib/presentation/screens/media/player_navigation.dart
++++ b/lib/presentation/screens/media/player_navigation.dart
+@@ -18,7 +18,6 @@ class _PlayerNavigationState extends ConsumerState<PlayerNavigation> {
+     MediaNavState.am: "AM",
+     MediaNavState.xm: "XM"
+   };
+-  //String selectedNav = "My Media";
+ 
+   @override
+   Widget build(BuildContext context) {
+@@ -45,11 +44,6 @@ class _PlayerNavigationState extends ConsumerState<PlayerNavigation> {
+                     color: Colors.transparent,
+                     child: InkWell(
+                       onTap: () {
+-                        setState(() {
+-                          if (e == "My Media" || e == "FM") {
+-                            selectedNav = e;
+-                          }
+-                        });
+                         if (e == "My Media" || e == "FM") {
+                           for (MapEntry<MediaNavState, String> me
+                               in navStateMap.entries) {
+diff --git a/lib/presentation/screens/media/widgets/media_volume_bar.dart b/lib/presentation/screens/media/widgets/media_volume_bar.dart
+deleted file mode 100644
+index bd3a4f1..0000000
+--- a/lib/presentation/screens/media/widgets/media_volume_bar.dart
++++ /dev/null
+@@ -1,124 +0,0 @@
+-import 'package:flutter_ics_homescreen/presentation/custom_icons/custom_icons.dart';
+-
+-import '../../../../export.dart';
+-import '../../settings/settings_screens/audio_settings/widget/slider_widgets.dart';
+-
+-class CustomVolumeSlider extends ConsumerStatefulWidget {
+-  const CustomVolumeSlider({
+-    super.key,
+-  });
+-
+-  @override
+-  CustomVolumeSliderState createState() => CustomVolumeSliderState();
+-}
+-
+-class CustomVolumeSliderState extends ConsumerState<CustomVolumeSlider> {
+-  void _increase() {
+-    _currentVal += 10;
+-    if (_currentVal > 100) {
+-      _currentVal = 100;
+-    }
+-    setState(() {
+-      ref.read(audioStateProvider.notifier).setVolume(_currentVal);
+-    });
+-  }
+-
+-  void _decrease() {
+-    _currentVal -= 10;
+-    if (_currentVal < 0) {
+-      _currentVal = 0;
+-    }
+-    setState(() {
+-      ref.read(audioStateProvider.notifier).setVolume(_currentVal);
+-    });
+-  }
+-
+-  double _currentVal = 50;
+-
+-  @override
+-  Widget build(BuildContext context) {
+-    final volumeValue =
+-        ref.watch(audioStateProvider.select((audio) => audio.volume));
+-
+-    return Column(
+-      //crossAxisAlignment: CrossAxisAlignment.center,
+-      children: [
+-        Container(
+-          decoration: const ShapeDecoration(
+-            color: AGLDemoColors.buttonFillEnabledColor,
+-            shape: StadiumBorder(
+-                side: BorderSide(
+-              color: Color(0xFF5477D4),
+-              width: 0.5,
+-            )),
+-          ),
+-          height: 160,
+-          child: Row(
+-            children: [
+-              Padding(
+-                padding: const EdgeInsets.only(left: 20),
+-                child: Material(
+-                  color: Colors.transparent,
+-                  child: InkWell(
+-                      customBorder: const CircleBorder(),
+-                      onTap: () {
+-                        _decrease();
+-                      },
+-                      child: const Padding(
+-                          padding: EdgeInsets.all(8.0),
+-                          child: Icon(
+-                            CustomIcons.vol_min,
+-                            color: AGLDemoColors.periwinkleColor,
+-                            size: 60,
+-                          ))),
+-                ),
+-              ),
+-              Expanded(
+-                child: SliderTheme(
+-                  data: SliderThemeData(
+-                    overlayShape: SliderComponentShape.noOverlay,
+-                    valueIndicatorShape: SliderComponentShape.noOverlay,
+-                    activeTickMarkColor: Colors.transparent,
+-                    inactiveTickMarkColor: Colors.transparent,
+-                    inactiveTrackColor: AGLDemoColors.backgroundInsetColor,
+-                    thumbShape: const PolygonSliderThumb(
+-                        sliderValue: 3, thumbRadius: 23),
+-                    //trackHeight: 5,
+-                  ),
+-                  child: Slider(
+-                    divisions: 10,
+-                    min: 0,
+-                    max: 100,
+-                    value: volumeValue.toDouble(),
+-                    onChanged: (newValue) {
+-                      ref.read(audioStateProvider.notifier).setVolume(newValue);
+-                      _currentVal = newValue;
+-                    },
+-                  ),
+-                ),
+-              ),
+-              Padding(
+-                padding: const EdgeInsets.only(right: 20),
+-                child: Material(
+-                  color: Colors.transparent,
+-                  child: InkWell(
+-                      customBorder: const CircleBorder(),
+-                      onTap: () {
+-                        _increase();
+-                      },
+-                      child: const Padding(
+-                          padding: EdgeInsets.all(8.0),
+-                          child: Icon(
+-                            CustomIcons.vol_max,
+-                            color: AGLDemoColors.periwinkleColor,
+-                            size: 60,
+-                          ))),
+-                ),
+-              ),
+-            ],
+-          ),
+-        ),
+-      ],
+-    );
+-  }
+-}
+-- 
+2.43.0
+
